@@ -132,7 +132,8 @@ export function buildIndexData(root = ROOT, { local = false } = {}) {
         }
         builder = author;
         arrivedAt = SEED_ARRIVALS[id] ?? null;
-        if (existsSync(join(root, `shots/parts/${id}.jpg`))) shotUrl = `shots/parts/${id}.jpg`;
+        const photographs = [`shots/parts/${id}-${bundleSha256}.jpg`, `shots/parts/${id}.jpg`];
+        shotUrl = photographs.find(path => existsSync(join(root, path))) ?? null;
         if (existsSync(join(root, `shots/turntables/${id}.mp4`))) turntableUrl = `shots/turntables/${id}.mp4`;
         part = {
           gltfUrl: `parts/${id}/part.gltf`,
