@@ -11,6 +11,6 @@
   <line x1="20" y1="142" x2="220" y2="142" stroke="#8c8172" stroke-width="1.3"/>
   <rect x="81" y="111" width="78" height="31" rx="3" fill="#f6ebf1" stroke="#6f3255" stroke-width="1.3" stroke-dasharray="4 3"/>
   <text x="120" y="129.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.2" fill="#6f3255">TRANSPORT</text>
-  <text x="12" y="162" font-family="ui-monospace,monospace" font-size="7.8" fill="#5e564a">2.6x1m · H <= 1.4m</text>
+  <text x="12" y="162" font-family="ui-monospace,monospace" font-size="7.8" fill="#5e564a">2.6x1m · H ≤ 1.4m</text>
   <text x="228" y="162" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.8" fill="#6f3255">OPEN</text>
 </svg>

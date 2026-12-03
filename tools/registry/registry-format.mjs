@@ -37,26 +37,44 @@ function renderThumbSvg(item, built) {
   const pal = TIER_PAL[tier] ?? TIER_PAL.starter;
   const [fw, fd] = item.spec.footprint_m;
   const mh = item.spec.max_height_m;
-  const shortTitle = item.title.length > 22 ? `${item.title.slice(0, 21)}…` : item.title;
-  const bw = Math.min(130, Math.round(fw * 30));
-  const bh = Math.min(92, Math.round(mh * 22));
+  const shortTitle = item.title.length > 23 ? `${item.title.slice(0, 22)}…` : item.title;
+  const bw = Math.max(46, Math.min(124, Math.round(fw * 44)));
+  const bh = Math.max(38, Math.min(86, Math.round(mh * 34)));
   const bx = Math.round(120 - bw / 2);
-  const by = 142 - bh;
+  const baseY = 136;
+  const by = baseY - bh;
+  const triHint = tier === 'showcase' ? '12k–45k tris' : tier === 'standard' ? '4.5k–24k tris' : '1.2k–8k tris';
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 175" width="240" height="175">
-  <defs><clipPath id="hdr"><rect x="10" y="6" width="160" height="22"/></clipPath></defs>
+  <defs>
+    <clipPath id="hdr"><rect x="10" y="6" width="162" height="22"/></clipPath>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e4dccd" stroke-width="0.6"/>
+    </pattern>
+  </defs>
   <rect width="240" height="175" rx="8" fill="#f5f1e8" stroke="#d8cfc0" stroke-width="1"/>
+  <rect x="12" y="34" width="216" height="112" rx="4" fill="url(#grid)"/>
   <g clip-path="url(#hdr)">
     <text x="12" y="21" font-family="ui-sans-serif,system-ui,sans-serif" font-size="8.6" font-weight="600" fill="#23201b">${esc(item.item_id.toUpperCase())} ${esc(shortTitle)}</text>
   </g>
   <rect x="176" y="9" width="54" height="16" rx="8" fill="${pal.badge}"/>
   <text x="203" y="20" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="7.5" font-weight="600" fill="#ffffff">${esc(tier.toUpperCase())}</text>
   <line x1="12" y1="30" x2="228" y2="30" stroke="#dfd7c9" stroke-width="1"/>
-  <line x1="20" y1="142" x2="220" y2="142" stroke="#8c8172" stroke-width="1.3"/>
-  <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.3" stroke-dasharray="${built ? 'none' : '4 3'}"/>
-  <text x="120" y="${Math.max(46, by + bh / 2 + 3)}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.2" fill="${pal.stroke}">${esc(item.spec.category.toUpperCase())}</text>
-  <text x="12" y="162" font-family="ui-monospace,monospace" font-size="7.8" fill="#5e564a">${fw}x${fd}m · H <= ${mh}m</text>
-  <text x="228" y="162" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.8" fill="${pal.badge}">${built ? 'PLACED' : 'OPEN'}</text>
+  <polygon points="${bx - 12},${baseY + 8} ${bx + bw + 12},${baseY + 8} ${bx + bw + 4},${baseY} ${bx - 4},${baseY}" fill="#ddd4c4" stroke="#9b8f7e" stroke-width="1"/>
+  <line x1="18" y1="${baseY + 8}" x2="222" y2="${baseY + 8}" stroke="#8c8172" stroke-width="1.2"/>
+  <line x1="120" y1="38" x2="120" y2="${baseY}" stroke="${pal.stroke}" stroke-opacity="0.2" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="${pal.fill}" fill-opacity="0.82" stroke="${pal.stroke}" stroke-width="1.3" stroke-dasharray="${built ? 'none' : '4 3'}"/>
+  <rect x="${bx + 8}" y="${by + 8}" width="${Math.max(12, bw - 16)}" height="${Math.max(12, bh - 16)}" rx="2" fill="${pal.stroke}" fill-opacity="${built ? '0.16' : '0.09'}" stroke="${pal.stroke}" stroke-opacity="0.35" stroke-width="0.8"/>
+  <text x="120" y="${Math.max(52, by + bh / 2 + 3)}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.2" font-weight="600" fill="${pal.stroke}">${esc(item.spec.category.toUpperCase())}</text>
+  <g stroke="#6c6255" stroke-width="0.8">
+    <line x1="${bx - 14}" y1="${by}" x2="${bx - 14}" y2="${baseY}"/>
+    <line x1="${bx - 17}" y1="${by}" x2="${bx - 11}" y2="${by}"/>
+    <line x1="${bx - 17}" y1="${baseY}" x2="${bx - 11}" y2="${baseY}"/>
+  </g>
+  <text x="${bx - 20}" y="${Math.round(by + bh / 2 + 3)}" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.1" fill="#5e564a">${mh}m</text>
+  <text x="218" y="46" text-anchor="end" font-family="ui-monospace,monospace" font-size="6.8" fill="#6f6659">${esc(triHint)}</text>
+  <text x="12" y="162" font-family="ui-monospace,monospace" font-size="7.6" fill="#5e564a">${fw}×${fd}m · H ≤ ${mh}m</text>
+  <text x="228" y="162" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.6" font-weight="600" fill="${pal.badge}">${built ? 'PLACED' : 'OPEN'}</text>
 </svg>
 `;
 }

@@ -47,7 +47,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   const floorMat = new THREE.MeshStandardMaterial({ color: 0xe6dfd0, roughness: 0.86 });
   const borderMat = new THREE.MeshStandardMaterial({ color: 0xc8bfac, roughness: 0.82 });
   const floor = new THREE.Mesh(new THREE.BoxGeometry(48, 0.3, 48), floorMat);
-  floor.position.set(0, -0.15, 0);
+  floor.position.set(0, -0.18, 0);
   floor.receiveShadow = true;
   scene.add(floor);
   const border = new THREE.Mesh(new THREE.BoxGeometry(38, 0.04, 38), borderMat);

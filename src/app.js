@@ -28,6 +28,25 @@ let replayData = null;
 let replayPlaying = false;
 let replayTimer = null;
 
+function contributorHref(handle) {
+  const h = String(handle || '').trim();
+  if (h.startsWith('@') && h.length > 1) return `https://github.com/${encodeURIComponent(h.slice(1))}`;
+  if (h) return `https://loopfunder.com/help-build/blender-10k/by/${encodeURIComponent(h)}`;
+  return 'https://loopfunder.com/help-build/blender-10k';
+}
+
+function makeLink(href, text, className = '', external = true) {
+  const a = document.createElement('a');
+  if (className) a.className = className;
+  a.href = href;
+  a.textContent = text;
+  if (external) {
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  }
+  return a;
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -77,7 +96,10 @@ function renderInspector(id) {
   addRow('Plinth footprint', `${item.footprint_m[0]} × ${item.footprint_m[1]} m (max H ${item.max_height_m} m)`);
   addRow('Effort', `${item.detail.effort.label} (~${item.detail.effort.minutes} min)`);
   if (item.built && item.geometry) {
-    addRow('Maker', item.builder || '~blender-10k');
+    const maker = item.builder || '~blender-10k';
+    const makerDd = el('dd', '');
+    makerDd.appendChild(makeLink(contributorHref(maker), maker, 'credit-link'));
+    meta.append(el('dt', '', 'Maker'), makerDd);
     addRow('Geometry', `${item.geometry.triangles.toLocaleString()} tris · ${item.geometry.materials} PBR mats`);
     addRow('Off-axis surface', `${(item.geometry.off_axis_area_share * 100).toFixed(1)}% · ${item.geometry.distinct_normals} normals`);
     addRow('Bundle', `${(item.part.total_bytes / 1024).toFixed(1)} KB (${item.part.licence})`);
@@ -137,7 +159,23 @@ function renderCredits() {
   creditsEl.replaceChildren();
   for (const entry of indexData.credits ?? []) {
     const li = el('li', 'credit-row');
-    li.append(el('strong', '', entry.handle), el('span', '', ` — ${entry.props.map((p) => `${p.id.toUpperCase()} ${p.title}`).join(', ')}`));
+    const strong = el('strong', '');
+    strong.appendChild(makeLink(contributorHref(entry.handle), entry.handle, 'credit-link'));
+    li.append(strong, el('span', '', ' — '));
+    (entry.props ?? []).forEach((p, idx) => {
+      if (idx > 0) li.appendChild(el('span', '', ', '));
+      const a = makeLink(`#${encodeURIComponent(p.id)}`, `${p.id.toUpperCase()} ${p.title}`, 'credit-piece-link', false);
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const found = indexData.items.find((it) => it.id === p.id);
+        if (found) {
+          viewer.selectItem(found.id);
+          viewer.focusProp(found);
+          renderInspector(found.id);
+        }
+      });
+      li.appendChild(a);
+    });
     creditsEl.appendChild(li);
   }
 }
