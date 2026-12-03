@@ -1,0 +1,70 @@
+{
+  "item_id": "o0024",
+  "title": "Six-Arm Brass Chandelier",
+  "brief": "Six-Arm Brass Chandelier (lighting, Showcase tier, CC0-1.0 public domain).\n\nTurned central brass column with six S-curved sweeping arms, glass tulip shades, ceiling canopy rose, and linked suspension chain.\n\nSculpt in Blender and export a self-contained embedded glTF 2.0 bundle at parts/o0024/part.gltf plus parts/o0024/part.json (2 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 2 m x 2 m x 1.8 m.\nYour name on the object you sculpted.",
+  "acceptance": "1. Bundle contains only parts/o0024/part.gltf and parts/o0024/part.json (<= 2 MiB total, zero external URIs, licence CC0-1.0).\n2. Grounded at Y = 0 inside 2 m x 2 m footprint and <= 1.8 m height with zero floating disconnected islands.\n3. Geometry clears 12000..55000 triangles, >= 8 parts, >= 4 PBR materials, >= 15% off-axis curved/angled area, and >= 28 distinct face normals.",
+  "slot_path": "parts/o0024",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "category": "lighting",
+    "tier": "showcase",
+    "footprint_m": [
+      2,
+      2
+    ],
+    "max_height_m": 1.8,
+    "street_placement": {
+      "position": [
+        -5.1,
+        0,
+        -8.5
+      ],
+      "rotation_y_deg": 0
+    },
+    "envelope": {
+      "min": [
+        -1,
+        0,
+        -1
+      ],
+      "max": [
+        1,
+        1.8,
+        1
+      ]
+    },
+    "limits": {
+      "max_files": 2,
+      "max_bytes": 2097152,
+      "max_vertices": 165000,
+      "min_triangles": 12000,
+      "max_triangles": 55000,
+      "min_parts": 8,
+      "min_materials": 4,
+      "min_surface_area_m2": 0.45,
+      "min_off_axis_area_share": 0.15,
+      "min_distinct_normals": 28,
+      "min_distance": 0.06
+    }
+  },
+  "detail": {
+    "summary": "Turned central brass column with six S-curved sweeping arms, glass tulip shades, ceiling canopy rose, and linked suspension chain.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 50,
+      "model": "heavy",
+      "label": "heavy effort",
+      "why": "Clean Blender silhouette with 4+ PBR materials and curved/bevelled topology."
+    },
+    "preview": "thumbs/slot-o0024.svg",
+    "needs": [
+      "Embedded glTF 2.0 at parts/o0024/part.gltf + part.json (<= 2 MiB)",
+      "12000–55000 triangles, >= 4 PBR materials",
+      "Grounded at Y = 0 inside 2 x 2 x 1.8 m",
+      "CC0-1.0 public domain dedication"
+    ]
+  }
+}

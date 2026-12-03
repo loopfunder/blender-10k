@@ -1,0 +1,70 @@
+{
+  "item_id": "o0012",
+  "title": "French Press Coffee Carafe",
+  "brief": "French Press Coffee Carafe (kitchen, Starter tier, CC0-1.0 public domain).\n\nBorosilicate glass carafe cradled in a ribbed steel frame with curved handle, domed lid, and central plunger knob.\n\nSculpt in Blender and export a self-contained embedded glTF 2.0 bundle at parts/o0012/part.gltf plus parts/o0012/part.json (2 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 0.8 m x 0.8 m x 1.2 m.\nYour name on the object you sculpted.",
+  "acceptance": "1. Bundle contains only parts/o0012/part.gltf and parts/o0012/part.json (<= 2 MiB total, zero external URIs, licence CC0-1.0).\n2. Grounded at Y = 0 inside 0.8 m x 0.8 m footprint and <= 1.2 m height with zero floating disconnected islands.\n3. Geometry clears 1200..8000 triangles, >= 3 parts, >= 2 PBR materials, >= 15% off-axis curved/angled area, and >= 18 distinct face normals.",
+  "slot_path": "parts/o0012",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "category": "kitchen",
+    "tier": "starter",
+    "footprint_m": [
+      0.8,
+      0.8
+    ],
+    "max_height_m": 1.2,
+    "street_placement": {
+      "position": [
+        -11.9,
+        0,
+        -11.9
+      ],
+      "rotation_y_deg": 0
+    },
+    "envelope": {
+      "min": [
+        -0.4,
+        0,
+        -0.4
+      ],
+      "max": [
+        0.4,
+        1.2,
+        0.4
+      ]
+    },
+    "limits": {
+      "max_files": 2,
+      "max_bytes": 2097152,
+      "max_vertices": 24000,
+      "min_triangles": 1200,
+      "max_triangles": 8000,
+      "min_parts": 3,
+      "min_materials": 2,
+      "min_surface_area_m2": 0.12,
+      "min_off_axis_area_share": 0.15,
+      "min_distinct_normals": 18,
+      "min_distance": 0.04
+    }
+  },
+  "detail": {
+    "summary": "Borosilicate glass carafe cradled in a ribbed steel frame with curved handle, domed lid, and central plunger knob.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "label": "light effort",
+      "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+    },
+    "preview": "thumbs/slot-o0012.svg",
+    "needs": [
+      "Embedded glTF 2.0 at parts/o0012/part.gltf + part.json (<= 2 MiB)",
+      "1200–8000 triangles, >= 2 PBR materials",
+      "Grounded at Y = 0 inside 0.8 x 0.8 x 1.2 m",
+      "CC0-1.0 public domain dedication"
+    ]
+  }
+}

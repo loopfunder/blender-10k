@@ -1,0 +1,5901 @@
+{
+  "version": 1,
+  "project": "blender-10k",
+  "generated_by": "tools/registry/build-parts-index.mjs",
+  "counts": {
+    "total": 100,
+    "built": 6,
+    "open": 94
+  },
+  "credits": [
+    {
+      "handle": "~blender-10k",
+      "props": [
+        {
+          "id": "o0001",
+          "title": "Espresso Moka Pot"
+        },
+        {
+          "id": "o0002",
+          "title": "Brass Banker Desk Lamp"
+        },
+        {
+          "id": "o0003",
+          "title": "Twin-Lens Reflex Camera"
+        },
+        {
+          "id": "o0004",
+          "title": "Bentwood Bistro Chair"
+        },
+        {
+          "id": "o0005",
+          "title": "Terracotta Bonsai Planter"
+        },
+        {
+          "id": "o0006",
+          "title": "Brass Mechanical Metronome"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "o0001",
+      "item_id": "o0001",
+      "title": "Espresso Moka Pot",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": true,
+      "builder": "~blender-10k",
+      "arrivedAt": "2026-12-02T22:00:00Z",
+      "street_placement": {
+        "position": [
+          -15.3,
+          0,
+          -15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.8,
+        0.8
+      ],
+      "max_height_m": 1.2,
+      "envelope": {
+        "min": [
+          -0.4,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.4,
+          1.2,
+          0.4
+        ]
+      },
+      "preview": "thumbs/o0001.svg",
+      "detail": {
+        "summary": "Octagonal faceted cast-aluminum stovetop espresso maker with tapered upper chamber, matte black bakelite handle, lid finial, and pouring spout.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/o0001.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0001/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.8 x 0.8 x 1.2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": {
+        "gltfUrl": "parts/o0001/part.gltf",
+        "metaUrl": "parts/o0001/part.json",
+        "title": "Espresso Moka Pot",
+        "note": "Octagonal cast-aluminum stovetop espresso maker with turned bakelite finial, swept handle, spout, and brass safety valve.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "211e4a90e228db222a35fedbc393d53407f230239ce8ff5d02ec29c8586fc772",
+        "total_bytes": 135065,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 1872,
+        "vertices": 3570,
+        "parts": 7,
+        "materials": 3,
+        "textures": 0,
+        "height_m": 0.97,
+        "surface_area_m2": 1.713,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.801,
+        "distinct_normals": 667,
+        "total_bytes": 135065,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.3669402003288269,
+            0,
+            -0.2199999988079071
+          ],
+          "max": [
+            0.2827279269695282,
+            0.9700000286102295,
+            0.2199999988079071
+          ],
+          "extent": [
+            0.6496681272983551,
+            0.9700000286102295,
+            0.4399999976158142
+          ]
+        },
+        "fingerprint_hash": "e0753d45dfa0655bcf2246b1fcb05f05d4e95dda87ef3309107a47789dfac966"
+      }
+    },
+    {
+      "id": "o0002",
+      "item_id": "o0002",
+      "title": "Brass Banker Desk Lamp",
+      "category": "lighting",
+      "tier": "standard",
+      "points": 3,
+      "built": true,
+      "builder": "~blender-10k",
+      "arrivedAt": "2026-12-02T22:05:00Z",
+      "street_placement": {
+        "position": [
+          -11.9,
+          0,
+          -15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.4,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.4,
+          0.5
+        ]
+      },
+      "preview": "thumbs/o0002.svg",
+      "detail": {
+        "summary": "Weighted stepped brass pedestal desk lamp with curved gooseneck arm, cased emerald-glass trough shade, and beaded brass pull chain.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/o0002.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0002/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 1.4 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": {
+        "gltfUrl": "parts/o0002/part.gltf",
+        "metaUrl": "parts/o0002/part.json",
+        "title": "Brass Banker Desk Lamp",
+        "note": "Weighted stepped brass desk lamp with gooseneck stem, curved cased emerald-glass shade, warm bulb, and brass pull chain.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "89793d7e2f4de6bd6c810469942b2cb6c7bdbfecd4ba36c46a85f63e61c6e103",
+        "total_bytes": 420109,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 5916,
+        "vertices": 10360,
+        "parts": 11,
+        "materials": 4,
+        "textures": 0,
+        "height_m": 0.837,
+        "surface_area_m2": 1.156,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7596,
+        "distinct_normals": 1179,
+        "total_bytes": 420109,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.23999999463558197,
+            0,
+            -0.24199999868869781
+          ],
+          "max": [
+            0.43492352962493896,
+            0.836801290512085,
+            0.242000013589859
+          ],
+          "extent": [
+            0.6749235242605209,
+            0.836801290512085,
+            0.4840000122785568
+          ]
+        },
+        "fingerprint_hash": "76a5d7de7173bb96dd362128f9e40b04ae6103bcbcd322574977faf75077939b"
+      }
+    },
+    {
+      "id": "o0003",
+      "item_id": "o0003",
+      "title": "Twin-Lens Reflex Camera",
+      "category": "tech",
+      "tier": "standard",
+      "points": 3,
+      "built": true,
+      "builder": "~blender-10k",
+      "arrivedAt": "2026-12-02T22:10:00Z",
+      "street_placement": {
+        "position": [
+          -8.5,
+          0,
+          -15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1.2,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1.2,
+          0.45
+        ]
+      },
+      "preview": "thumbs/o0003.svg",
+      "detail": {
+        "summary": "Classic medium-format twin-lens reflex camera with leatherette body, dual ringed chrome lenses, folding waist-level finder hood, and knurled advance knobs.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/o0003.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0003/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1.2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": {
+        "gltfUrl": "parts/o0003/part.gltf",
+        "metaUrl": "parts/o0003/part.json",
+        "title": "Twin-Lens Reflex Camera",
+        "note": "Medium-format twin-lens reflex camera with leatherette body, satin chrome lens barrels, coated optical glass, viewfinder hood, and brass dial.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "ed2b18c8e4fdd24626b961596a1c496d947083fbe2c3ab85aba096903ad93db9",
+        "total_bytes": 544902,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 6700,
+        "vertices": 12535,
+        "parts": 15,
+        "materials": 4,
+        "textures": 0,
+        "height_m": 0.78,
+        "surface_area_m2": 3.873,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.4464,
+        "distinct_normals": 1108,
+        "total_bytes": 544902,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.23999999463558197,
+            0,
+            -0.30500000924779147
+          ],
+          "max": [
+            0.2655999958515167,
+            0.7799999713897705,
+            0.30500000814604866
+          ],
+          "extent": [
+            0.5055999904870987,
+            0.7799999713897705,
+            0.6100000173938401
+          ]
+        },
+        "fingerprint_hash": "bd94602fba023da116eaec407b7e874d93ad6713c801926e0dd033e4a4f906f6"
+      }
+    },
+    {
+      "id": "o0004",
+      "item_id": "o0004",
+      "title": "Bentwood Bistro Chair",
+      "category": "furniture",
+      "tier": "standard",
+      "points": 3,
+      "built": true,
+      "builder": "~blender-10k",
+      "arrivedAt": "2026-12-02T22:15:00Z",
+      "street_placement": {
+        "position": [
+          -5.1,
+          0,
+          -15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.4,
+        1.4
+      ],
+      "max_height_m": 1.8,
+      "envelope": {
+        "min": [
+          -0.7,
+          0,
+          -0.7
+        ],
+        "max": [
+          0.7,
+          1.8,
+          0.7
+        ]
+      },
+      "preview": "thumbs/o0004.svg",
+      "detail": {
+        "summary": "Steam-bent beechwood cafe chair with arched backrest loop, circular woven cane seat, under-seat stretcher ring, and gently splayed legs.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/o0004.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0004/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.4 x 1.4 x 1.8 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": {
+        "gltfUrl": "parts/o0004/part.gltf",
+        "metaUrl": "parts/o0004/part.json",
+        "title": "Bentwood Bistro Chair",
+        "note": "Steam-bent beechwood cafe chair with splayed legs, circular stretcher ring, woven cane seat, and twin arched backrest hoops.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "c9da7784eb9a222dd72e4f4cfbd74016ba5a10a9099e184717fbb177dd679cb3",
+        "total_bytes": 459142,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 6080,
+        "vertices": 11729,
+        "parts": 14,
+        "materials": 3,
+        "textures": 0,
+        "height_m": 1.429,
+        "surface_area_m2": 2.822,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.5406,
+        "distinct_normals": 1250,
+        "total_bytes": 459142,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.3700000047683716,
+            0,
+            -0.3700000047683716
+          ],
+          "max": [
+            0.3700000047683716,
+            1.4290000246837735,
+            0.3700000047683716
+          ],
+          "extent": [
+            0.7400000095367432,
+            1.4290000246837735,
+            0.7400000095367432
+          ]
+        },
+        "fingerprint_hash": "206755ac4e8cd3c064bcf1eb6ae9e354105e39d88cc9c28cdac82ba0e0d9c81e"
+      }
+    },
+    {
+      "id": "o0005",
+      "item_id": "o0005",
+      "title": "Terracotta Bonsai Planter",
+      "category": "botanical",
+      "tier": "standard",
+      "points": 3,
+      "built": true,
+      "builder": "~blender-10k",
+      "arrivedAt": "2026-12-02T22:20:00Z",
+      "street_placement": {
+        "position": [
+          -1.7,
+          0,
+          -15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.2,
+        1.2
+      ],
+      "max_height_m": 1.5,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.5,
+          0.6
+        ]
+      },
+      "preview": "thumbs/o0005.svg",
+      "detail": {
+        "summary": "Footed glazed ceramic bonsai tray holding a winding multi-branch pine trunk, river-stone moss bed, and sculpted layered foliage pads.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/o0005.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0005/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.2 x 1.2 x 1.5 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": {
+        "gltfUrl": "parts/o0005/part.gltf",
+        "metaUrl": "parts/o0005/part.json",
+        "title": "Terracotta Bonsai Planter",
+        "note": "Footed glazed ceramic bonsai tray with moss mound, twisting multi-branch pine trunk, and five layered sculpted foliage pads.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "0d41952b3f833d60fe2b10c85979a3e3cc7194f24f1f198018738132190772a6",
+        "total_bytes": 572825,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 6228,
+        "vertices": 12451,
+        "parts": 16,
+        "materials": 4,
+        "textures": 0,
+        "height_m": 1.24,
+        "surface_area_m2": 4.989,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7491,
+        "distinct_normals": 912,
+        "total_bytes": 572825,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.5283960700035095,
+            0,
+            -0.44999998807907104
+          ],
+          "max": [
+            0.5383960008621216,
+            1.2400000095367432,
+            0.44999998807907104
+          ],
+          "extent": [
+            1.066792070865631,
+            1.2400000095367432,
+            0.8999999761581421
+          ]
+        },
+        "fingerprint_hash": "625ff1ab233ac7a12fae73211625780df33cc2733f9f5c74deac2fb3b85ab7f1"
+      }
+    },
+    {
+      "id": "o0006",
+      "item_id": "o0006",
+      "title": "Brass Mechanical Metronome",
+      "category": "music",
+      "tier": "starter",
+      "points": 1,
+      "built": true,
+      "builder": "~blender-10k",
+      "arrivedAt": "2026-12-02T22:25:00Z",
+      "street_placement": {
+        "position": [
+          1.7,
+          0,
+          -15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.8,
+        0.8
+      ],
+      "max_height_m": 1.2,
+      "envelope": {
+        "min": [
+          -0.4,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.4,
+          1.2,
+          0.4
+        ]
+      },
+      "preview": "thumbs/o0006.svg",
+      "detail": {
+        "summary": "Tapered walnut pyramid cabinet with recessed brushed-brass tempo scale, angled steel pendulum rod, sliding trapezoid weight, and side winding key.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/o0006.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0006/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.8 x 0.8 x 1.2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": {
+        "gltfUrl": "parts/o0006/part.gltf",
+        "metaUrl": "parts/o0006/part.json",
+        "title": "Brass Mechanical Metronome",
+        "note": "Tapered walnut pyramid metronome with brushed-brass tempo scale plate, angled steel pendulum rod, sliding brass weight, and side winding key.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "a9030e005613c935ce2ad89ffd29c54dd0ff5dad07e6b32ee842484f14825a2a",
+        "total_bytes": 119333,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 1716,
+        "vertices": 2863,
+        "parts": 8,
+        "materials": 3,
+        "textures": 0,
+        "height_m": 0.93,
+        "surface_area_m2": 1.929,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.6291,
+        "distinct_normals": 336,
+        "total_bytes": 119333,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.2199999988079071,
+            0,
+            -0.2749999761581421
+          ],
+          "max": [
+            0.2199999988079071,
+            0.9300000071525574,
+            0.2199999988079071
+          ],
+          "extent": [
+            0.4399999976158142,
+            0.9300000071525574,
+            0.4949999749660492
+          ]
+        },
+        "fingerprint_hash": "6059673b5bab54275fe992d17df11f0abcdfcc02fd3069efc7d3937ec9fe9329"
+      }
+    },
+    {
+      "id": "o0007",
+      "item_id": "o0007",
+      "title": "Cast-Iron Dutch Oven",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          5.1,
+          0,
+          -15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0007.svg",
+      "detail": {
+        "summary": "Enamelled heavy cast-iron Dutch oven with looped side handles, concentric flanged lid, and brushed brass lid knob.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0007.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0007/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0008",
+      "item_id": "o0008",
+      "title": "Gooseneck Pour-Over Kettle",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          8.5,
+          0,
+          -15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.1,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0008.svg",
+      "detail": {
+        "summary": "Matte steel pour-over coffee kettle with slender S-curved gooseneck spout, counterbalanced wooden handle, and vented finial lid.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0008.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0008/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0009",
+      "item_id": "o0009",
+      "title": "Ceramic Teapot with Bamboo Handle",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          11.9,
+          0,
+          -15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.1,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0009.svg",
+      "detail": {
+        "summary": "Wheel-thrown stoneware teapot with curved spout, arched bent-bamboo handle anchored to brass lugs, and recessed knobbed lid.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0009.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0009/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0010",
+      "item_id": "o0010",
+      "title": "Wooden Pepper Mill",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          15.3,
+          0,
+          -15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.6,
+        0.6
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.3,
+          0,
+          -0.3
+        ],
+        "max": [
+          0.3,
+          1.1,
+          0.3
+        ]
+      },
+      "preview": "thumbs/slot-o0010.svg",
+      "detail": {
+        "summary": "Lathe-turned walnut tabletop pepper grinder with waisted silhouette, stainless waist ring, and knurled brass tension finial.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0010.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0010/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.6 x 0.6 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0011",
+      "item_id": "o0011",
+      "title": "Copper Saucepan with Lid",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -15.3,
+          0,
+          -11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.2,
+        0.8
+      ],
+      "max_height_m": 0.9,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.6,
+          0.9,
+          0.4
+        ]
+      },
+      "preview": "thumbs/slot-o0011.svg",
+      "detail": {
+        "summary": "Hammered copper saucepan with riveted long cast-iron handle, rolled rim, and domed lid with arched handle.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0011.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0011/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.2 x 0.8 x 0.9 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0012",
+      "item_id": "o0012",
+      "title": "French Press Coffee Carafe",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -11.9,
+          0,
+          -11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.8,
+        0.8
+      ],
+      "max_height_m": 1.2,
+      "envelope": {
+        "min": [
+          -0.4,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.4,
+          1.2,
+          0.4
+        ]
+      },
+      "preview": "thumbs/slot-o0012.svg",
+      "detail": {
+        "summary": "Borosilicate glass carafe cradled in a ribbed steel frame with curved handle, domed lid, and central plunger knob.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0012.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0012/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.8 x 0.8 x 1.2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0013",
+      "item_id": "o0013",
+      "title": "Marble Mortar and Pestle",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -8.5,
+          0,
+          -11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 0.9,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          0.9,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0013.svg",
+      "detail": {
+        "summary": "Thick-walled turned veined-marble mortar bowl paired with a curved double-ended pestle resting along the rim.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0013.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0013/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 0.9 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0014",
+      "item_id": "o0014",
+      "title": "Stainless Citrus Juicer",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -5.1,
+          0,
+          -11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.8,
+        0.8
+      ],
+      "max_height_m": 0.8,
+      "envelope": {
+        "min": [
+          -0.4,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.4,
+          0.8,
+          0.4
+        ]
+      },
+      "preview": "thumbs/slot-o0014.svg",
+      "detail": {
+        "summary": "Fluted reamer cone set over a perforated strainer saucer and pouring catch basin with looped side handle.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0014.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0014/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.8 x 0.8 x 0.8 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0015",
+      "item_id": "o0015",
+      "title": "Ceramic Ramen Bowl and Chopsticks",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.7,
+          0,
+          -11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 0.8,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          0.8,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0015.svg",
+      "detail": {
+        "summary": "Footed glazed stoneware noodle bowl with tapered flared lip and a pair of tapered wooden chopsticks resting across the rim.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0015.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0015/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 0.8 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0016",
+      "item_id": "o0016",
+      "title": "Glass Honey Dipper Jar",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.7,
+          0,
+          -11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.8,
+        0.8
+      ],
+      "max_height_m": 1,
+      "envelope": {
+        "min": [
+          -0.4,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.4,
+          1,
+          0.4
+        ]
+      },
+      "preview": "thumbs/slot-o0016.svg",
+      "detail": {
+        "summary": "Hexagonal glass honey jar with cork stopper and a turned beechwood grooved honey dipper resting at an angle.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0016.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0016/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.8 x 0.8 x 1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0017",
+      "item_id": "o0017",
+      "title": "Lever Espresso Machine",
+      "category": "kitchen",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          5.1,
+          0,
+          -11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.2,
+        1.2
+      ],
+      "max_height_m": 1.4,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0017.svg",
+      "detail": {
+        "summary": "Compact chrome countertop lever espresso machine with cylindrical boiler dome, wood-handled pull lever, portafilter spout, and slatted drip tray.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0017.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0017/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.2 x 1.2 x 1.4 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0018",
+      "item_id": "o0018",
+      "title": "Stand Mixer with Steel Bowl",
+      "category": "kitchen",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          8.5,
+          0,
+          -11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.3,
+        1
+      ],
+      "max_height_m": 1.3,
+      "envelope": {
+        "min": [
+          -0.65,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.65,
+          1.3,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0018.svg",
+      "detail": {
+        "summary": "Tilting-head kitchen stand mixer with rounded enamelled motor housing, brushed steel mixing bowl, speed lever, and wire whisk attachment.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0018.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0018/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.3 x 1 x 1.3 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0019",
+      "item_id": "o0019",
+      "title": "Pleated Paper Table Lantern",
+      "category": "lighting",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          11.9,
+          0,
+          -11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.3,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.3,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0019.svg",
+      "detail": {
+        "summary": "Ribbed origami-pleated rice-paper lantern shade hovering over three slender tapered oak tripod legs and a brass socket collar.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0019.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0019/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 1.3 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0020",
+      "item_id": "o0020",
+      "title": "Storm Hurricane Oil Lantern",
+      "category": "lighting",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          15.3,
+          0,
+          -11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1.4,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1.4,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0020.svg",
+      "detail": {
+        "summary": "Enamelled tin fuel fount, bulged glass chimney globe protected by curved wire guards, vented hood cap, and arched carrying bail.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0020.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0020/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1.4 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0021",
+      "item_id": "o0021",
+      "title": "Brass Chamber Candlestick",
+      "category": "lighting",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -15.3,
+          0,
+          -8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0021.svg",
+      "detail": {
+        "summary": "Saucer-base spun brass candle holder with finger ring handle, flared drip bobeche, tapered beeswax pillar, and conical snuffer.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0021.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0021/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0022",
+      "item_id": "o0022",
+      "title": "Articulated Architect Desk Lamp",
+      "category": "lighting",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -11.9,
+          0,
+          -8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.4,
+        1
+      ],
+      "max_height_m": 1.8,
+      "envelope": {
+        "min": [
+          -0.7,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.7,
+          1.8,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0022.svg",
+      "detail": {
+        "summary": "Weighted circular clamp base supporting twin spring-tensioned parallelogram arms, winged pivot joints, and a vented parabolic dome shade.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0022.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0022/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.4 x 1 x 1.8 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0023",
+      "item_id": "o0023",
+      "title": "Mid-Century Tripod Floor Lamp",
+      "category": "lighting",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -8.5,
+          0,
+          -8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.4,
+        1.4
+      ],
+      "max_height_m": 2.4,
+      "envelope": {
+        "min": [
+          -0.7,
+          0,
+          -0.7
+        ],
+        "max": [
+          0.7,
+          2.4,
+          0.7
+        ]
+      },
+      "preview": "thumbs/slot-o0023.svg",
+      "detail": {
+        "summary": "Three slender brass-tipped walnut legs converging through a turned collar beneath a gently tapered linen drum shade and pull cord.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0023.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0023/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.4 x 1.4 x 2.4 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0024",
+      "item_id": "o0024",
+      "title": "Six-Arm Brass Chandelier",
+      "category": "lighting",
+      "tier": "showcase",
+      "points": 6,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -5.1,
+          0,
+          -8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        2,
+        2
+      ],
+      "max_height_m": 1.8,
+      "envelope": {
+        "min": [
+          -1,
+          0,
+          -1
+        ],
+        "max": [
+          1,
+          1.8,
+          1
+        ]
+      },
+      "preview": "thumbs/slot-o0024.svg",
+      "detail": {
+        "summary": "Turned central brass column with six S-curved sweeping arms, glass tulip shades, ceiling canopy rose, and linked suspension chain.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 50,
+          "model": "heavy",
+          "label": "heavy effort",
+          "why": "Clean Blender silhouette with 4+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0024.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0024/part.gltf + part.json (<= 2 MiB)",
+          "12000–55000 triangles, >= 4 PBR materials",
+          "Grounded at Y = 0 inside 2 x 2 x 1.8 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0025",
+      "item_id": "o0025",
+      "title": "Mechanical Split-Flap Desk Clock",
+      "category": "tech",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.7,
+          0,
+          -8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.1,
+        0.8
+      ],
+      "max_height_m": 0.9,
+      "envelope": {
+        "min": [
+          -0.55,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.55,
+          0.9,
+          0.4
+        ]
+      },
+      "preview": "thumbs/slot-o0025.svg",
+      "detail": {
+        "summary": "Rounded retro-modern desk flip clock with recessed split-flap numeral tiles, side setting wheel, and angled aluminum stand.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0025.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0025/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.1 x 0.8 x 0.9 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0026",
+      "item_id": "o0026",
+      "title": "Studio Condenser Microphone",
+      "category": "tech",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.7,
+          0,
+          -8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1.4,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1.4,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0026.svg",
+      "detail": {
+        "summary": "Large-diaphragm broadcast microphone suspended inside an elastic ring shock mount on a weighted desktop pedestal with mesh grille head.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0026.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0026/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1.4 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0027",
+      "item_id": "o0027",
+      "title": "Over-Ear Studio Headphones",
+      "category": "tech",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          5.1,
+          0,
+          -8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.1,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0027.svg",
+      "detail": {
+        "summary": "Padded stitched headband arching into pivoted brushed-metal yokes, cushioned earcups, and coiled cable plug on a curved wooden stand.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0027.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0027/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0028",
+      "item_id": "o0028",
+      "title": "Analog Pocket Compass",
+      "category": "tech",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          8.5,
+          0,
+          -8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.8,
+        0.8
+      ],
+      "max_height_m": 0.6,
+      "envelope": {
+        "min": [
+          -0.4,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.4,
+          0.6,
+          0.4
+        ]
+      },
+      "preview": "thumbs/slot-o0028.svg",
+      "detail": {
+        "summary": "Hinged brushed-brass pocket compass with open lid, graduated bezel ring, suspended diamond needle, and thumb sighting loop.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0028.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0028/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.8 x 0.8 x 0.6 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0029",
+      "item_id": "o0029",
+      "title": "Direct-Drive Vinyl Turntable",
+      "category": "tech",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          11.9,
+          0,
+          -8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.6,
+        1.3
+      ],
+      "max_height_m": 1,
+      "envelope": {
+        "min": [
+          -0.8,
+          0,
+          -0.65
+        ],
+        "max": [
+          0.8,
+          1,
+          0.65
+        ]
+      },
+      "preview": "thumbs/slot-o0029.svg",
+      "detail": {
+        "summary": "Walnut plinth record player with strobed aluminum platter, grooved vinyl LP, S-curved counterweight tonearm, headshell, and pitch slider.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0029.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0029/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.6 x 1.3 x 1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0030",
+      "item_id": "o0030",
+      "title": "Manual Portable Typewriter",
+      "category": "tech",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          15.3,
+          0,
+          -8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.5,
+        1.5
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.75,
+          0,
+          -0.75
+        ],
+        "max": [
+          0.75,
+          1.1,
+          0.75
+        ]
+      },
+      "preview": "thumbs/slot-o0030.svg",
+      "detail": {
+        "summary": "Sculpted enamelled-metal manual typewriter with stepped circular keybank, rubber platen roller, carriage return lever, and dual ribbon spools.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0030.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0030/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.5 x 1.5 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0031",
+      "item_id": "o0031",
+      "title": "Desktop Analog Oscilloscope",
+      "category": "tech",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -15.3,
+          0,
+          -5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.4,
+        1.2
+      ],
+      "max_height_m": 1.2,
+      "envelope": {
+        "min": [
+          -0.7,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.7,
+          1.2,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0031.svg",
+      "detail": {
+        "summary": "Vented steel laboratory enclosure with hooded gridded CRT screen, rows of fluted rotary attenuator dials, BNC jacks, and carrying handle.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0031.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0031/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.4 x 1.2 x 1.2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0032",
+      "item_id": "o0032",
+      "title": "Brass Refracting Telescope on Tripod",
+      "category": "tech",
+      "tier": "showcase",
+      "points": 6,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -11.9,
+          0,
+          -5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.8,
+        1.8
+      ],
+      "max_height_m": 2.4,
+      "envelope": {
+        "min": [
+          -0.9,
+          0,
+          -0.9
+        ],
+        "max": [
+          0.9,
+          2.4,
+          0.9
+        ]
+      },
+      "preview": "thumbs/slot-o0032.svg",
+      "detail": {
+        "summary": "Long tapered polished-brass optical tube with dew shield, finder scope, rack-and-pinion focuser, alt-azimuth yoke, and splayed mahogany tripod.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 50,
+          "model": "heavy",
+          "label": "heavy effort",
+          "why": "Clean Blender silhouette with 4+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0032.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0032/part.gltf + part.json (<= 2 MiB)",
+          "12000–55000 triangles, >= 4 PBR materials",
+          "Grounded at Y = 0 inside 1.8 x 1.8 x 2.4 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0033",
+      "item_id": "o0033",
+      "title": "Turned Wooden Milking Stool",
+      "category": "furniture",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -8.5,
+          0,
+          -5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.2,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.2,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0033.svg",
+      "detail": {
+        "summary": "Thick circular dished ash seat supported by three angled lathe-turned splayed legs wedged cleanly through the seat face.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0033.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0033/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 1.2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0034",
+      "item_id": "o0034",
+      "title": "Spindle-Back Nursery Rocking Chair",
+      "category": "furniture",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -5.1,
+          0,
+          -5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.5,
+        1.6
+      ],
+      "max_height_m": 1.8,
+      "envelope": {
+        "min": [
+          -0.75,
+          0,
+          -0.8
+        ],
+        "max": [
+          0.75,
+          1.8,
+          0.8
+        ]
+      },
+      "preview": "thumbs/slot-o0034.svg",
+      "detail": {
+        "summary": "Curved wooden rockers supporting turned legs, contoured saddle seat, fanned dowel backrest spindles, and steam-bent crest rail.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0034.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0034/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.5 x 1.6 x 1.8 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0035",
+      "item_id": "o0035",
+      "title": "Stacked Nested Side Tables",
+      "category": "furniture",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.7,
+          0,
+          -5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.3,
+        1.1
+      ],
+      "max_height_m": 1.2,
+      "envelope": {
+        "min": [
+          -0.65,
+          0,
+          -0.55
+        ],
+        "max": [
+          0.65,
+          1.2,
+          0.55
+        ]
+      },
+      "preview": "thumbs/slot-o0035.svg",
+      "detail": {
+        "summary": "Pair of bevelled walnut side tables with tapered cylindrical legs and subtle brass ferrules arranged in stepped nesting alignment.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0035.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0035/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.3 x 1.1 x 1.2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0036",
+      "item_id": "o0036",
+      "title": "Tufted Leather Club Armchair",
+      "category": "furniture",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.7,
+          0,
+          -5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.8,
+        1.8
+      ],
+      "max_height_m": 1.6,
+      "envelope": {
+        "min": [
+          -0.9,
+          0,
+          -0.9
+        ],
+        "max": [
+          0.9,
+          1.6,
+          0.9
+        ]
+      },
+      "preview": "thumbs/slot-o0036.svg",
+      "detail": {
+        "summary": "Rolled-arm leather club chair with deep seat cushion, curved back contour, brass nailhead trim accents, and turned hardwood bun feet.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0036.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0036/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.8 x 1.8 x 1.6 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0037",
+      "item_id": "o0037",
+      "title": "Slatted Mid-Century Credenza",
+      "category": "furniture",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          5.1,
+          0,
+          -5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        2.4,
+        1
+      ],
+      "max_height_m": 1.4,
+      "envelope": {
+        "min": [
+          -1.2,
+          0,
+          -0.5
+        ],
+        "max": [
+          1.2,
+          1.4,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0037.svg",
+      "detail": {
+        "summary": "Low walnut sideboard cabinet with sliding slatted tambour doors, recessed brass pulls, bevelled frame surround, and splayed tapered legs.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0037.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0037/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 2.4 x 1 x 1.4 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0038",
+      "item_id": "o0038",
+      "title": "Drafting Architect Trestle Table",
+      "category": "furniture",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          8.5,
+          0,
+          -5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        2.2,
+        1.4
+      ],
+      "max_height_m": 1.8,
+      "envelope": {
+        "min": [
+          -1.1,
+          0,
+          -0.7
+        ],
+        "max": [
+          1.1,
+          1.8,
+          0.7
+        ]
+      },
+      "preview": "thumbs/slot-o0038.svg",
+      "detail": {
+        "summary": "A-frame timber trestle legs joined by pegged stretchers supporting an inclined drawing board with pencil ledge and brass tilt quadrants.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0038.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0038/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 2.2 x 1.4 x 1.8 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0039",
+      "item_id": "o0039",
+      "title": "Roll-Top Writing Desk",
+      "category": "furniture",
+      "tier": "showcase",
+      "points": 6,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          11.9,
+          0,
+          -5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        2.2,
+        1.5
+      ],
+      "max_height_m": 2,
+      "envelope": {
+        "min": [
+          -1.1,
+          0,
+          -0.75
+        ],
+        "max": [
+          1.1,
+          2,
+          0.75
+        ]
+      },
+      "preview": "thumbs/slot-o0039.svg",
+      "detail": {
+        "summary": "Pedestal oak writing desk with curved slatted tambour hood, interior pigeonhole cubbies, brass drawer pulls, and moulded base plinth.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 50,
+          "model": "heavy",
+          "label": "heavy effort",
+          "why": "Clean Blender silhouette with 4+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0039.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0039/part.gltf + part.json (<= 2 MiB)",
+          "12000–55000 triangles, >= 4 PBR materials",
+          "Grounded at Y = 0 inside 2.2 x 1.5 x 2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0040",
+      "item_id": "o0040",
+      "title": "Fluted Terracotta Monstera Pot",
+      "category": "botanical",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          15.3,
+          0,
+          -5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.1,
+        1.1
+      ],
+      "max_height_m": 1.6,
+      "envelope": {
+        "min": [
+          -0.55,
+          0,
+          -0.55
+        ],
+        "max": [
+          0.55,
+          1.6,
+          0.55
+        ]
+      },
+      "preview": "thumbs/slot-o0040.svg",
+      "detail": {
+        "summary": "Vertical-ribbed clay planter on a matching saucer holding arched stems and fenestrated broad tropical leaves.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0040.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0040/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.1 x 1.1 x 1.6 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0041",
+      "item_id": "o0041",
+      "title": "Glass Terrarium Wardian Dome",
+      "category": "botanical",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -15.3,
+          0,
+          -1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.4,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.4,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0041.svg",
+      "detail": {
+        "summary": "Hexagonal faceted brass-framed glass botanical dome over a pebble-and-moss mound housing miniature ferns and succulents.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0041.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0041/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 1.4 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0042",
+      "item_id": "o0042",
+      "title": "Hanging Macrame Planter Basket",
+      "category": "botanical",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -11.9,
+          0,
+          -1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.6,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.6,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0042.svg",
+      "detail": {
+        "summary": "Glazed ceramic bowl cradled by knotted cords converging to a wooden ring with cascading trailing ivy vines.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0042.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0042/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 1.6 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0043",
+      "item_id": "o0043",
+      "title": "Woven Rattan Vase with Pampas",
+      "category": "botanical",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -8.5,
+          0,
+          -1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1.6,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1.6,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0043.svg",
+      "detail": {
+        "summary": "Tapered hourglass woven-reed floor vase filled with curved feathery seed plumes and eucalyptus branches.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0043.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0043/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1.6 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0044",
+      "item_id": "o0044",
+      "title": "Potted Fiddle-Leaf Fig Tree",
+      "category": "botanical",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -5.1,
+          0,
+          -1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.4,
+        1.4
+      ],
+      "max_height_m": 2.4,
+      "envelope": {
+        "min": [
+          -0.7,
+          0,
+          -0.7
+        ],
+        "max": [
+          0.7,
+          2.4,
+          0.7
+        ]
+      },
+      "preview": "thumbs/slot-o0044.svg",
+      "detail": {
+        "summary": "Hand-thrown speckled stoneware cylinder planter with branching woody trunk and broad veined undulating fiddle-shaped leaves.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0044.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0044/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.4 x 1.4 x 2.4 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0045",
+      "item_id": "o0045",
+      "title": "Orchid Ceramic Boat Planter",
+      "category": "botanical",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.7,
+          0,
+          -1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.3,
+        0.9
+      ],
+      "max_height_m": 1.5,
+      "envelope": {
+        "min": [
+          -0.65,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.65,
+          1.5,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0045.svg",
+      "detail": {
+        "summary": "Glazed oval porcelain vessel holding moss, arching bamboo stakes, glossy basal leaves, and tiered moth orchid blooms.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0045.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0045/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.3 x 0.9 x 1.5 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0046",
+      "item_id": "o0046",
+      "title": "Concert Ukulele on Stand",
+      "category": "music",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.7,
+          0,
+          -1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1.5,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1.5,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0046.svg",
+      "detail": {
+        "summary": "Figure-eight koa-wood ukulele with rosette soundhole, fretted fingerboard, four geared tuning pegs, and folding wooden A-frame stand.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0046.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0046/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1.5 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0047",
+      "item_id": "o0047",
+      "title": "Brass Handbell with Turned Handle",
+      "category": "music",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          5.1,
+          0,
+          -1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.7,
+        0.7
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.35,
+          0,
+          -0.35
+        ],
+        "max": [
+          0.35,
+          1.1,
+          0.35
+        ]
+      },
+      "preview": "thumbs/slot-o0047.svg",
+      "detail": {
+        "summary": "Flared spun-brass bell skirt with visible interior clapper bead, waist collar, and lathe-turned ebony grip handle.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0047.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0047/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.7 x 0.7 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0048",
+      "item_id": "o0048",
+      "title": "Wooden Conga Hand Drum",
+      "category": "music",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          8.5,
+          0,
+          -1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1.5,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1.5,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0048.svg",
+      "detail": {
+        "summary": "Barrel-stave curved mahogany drum body encircled by chrome tension hoops, tuning lugs, and taut parchment drumhead.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0048.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0048/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1.5 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0049",
+      "item_id": "o0049",
+      "title": "Acoustic Dreadnought Guitar on Stand",
+      "category": "music",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          11.9,
+          0,
+          -1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.2,
+        1.1
+      ],
+      "max_height_m": 1.9,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.55
+        ],
+        "max": [
+          0.6,
+          1.9,
+          0.55
+        ]
+      },
+      "preview": "thumbs/slot-o0049.svg",
+      "detail": {
+        "summary": "Spruce-and-rosewood acoustic guitar with curved waist, bridge saddle, slotted rosette, headstock tuners, and padded floor stand.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0049.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0049/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.2 x 1.1 x 1.9 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0050",
+      "item_id": "o0050",
+      "title": "Brass Bb Trumpet on Velvet Rest",
+      "category": "music",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          15.3,
+          0,
+          -1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.4,
+        0.8
+      ],
+      "max_height_m": 0.9,
+      "envelope": {
+        "min": [
+          -0.7,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.7,
+          0.9,
+          0.4
+        ]
+      },
+      "preview": "thumbs/slot-o0050.svg",
+      "detail": {
+        "summary": "Looped brass tubing with flared exponential bell, three piston valve casings with pearl buttons, finger rings, and mouthpiece.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0050.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0050/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.4 x 0.8 x 0.9 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0051",
+      "item_id": "o0051",
+      "title": "Violin and Bow on Display Cradle",
+      "category": "music",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -15.3,
+          0,
+          1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.2,
+        0.9
+      ],
+      "max_height_m": 1.3,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.6,
+          1.3,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0051.svg",
+      "detail": {
+        "summary": "Carved spruce-top violin with F-holes, chinrest, tailpiece, scrolled pegbox, and horsehair bow resting diagonally on a display stand.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0051.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0051/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.2 x 0.9 x 1.3 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0052",
+      "item_id": "o0052",
+      "title": "Upright Studio Piano and Bench",
+      "category": "music",
+      "tier": "showcase",
+      "points": 6,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -11.9,
+          0,
+          1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        2.2,
+        1.4
+      ],
+      "max_height_m": 2,
+      "envelope": {
+        "min": [
+          -1.1,
+          0,
+          -0.7
+        ],
+        "max": [
+          1.1,
+          2,
+          0.7
+        ]
+      },
+      "preview": "thumbs/slot-o0052.svg",
+      "detail": {
+        "summary": "Polished walnut upright piano with curved cheek blocks, 88-key keyboard bed, music desk, brass pedals, and matching tufted bench.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 50,
+          "model": "heavy",
+          "label": "heavy effort",
+          "why": "Clean Blender silhouette with 4+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0052.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0052/part.gltf + part.json (<= 2 MiB)",
+          "12000–55000 triangles, >= 4 PBR materials",
+          "Grounded at Y = 0 inside 2.2 x 1.4 x 2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0053",
+      "item_id": "o0053",
+      "title": "Wooden Carpenter Block Plane",
+      "category": "tools",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -8.5,
+          0,
+          1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.1,
+        0.6
+      ],
+      "max_height_m": 0.7,
+      "envelope": {
+        "min": [
+          -0.55,
+          0,
+          -0.3
+        ],
+        "max": [
+          0.55,
+          0.7,
+          0.3
+        ]
+      },
+      "preview": "thumbs/slot-o0053.svg",
+      "detail": {
+        "summary": "Contoured beechwood plane body with angled steel iron blade, brass adjustment wheel, front knob, and curved rear tote handle.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0053.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0053/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.1 x 0.6 x 0.7 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0054",
+      "item_id": "o0054",
+      "title": "Brass-Backed Dovetail Hand Saw",
+      "category": "tools",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -5.1,
+          0,
+          1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.3,
+        0.7
+      ],
+      "max_height_m": 0.7,
+      "envelope": {
+        "min": [
+          -0.65,
+          0,
+          -0.35
+        ],
+        "max": [
+          0.65,
+          0.7,
+          0.35
+        ]
+      },
+      "preview": "thumbs/slot-o0054.svg",
+      "detail": {
+        "summary": "Tapered steel saw plate stiffened by a folded brass spine and anchored with brass split-nuts into a sculpted pistol-grip handle.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0054.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0054/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.3 x 0.7 x 0.7 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0055",
+      "item_id": "o0055",
+      "title": "Forged Claw Hammer",
+      "category": "tools",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.7,
+          0,
+          1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.2,
+        0.6
+      ],
+      "max_height_m": 0.6,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.3
+        ],
+        "max": [
+          0.6,
+          0.6,
+          0.3
+        ]
+      },
+      "preview": "thumbs/slot-o0055.svg",
+      "detail": {
+        "summary": "Curved hickory grip handle wedged into a drop-forged steel head with bell poll face and split curved nail-pulling claw.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0055.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0055/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.2 x 0.6 x 0.6 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0056",
+      "item_id": "o0056",
+      "title": "Machinist Brass Vernier Caliper",
+      "category": "tools",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.7,
+          0,
+          1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.2,
+        0.6
+      ],
+      "max_height_m": 0.5,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.3
+        ],
+        "max": [
+          0.6,
+          0.5,
+          0.3
+        ]
+      },
+      "preview": "thumbs/slot-o0056.svg",
+      "detail": {
+        "summary": "Graduated steel beam with fixed and sliding measurement jaws, inside nibs, thumb roller, and knurled locking screw.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0056.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0056/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.2 x 0.6 x 0.5 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0057",
+      "item_id": "o0057",
+      "title": "Cast-Iron Bench Vise",
+      "category": "tools",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          5.1,
+          0,
+          1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.2,
+        0.9
+      ],
+      "max_height_m": 0.9,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.6,
+          0.9,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0057.svg",
+      "detail": {
+        "summary": "Swivel-base enamelled cast-iron workshop vise with serrated steel jaws, enclosed slide bar, anvil horn, and T-bar screw handle.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0057.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0057/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.2 x 0.9 x 0.9 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0058",
+      "item_id": "o0058",
+      "title": "Vintage Cast-Iron Sewing Machine",
+      "category": "tools",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          8.5,
+          0,
+          1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.6,
+        1
+      ],
+      "max_height_m": 1.3,
+      "envelope": {
+        "min": [
+          -0.8,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.8,
+          1.3,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0058.svg",
+      "detail": {
+        "summary": "Curved glossy black cast-iron harp arm with gold pinstripes, handwheel, tension dial, presser foot needle bar, and wooden base box.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0058.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0058/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.6 x 1 x 1.3 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0059",
+      "item_id": "o0059",
+      "title": "Benchtop Pillar Drill Press",
+      "category": "tools",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          11.9,
+          0,
+          1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.2,
+        1.2
+      ],
+      "max_height_m": 2,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          2,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0059.svg",
+      "detail": {
+        "summary": "Slotted cast-iron base, vertical steel column, crank-adjustable work table, three-spoke quill feed handles, and hooded belt housing.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0059.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0059/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.2 x 1.2 x 2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0060",
+      "item_id": "o0060",
+      "title": "Brass Terrestrial Table Globe",
+      "category": "desk",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          15.3,
+          0,
+          1.7
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.4,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.4,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0060.svg",
+      "detail": {
+        "summary": "Tilted meridian-ringed world globe on a lathe-turned walnut pedestal with stepped circular base and brass degree arc.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0060.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0060/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 1.4 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0061",
+      "item_id": "o0061",
+      "title": "Fountain Pen and Glass Inkwell",
+      "category": "desk",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -15.3,
+          0,
+          5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.7
+      ],
+      "max_height_m": 0.7,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.35
+        ],
+        "max": [
+          0.45,
+          0.7,
+          0.35
+        ]
+      },
+      "preview": "thumbs/slot-o0061.svg",
+      "detail": {
+        "summary": "Faceted cut-glass ink bottle with hinged brass cap paired with a tapered resin fountain pen and gold nib resting on a cradle.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0061.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0061/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.7 x 0.7 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0062",
+      "item_id": "o0062",
+      "title": "Turned Wooden Sand Hourglass",
+      "category": "desk",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -11.9,
+          0,
+          5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.7,
+        0.7
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.35,
+          0,
+          -0.35
+        ],
+        "max": [
+          0.35,
+          1.1,
+          0.35
+        ]
+      },
+      "preview": "thumbs/slot-o0062.svg",
+      "detail": {
+        "summary": "Pinched double-bulb glass timer framed by four slender turned brass pillars between two chamfered walnut end caps.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0062.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0062/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.7 x 0.7 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0063",
+      "item_id": "o0063",
+      "title": "Brass Desk Magnifying Glass",
+      "category": "desk",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -8.5,
+          0,
+          5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        0.7
+      ],
+      "max_height_m": 0.6,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.35
+        ],
+        "max": [
+          0.5,
+          0.6,
+          0.35
+        ]
+      },
+      "preview": "thumbs/slot-o0063.svg",
+      "detail": {
+        "summary": "Thick convex lens clasped in a beaded brass bezel attached to a fluted turned ebony handle resting on a display block.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0063.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0063/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 0.7 x 0.6 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0064",
+      "item_id": "o0064",
+      "title": "Stacked Leather-Bound Volumes",
+      "category": "desk",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -5.1,
+          0,
+          5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        0.9
+      ],
+      "max_height_m": 0.9,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.5,
+          0.9,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0064.svg",
+      "detail": {
+        "summary": "Four varied hardcover books with raised spine bands, bevelled boards, recessed page blocks, and a silk ribbon bookmark.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0064.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0064/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 0.9 x 0.9 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0065",
+      "item_id": "o0065",
+      "title": "Brass Armillary Sphere",
+      "category": "desk",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.7,
+          0,
+          5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.1,
+        1.1
+      ],
+      "max_height_m": 1.5,
+      "envelope": {
+        "min": [
+          -0.55,
+          0,
+          -0.55
+        ],
+        "max": [
+          0.55,
+          1.5,
+          0.55
+        ]
+      },
+      "preview": "thumbs/slot-o0065.svg",
+      "detail": {
+        "summary": "Nested calibrated equatorial, ecliptic, and meridian brass rings pierced by a polar arrow axis atop a stepped wooden plinth.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0065.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0065/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.1 x 1.1 x 1.5 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0066",
+      "item_id": "o0066",
+      "title": "Wooden Apothecary Drawer Chest",
+      "category": "desk",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.7,
+          0,
+          5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.5,
+        1
+      ],
+      "max_height_m": 1.3,
+      "envelope": {
+        "min": [
+          -0.75,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.75,
+          1.3,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0066.svg",
+      "detail": {
+        "summary": "Compact twelve-drawer walnut cabinet with brass label frames, curved cup pulls, dovetailed carcass, and moulded cornice top.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0066.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0066/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.5 x 1 x 1.3 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0067",
+      "item_id": "o0067",
+      "title": "Staunton Chess King and Queen Pair",
+      "category": "tabletop",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          5.1,
+          0,
+          5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.7
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.35
+        ],
+        "max": [
+          0.45,
+          1.1,
+          0.35
+        ]
+      },
+      "preview": "thumbs/slot-o0067.svg",
+      "detail": {
+        "summary": "Two lathe-turned weighted boxwood and ebony tournament chess pieces with scalloped coronet, cross finial, and felted bases.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0067.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0067/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.7 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0068",
+      "item_id": "o0068",
+      "title": "Brass Balancing Bird Sculpture",
+      "category": "tabletop",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          8.5,
+          0,
+          5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        0.9
+      ],
+      "max_height_m": 1,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.5,
+          1,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0068.svg",
+      "detail": {
+        "summary": "Swept-wing stylized brass bird poised by its beak tip on a tapered conical pedestal column.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0068.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0068/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 0.9 x 1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0069",
+      "item_id": "o0069",
+      "title": "Carved Wooden Nested Matryoshka Trio",
+      "category": "tabletop",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          11.9,
+          0,
+          5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.1,
+        0.6
+      ],
+      "max_height_m": 1,
+      "envelope": {
+        "min": [
+          -0.55,
+          0,
+          -0.3
+        ],
+        "max": [
+          0.55,
+          1,
+          0.3
+        ]
+      },
+      "preview": "thumbs/slot-o0069.svg",
+      "detail": {
+        "summary": "Three graduated lathe-turned painted wooden nesting dolls standing in stepped scale with crisp waist seams.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0069.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0069/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.1 x 0.6 x 1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0070",
+      "item_id": "o0070",
+      "title": "Ceramic Ramen Maneki-Neko Figurine",
+      "category": "tabletop",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          15.3,
+          0,
+          5.1
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.8,
+        0.8
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.4,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.4,
+          1.1,
+          0.4
+        ]
+      },
+      "preview": "thumbs/slot-o0070.svg",
+      "detail": {
+        "summary": "Glazed porcelain seated beckoning cat with raised curved paw, collar bell, rounded ears, and sculpted cushion base.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0070.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0070/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.8 x 0.8 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0071",
+      "item_id": "o0071",
+      "title": "Wooden Folding Chessboard Set",
+      "category": "tabletop",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -15.3,
+          0,
+          8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.6,
+        1.6
+      ],
+      "max_height_m": 0.9,
+      "envelope": {
+        "min": [
+          -0.8,
+          0,
+          -0.8
+        ],
+        "max": [
+          0.8,
+          0.9,
+          0.8
+        ]
+      },
+      "preview": "thumbs/slot-o0071.svg",
+      "detail": {
+        "summary": "Inlaid walnut-and-maple hinged chessboard with bevelled border trim and twelve sculpted opening pieces arranged in play.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0071.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0071/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.6 x 1.6 x 0.9 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0072",
+      "item_id": "o0072",
+      "title": "Glass Ship in a Corked Bottle",
+      "category": "tabletop",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -11.9,
+          0,
+          8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.4,
+        0.8
+      ],
+      "max_height_m": 0.9,
+      "envelope": {
+        "min": [
+          -0.7,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.7,
+          0.9,
+          0.4
+        ]
+      },
+      "preview": "thumbs/slot-o0072.svg",
+      "detail": {
+        "summary": "Horizontal green-tinted blown glass bottle resting on a carved oak cradle housing a three-masted rigged schooner miniature.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0072.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0072/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.4 x 0.8 x 0.9 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0073",
+      "item_id": "o0073",
+      "title": "Fluted Greek Amphora Vase",
+      "category": "ceramics",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -8.5,
+          0,
+          8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1.5,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1.5,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0073.svg",
+      "detail": {
+        "summary": "Two-handled terracotta storage vessel with narrow footed base, swelling ovoid belly, tapered neck, and arched ribbon handles.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0073.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0073/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1.5 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0074",
+      "item_id": "o0074",
+      "title": "Glazed Ginger Jar with Domed Lid",
+      "category": "ceramics",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -5.1,
+          0,
+          8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1.3,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1.3,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0074.svg",
+      "detail": {
+        "summary": "Rounded cobalt-and-ivory porcelain temple jar with flared foot ring and domed cap crowned by a lotus bud finial.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0074.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0074/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1.3 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0075",
+      "item_id": "o0075",
+      "title": "Stoneware Pitcher with Pinched Spout",
+      "category": "ceramics",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.7,
+          0,
+          8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1.3,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1.3,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0075.svg",
+      "detail": {
+        "summary": "Wheel-thrown speckled clay water jug featuring thumb-rest strap handle, ribbed shoulder bands, and pinched pouring lip.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0075.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0075/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1.3 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0076",
+      "item_id": "o0076",
+      "title": "Celadon Teacup and Saucer Set",
+      "category": "ceramics",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.7,
+          0,
+          8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 0.7,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          0.7,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0076.svg",
+      "detail": {
+        "summary": "Delicate fluted jade-glazed porcelain teacup with looped ear handle seated on a recessed scalloped matching saucer.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0076.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0076/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 0.7 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0077",
+      "item_id": "o0077",
+      "title": "Tiered Ceramic Fruit Etagere",
+      "category": "ceramics",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          5.1,
+          0,
+          8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.1,
+        1.1
+      ],
+      "max_height_m": 1.5,
+      "envelope": {
+        "min": [
+          -0.55,
+          0,
+          -0.55
+        ],
+        "max": [
+          0.55,
+          1.5,
+          0.55
+        ]
+      },
+      "preview": "thumbs/slot-o0077.svg",
+      "detail": {
+        "summary": "Three graduated scalloped stoneware platters stacked along a turned brass central spindle with top ring handle.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0077.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0077/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.1 x 1.1 x 1.5 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0078",
+      "item_id": "o0078",
+      "title": "Brass Sextant in Open Cradle",
+      "category": "instruments",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          8.5,
+          0,
+          8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.1,
+        1
+      ],
+      "max_height_m": 1,
+      "envelope": {
+        "min": [
+          -0.55,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.55,
+          1,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0078.svg",
+      "detail": {
+        "summary": "Skeletal brass navigational arc with graduated limb, index mirror arm, horizon glass, sighting telescope, and wooden handle.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0078.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0078/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.1 x 1 x 1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0079",
+      "item_id": "o0079",
+      "title": "Laboratory Brass Balance Scale",
+      "category": "instruments",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          11.9,
+          0,
+          8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.3,
+        0.8
+      ],
+      "max_height_m": 1.3,
+      "envelope": {
+        "min": [
+          -0.65,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.65,
+          1.3,
+          0.4
+        ]
+      },
+      "preview": "thumbs/slot-o0079.svg",
+      "detail": {
+        "summary": "Pillar-mounted equal-arm apothecary beam scale with suspended chained brass weighing pans and stepped hardwood base.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0079.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0079/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.3 x 0.8 x 1.3 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0080",
+      "item_id": "o0080",
+      "title": "Glass Barometer Weather Swan",
+      "category": "instruments",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          15.3,
+          0,
+          8.5
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.8,
+        0.8
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.4,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.4,
+          1.1,
+          0.4
+        ]
+      },
+      "preview": "thumbs/slot-o0080.svg",
+      "detail": {
+        "summary": "Swelling blown-glass storm barometer flask with slender upturned gooseneck spout seated on a turned wooden coaster.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0080.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0080/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.8 x 0.8 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0081",
+      "item_id": "o0081",
+      "title": "Brass Compound Microscope",
+      "category": "instruments",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -15.3,
+          0,
+          11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1.1
+      ],
+      "max_height_m": 1.6,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.55
+        ],
+        "max": [
+          0.5,
+          1.6,
+          0.55
+        ]
+      },
+      "preview": "thumbs/slot-o0081.svg",
+      "detail": {
+        "summary": "Horseshoe cast-iron base, tilting limb, circular stage with clips, revolving nosepiece with three objective barrels, and focus wheels.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0081.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0081/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1.1 x 1.6 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0082",
+      "item_id": "o0082",
+      "title": "Mechanical Brass Orrery",
+      "category": "instruments",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -11.9,
+          0,
+          11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.5,
+        1.5
+      ],
+      "max_height_m": 1.3,
+      "envelope": {
+        "min": [
+          -0.75,
+          0,
+          -0.75
+        ],
+        "max": [
+          0.75,
+          1.3,
+          0.75
+        ]
+      },
+      "preview": "thumbs/slot-o0082.svg",
+      "detail": {
+        "summary": "Geared brass sun-and-planet desktop model with central gilded sphere, stepped gear train, and angled planet arms on a walnut base.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0082.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0082/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.5 x 1.5 x 1.3 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0083",
+      "item_id": "o0083",
+      "title": "Classic Steel Racing Bicycle Wheel",
+      "category": "transport",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -8.5,
+          0,
+          11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.4,
+        0.5
+      ],
+      "max_height_m": 1.4,
+      "envelope": {
+        "min": [
+          -0.7,
+          0,
+          -0.25
+        ],
+        "max": [
+          0.7,
+          1.4,
+          0.25
+        ]
+      },
+      "preview": "thumbs/slot-o0083.svg",
+      "detail": {
+        "summary": "Deep-section alloy rim laced with crossed steel spokes to a flanged hub with cassette cogs and treaded road tire.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0083.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0083/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.4 x 0.5 x 1.4 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0084",
+      "item_id": "o0084",
+      "title": "Wooden Clinker-Built Rowboat Miniature",
+      "category": "transport",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -5.1,
+          0,
+          11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.8,
+        0.9
+      ],
+      "max_height_m": 0.8,
+      "envelope": {
+        "min": [
+          -0.9,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.9,
+          0.8,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0084.svg",
+      "detail": {
+        "summary": "Curved lapstrake timber hull with interior ribs, three thwarts, brass oarlocks, and a pair of resting sculpted wooden oars.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0084.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0084/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.8 x 0.9 x 0.8 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0085",
+      "item_id": "o0085",
+      "title": "Vintage Leather Aviator Helmet and Goggles",
+      "category": "transport",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.7,
+          0,
+          11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.1,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0085.svg",
+      "detail": {
+        "summary": "Stitched panelled flight cap resting on a wooden headstand with split-lens brass-rimmed aviator goggles strapped across the brow.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0085.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0085/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0086",
+      "item_id": "o0086",
+      "title": "City Commuter Bicycle",
+      "category": "transport",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.7,
+          0,
+          11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        2.4,
+        1
+      ],
+      "max_height_m": 1.8,
+      "envelope": {
+        "min": [
+          -1.2,
+          0,
+          -0.5
+        ],
+        "max": [
+          1.2,
+          1.8,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0086.svg",
+      "detail": {
+        "summary": "Diamond-frame steel commuter bicycle with spoked wheels, fenders, curved swept handlebars, sprung leather saddle, chainring, and rear rack.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0086.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0086/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 2.4 x 1 x 1.8 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0087",
+      "item_id": "o0087",
+      "title": "Classic Italian Motor Scooter",
+      "category": "transport",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          5.1,
+          0,
+          11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        2.2,
+        1.1
+      ],
+      "max_height_m": 1.7,
+      "envelope": {
+        "min": [
+          -1.1,
+          0,
+          -0.55
+        ],
+        "max": [
+          1.1,
+          1.7,
+          0.55
+        ]
+      },
+      "preview": "thumbs/slot-o0087.svg",
+      "detail": {
+        "summary": "Curved sheet-metal legshield scooter with round headlamp nacelle, stepped dual seat, side cowls, floorboard rails, and small spoked wheels.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0087.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0087/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 2.2 x 1.1 x 1.7 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0088",
+      "item_id": "o0088",
+      "title": "Steam Locomotive Table Model",
+      "category": "transport",
+      "tier": "showcase",
+      "points": 6,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          8.5,
+          0,
+          11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        2.6,
+        1
+      ],
+      "max_height_m": 1.4,
+      "envelope": {
+        "min": [
+          -1.3,
+          0,
+          -0.5
+        ],
+        "max": [
+          1.3,
+          1.4,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0088.svg",
+      "detail": {
+        "summary": "Cylindrical brass-banded boiler, flared smokestack, steam dome, cowcatcher, flanged driving wheels with coupling rods, and windowed cab.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 50,
+          "model": "heavy",
+          "label": "heavy effort",
+          "why": "Clean Blender silhouette with 4+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0088.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0088/part.gltf + part.json (<= 2 MiB)",
+          "12000–55000 triangles, >= 4 PBR materials",
+          "Grounded at Y = 0 inside 2.6 x 1 x 1.4 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0089",
+      "item_id": "o0089",
+      "title": "Enamel Campfire Coffee Percolator",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          11.9,
+          0,
+          11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1.1,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0089.svg",
+      "detail": {
+        "summary": "Speckled cobalt enamelled steel camp pot with hinged lid, clear glass perk knob, riveted handle, and curved pouring spout.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0089.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0089/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0090",
+      "item_id": "o0090",
+      "title": "Woven Bread Banneton Basket",
+      "category": "kitchen",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          15.3,
+          0,
+          11.9
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 0.7,
+      "envelope": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          0.7,
+          0.5
+        ]
+      },
+      "preview": "thumbs/slot-o0090.svg",
+      "detail": {
+        "summary": "Coiled cane proofing basket with spiral rattan ridges holding a scored crusty artisan sourdough boule.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0090.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0090/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1 x 1 x 0.7 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0091",
+      "item_id": "o0091",
+      "title": "Woven Ottoman Footstool",
+      "category": "furniture",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -15.3,
+          0,
+          15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.2,
+        1.2
+      ],
+      "max_height_m": 0.9,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          0.9,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0091.svg",
+      "detail": {
+        "summary": "Cylindrical ribbed woven-jute pouf cushion resting on four short tapered turned oak peg legs.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0091.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0091/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.2 x 1.2 x 0.9 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0092",
+      "item_id": "o0092",
+      "title": "Mushroom Opalescent Glass Table Lamp",
+      "category": "lighting",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -11.9,
+          0,
+          15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1.2,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1.2,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0092.svg",
+      "detail": {
+        "summary": "Single continuous swirled blown-glass base flaring seamlessly into a wide domed opalescent mushroom shade.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0092.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0092/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1.2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0093",
+      "item_id": "o0093",
+      "title": "Retro Rotary Dial Desk Telephone",
+      "category": "tech",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -8.5,
+          0,
+          15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.1,
+        1.1
+      ],
+      "max_height_m": 1,
+      "envelope": {
+        "min": [
+          -0.55,
+          0,
+          -0.55
+        ],
+        "max": [
+          0.55,
+          1,
+          0.55
+        ]
+      },
+      "preview": "thumbs/slot-o0093.svg",
+      "detail": {
+        "summary": "Sculpted bakelite handset resting across twin cradle prongs above a sloped body with clear finger-wheel rotary dial.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0093.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0093/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.1 x 1.1 x 1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0094",
+      "item_id": "o0094",
+      "title": "Copper Long-Spout Watering Can",
+      "category": "botanical",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -5.1,
+          0,
+          15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.3,
+        0.8
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.65,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.65,
+          1.1,
+          0.4
+        ]
+      },
+      "preview": "thumbs/slot-o0094.svg",
+      "detail": {
+        "summary": "Tapered spun-copper reservoir with half-hooded top splash guard, sweeping rear handle, and long slender angled spout with rose head.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0094.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0094/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.3 x 0.8 x 1.1 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0095",
+      "item_id": "o0095",
+      "title": "Kalimba Thumb Piano",
+      "category": "music",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.7,
+          0,
+          15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.8,
+        0.9
+      ],
+      "max_height_m": 0.6,
+      "envelope": {
+        "min": [
+          -0.4,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.4,
+          0.6,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0095.svg",
+      "detail": {
+        "summary": "Hollow chamfered mahogany soundbox with circular soundhole, hardwood pressure bridge, and seventeen staggered curved steel tines.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0095.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0095/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.8 x 0.9 x 0.6 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0096",
+      "item_id": "o0096",
+      "title": "Leather Tool Roll with Chisels",
+      "category": "tools",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.7,
+          0,
+          15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.3,
+        0.9
+      ],
+      "max_height_m": 0.5,
+      "envelope": {
+        "min": [
+          -0.65,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.65,
+          0.5,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0096.svg",
+      "detail": {
+        "summary": "Unfurled stitched canvas-and-leather workshop roll displaying five graduated turned-handle woodworking chisels in stitched pockets.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0096.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0096/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 1.3 x 0.9 x 0.5 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0097",
+      "item_id": "o0097",
+      "title": "Articulated Wooden Artist Manikin",
+      "category": "desk",
+      "tier": "starter",
+      "points": 1,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          5.1,
+          0,
+          15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        0.9,
+        0.9
+      ],
+      "max_height_m": 1.5,
+      "envelope": {
+        "min": [
+          -0.45,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          1.5,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0097.svg",
+      "detail": {
+        "summary": "Ball-jointed beechwood figure drawing model posed mid-stride on a brass rod anchored to a circular turned wood stand.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 12,
+          "model": "light",
+          "label": "light effort",
+          "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0097.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0097/part.gltf + part.json (<= 2 MiB)",
+          "1200–8000 triangles, >= 2 PBR materials",
+          "Grounded at Y = 0 inside 0.9 x 0.9 x 1.5 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0098",
+      "item_id": "o0098",
+      "title": "Kinetic Brass Newton Cradle",
+      "category": "tabletop",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          8.5,
+          0,
+          15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.3,
+        0.9
+      ],
+      "max_height_m": 1.2,
+      "envelope": {
+        "min": [
+          -0.65,
+          0,
+          -0.45
+        ],
+        "max": [
+          0.65,
+          1.2,
+          0.45
+        ]
+      },
+      "preview": "thumbs/slot-o0098.svg",
+      "detail": {
+        "summary": "Arched brushed-steel twin frames anchored to a bevelled walnut plinth suspending five polished chrome spheres on V-strings.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0098.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0098/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.3 x 0.9 x 1.2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0099",
+      "item_id": "o0099",
+      "title": "Brass Nautical Ship Telegraph",
+      "category": "instruments",
+      "tier": "standard",
+      "points": 3,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          11.9,
+          0,
+          15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.1,
+        1.1
+      ],
+      "max_height_m": 2,
+      "envelope": {
+        "min": [
+          -0.55,
+          0,
+          -0.55
+        ],
+        "max": [
+          0.55,
+          2,
+          0.55
+        ]
+      },
+      "preview": "thumbs/slot-o0099.svg",
+      "detail": {
+        "summary": "Fluted pedestal engine-order telegraph column crowned by a dual-faced circular dial head and twin weighted brass lever handles.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0099.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0099/part.gltf + part.json (<= 2 MiB)",
+          "4500–24000 triangles, >= 3 PBR materials",
+          "Grounded at Y = 0 inside 1.1 x 1.1 x 2 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0100",
+      "item_id": "o0100",
+      "title": "Grandfather Longcase Clock",
+      "category": "furniture",
+      "tier": "showcase",
+      "points": 6,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          15.3,
+          0,
+          15.3
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1.3,
+        1.1
+      ],
+      "max_height_m": 2.8,
+      "envelope": {
+        "min": [
+          -0.65,
+          0,
+          -0.55
+        ],
+        "max": [
+          0.65,
+          2.8,
+          0.55
+        ]
+      },
+      "preview": "thumbs/slot-o0100.svg",
+      "detail": {
+        "summary": "Moulded mahogany tallcase clock with arched broken-pediment hood, glazed pendulum waist door, brass moon-phase dial, and hanging weights.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 50,
+          "model": "heavy",
+          "label": "heavy effort",
+          "why": "Clean Blender silhouette with 4+ PBR materials and curved/bevelled topology."
+        },
+        "preview": "thumbs/slot-o0100.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0100/part.gltf + part.json (<= 2 MiB)",
+          "12000–55000 triangles, >= 4 PBR materials",
+          "Grounded at Y = 0 inside 1.3 x 1.1 x 2.8 m",
+          "CC0-1.0 public domain dedication"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    }
+  ]
+}

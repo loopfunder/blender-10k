@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "catalog": "parts",
+  "index": "parts/index.json",
+  "checker": "prop-part.mjs",
+  "stage": "prop-part",
+  "registry": "build-parts-index.mjs",
+  "slotKind": "bundle",
+  "probeFile": "part.json",
+  "seedIds": [
+    "o0001",
+    "o0002",
+    "o0003",
+    "o0004",
+    "o0005",
+    "o0006"
+  ],
+  "specs": true,
+  "pages": [
+    "index.html",
+    "src",
+    "vendor",
+    "parts",
+    "LICENSE",
+    "LICENSE-ASSETS"
+  ]
+}

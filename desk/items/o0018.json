@@ -1,0 +1,70 @@
+{
+  "item_id": "o0018",
+  "title": "Stand Mixer with Steel Bowl",
+  "brief": "Stand Mixer with Steel Bowl (kitchen, Standard tier, CC0-1.0 public domain).\n\nTilting-head kitchen stand mixer with rounded enamelled motor housing, brushed steel mixing bowl, speed lever, and wire whisk attachment.\n\nSculpt in Blender and export a self-contained embedded glTF 2.0 bundle at parts/o0018/part.gltf plus parts/o0018/part.json (2 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 1.3 m x 1 m x 1.3 m.\nYour name on the object you sculpted.",
+  "acceptance": "1. Bundle contains only parts/o0018/part.gltf and parts/o0018/part.json (<= 2 MiB total, zero external URIs, licence CC0-1.0).\n2. Grounded at Y = 0 inside 1.3 m x 1 m footprint and <= 1.3 m height with zero floating disconnected islands.\n3. Geometry clears 4500..24000 triangles, >= 5 parts, >= 3 PBR materials, >= 15% off-axis curved/angled area, and >= 22 distinct face normals.",
+  "slot_path": "parts/o0018",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "category": "kitchen",
+    "tier": "standard",
+    "footprint_m": [
+      1.3,
+      1
+    ],
+    "max_height_m": 1.3,
+    "street_placement": {
+      "position": [
+        8.5,
+        0,
+        -11.9
+      ],
+      "rotation_y_deg": 0
+    },
+    "envelope": {
+      "min": [
+        -0.65,
+        0,
+        -0.5
+      ],
+      "max": [
+        0.65,
+        1.3,
+        0.5
+      ]
+    },
+    "limits": {
+      "max_files": 2,
+      "max_bytes": 2097152,
+      "max_vertices": 72000,
+      "min_triangles": 4500,
+      "max_triangles": 24000,
+      "min_parts": 5,
+      "min_materials": 3,
+      "min_surface_area_m2": 0.25,
+      "min_off_axis_area_share": 0.15,
+      "min_distinct_normals": 22,
+      "min_distance": 0.05
+    }
+  },
+  "detail": {
+    "summary": "Tilting-head kitchen stand mixer with rounded enamelled motor housing, brushed steel mixing bowl, speed lever, and wire whisk attachment.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 25,
+      "model": "standard",
+      "label": "standard effort",
+      "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+    },
+    "preview": "thumbs/slot-o0018.svg",
+    "needs": [
+      "Embedded glTF 2.0 at parts/o0018/part.gltf + part.json (<= 2 MiB)",
+      "4500–24000 triangles, >= 3 PBR materials",
+      "Grounded at Y = 0 inside 1.3 x 1 x 1.3 m",
+      "CC0-1.0 public domain dedication"
+    ]
+  }
+}

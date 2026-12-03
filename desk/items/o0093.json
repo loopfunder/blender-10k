@@ -1,0 +1,70 @@
+{
+  "item_id": "o0093",
+  "title": "Retro Rotary Dial Desk Telephone",
+  "brief": "Retro Rotary Dial Desk Telephone (tech, Starter tier, CC0-1.0 public domain).\n\nSculpted bakelite handset resting across twin cradle prongs above a sloped body with clear finger-wheel rotary dial.\n\nSculpt in Blender and export a self-contained embedded glTF 2.0 bundle at parts/o0093/part.gltf plus parts/o0093/part.json (2 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 1.1 m x 1.1 m x 1 m.\nYour name on the object you sculpted.",
+  "acceptance": "1. Bundle contains only parts/o0093/part.gltf and parts/o0093/part.json (<= 2 MiB total, zero external URIs, licence CC0-1.0).\n2. Grounded at Y = 0 inside 1.1 m x 1.1 m footprint and <= 1 m height with zero floating disconnected islands.\n3. Geometry clears 1200..8000 triangles, >= 3 parts, >= 2 PBR materials, >= 15% off-axis curved/angled area, and >= 18 distinct face normals.",
+  "slot_path": "parts/o0093",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "category": "tech",
+    "tier": "starter",
+    "footprint_m": [
+      1.1,
+      1.1
+    ],
+    "max_height_m": 1,
+    "street_placement": {
+      "position": [
+        -8.5,
+        0,
+        15.3
+      ],
+      "rotation_y_deg": 0
+    },
+    "envelope": {
+      "min": [
+        -0.55,
+        0,
+        -0.55
+      ],
+      "max": [
+        0.55,
+        1,
+        0.55
+      ]
+    },
+    "limits": {
+      "max_files": 2,
+      "max_bytes": 2097152,
+      "max_vertices": 24000,
+      "min_triangles": 1200,
+      "max_triangles": 8000,
+      "min_parts": 3,
+      "min_materials": 2,
+      "min_surface_area_m2": 0.12,
+      "min_off_axis_area_share": 0.15,
+      "min_distinct_normals": 18,
+      "min_distance": 0.04
+    }
+  },
+  "detail": {
+    "summary": "Sculpted bakelite handset resting across twin cradle prongs above a sloped body with clear finger-wheel rotary dial.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "label": "light effort",
+      "why": "Clean Blender silhouette with 2+ PBR materials and curved/bevelled topology."
+    },
+    "preview": "thumbs/slot-o0093.svg",
+    "needs": [
+      "Embedded glTF 2.0 at parts/o0093/part.gltf + part.json (<= 2 MiB)",
+      "1200–8000 triangles, >= 2 PBR materials",
+      "Grounded at Y = 0 inside 1.1 x 1.1 x 1 m",
+      "CC0-1.0 public domain dedication"
+    ]
+  }
+}

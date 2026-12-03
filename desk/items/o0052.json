@@ -1,0 +1,70 @@
+{
+  "item_id": "o0052",
+  "title": "Upright Studio Piano and Bench",
+  "brief": "Upright Studio Piano and Bench (music, Showcase tier, CC0-1.0 public domain).\n\nPolished walnut upright piano with curved cheek blocks, 88-key keyboard bed, music desk, brass pedals, and matching tufted bench.\n\nSculpt in Blender and export a self-contained embedded glTF 2.0 bundle at parts/o0052/part.gltf plus parts/o0052/part.json (2 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 2.2 m x 1.4 m x 2 m.\nYour name on the object you sculpted.",
+  "acceptance": "1. Bundle contains only parts/o0052/part.gltf and parts/o0052/part.json (<= 2 MiB total, zero external URIs, licence CC0-1.0).\n2. Grounded at Y = 0 inside 2.2 m x 1.4 m footprint and <= 2 m height with zero floating disconnected islands.\n3. Geometry clears 12000..55000 triangles, >= 8 parts, >= 4 PBR materials, >= 15% off-axis curved/angled area, and >= 28 distinct face normals.",
+  "slot_path": "parts/o0052",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "category": "music",
+    "tier": "showcase",
+    "footprint_m": [
+      2.2,
+      1.4
+    ],
+    "max_height_m": 2,
+    "street_placement": {
+      "position": [
+        -11.9,
+        0,
+        1.7
+      ],
+      "rotation_y_deg": 0
+    },
+    "envelope": {
+      "min": [
+        -1.1,
+        0,
+        -0.7
+      ],
+      "max": [
+        1.1,
+        2,
+        0.7
+      ]
+    },
+    "limits": {
+      "max_files": 2,
+      "max_bytes": 2097152,
+      "max_vertices": 165000,
+      "min_triangles": 12000,
+      "max_triangles": 55000,
+      "min_parts": 8,
+      "min_materials": 4,
+      "min_surface_area_m2": 0.45,
+      "min_off_axis_area_share": 0.15,
+      "min_distinct_normals": 28,
+      "min_distance": 0.06
+    }
+  },
+  "detail": {
+    "summary": "Polished walnut upright piano with curved cheek blocks, 88-key keyboard bed, music desk, brass pedals, and matching tufted bench.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 50,
+      "model": "heavy",
+      "label": "heavy effort",
+      "why": "Clean Blender silhouette with 4+ PBR materials and curved/bevelled topology."
+    },
+    "preview": "thumbs/slot-o0052.svg",
+    "needs": [
+      "Embedded glTF 2.0 at parts/o0052/part.gltf + part.json (<= 2 MiB)",
+      "12000–55000 triangles, >= 4 PBR materials",
+      "Grounded at Y = 0 inside 2.2 x 1.4 x 2 m",
+      "CC0-1.0 public domain dedication"
+    ]
+  }
+}

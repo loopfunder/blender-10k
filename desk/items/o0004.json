@@ -1,0 +1,70 @@
+{
+  "item_id": "o0004",
+  "title": "Bentwood Bistro Chair",
+  "brief": "Bentwood Bistro Chair (furniture, Standard tier, CC0-1.0 public domain).\n\nSteam-bent beechwood cafe chair with arched backrest loop, circular woven cane seat, under-seat stretcher ring, and gently splayed legs.\n\nSculpt in Blender and export a self-contained embedded glTF 2.0 bundle at parts/o0004/part.gltf plus parts/o0004/part.json (2 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 1.4 m x 1.4 m x 1.8 m.\nYour name on the object you sculpted.",
+  "acceptance": "1. Bundle contains only parts/o0004/part.gltf and parts/o0004/part.json (<= 2 MiB total, zero external URIs, licence CC0-1.0).\n2. Grounded at Y = 0 inside 1.4 m x 1.4 m footprint and <= 1.8 m height with zero floating disconnected islands.\n3. Geometry clears 4500..24000 triangles, >= 5 parts, >= 3 PBR materials, >= 15% off-axis curved/angled area, and >= 22 distinct face normals.",
+  "slot_path": "parts/o0004",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "category": "furniture",
+    "tier": "standard",
+    "footprint_m": [
+      1.4,
+      1.4
+    ],
+    "max_height_m": 1.8,
+    "street_placement": {
+      "position": [
+        -5.1,
+        0,
+        -15.3
+      ],
+      "rotation_y_deg": 0
+    },
+    "envelope": {
+      "min": [
+        -0.7,
+        0,
+        -0.7
+      ],
+      "max": [
+        0.7,
+        1.8,
+        0.7
+      ]
+    },
+    "limits": {
+      "max_files": 2,
+      "max_bytes": 2097152,
+      "max_vertices": 72000,
+      "min_triangles": 4500,
+      "max_triangles": 24000,
+      "min_parts": 5,
+      "min_materials": 3,
+      "min_surface_area_m2": 0.25,
+      "min_off_axis_area_share": 0.15,
+      "min_distinct_normals": 22,
+      "min_distance": 0.05
+    }
+  },
+  "detail": {
+    "summary": "Steam-bent beechwood cafe chair with arched backrest loop, circular woven cane seat, under-seat stretcher ring, and gently splayed legs.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 25,
+      "model": "standard",
+      "label": "standard effort",
+      "why": "Clean Blender silhouette with 3+ PBR materials and curved/bevelled topology."
+    },
+    "preview": "thumbs/o0004.svg",
+    "needs": [
+      "Embedded glTF 2.0 at parts/o0004/part.gltf + part.json (<= 2 MiB)",
+      "4500–24000 triangles, >= 3 PBR materials",
+      "Grounded at Y = 0 inside 1.4 x 1.4 x 1.8 m",
+      "CC0-1.0 public domain dedication"
+    ]
+  }
+}
