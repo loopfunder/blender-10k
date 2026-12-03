@@ -4,8 +4,8 @@
   "generated_by": "tools/registry/build-parts-index.mjs",
   "counts": {
     "total": 100,
-    "built": 6,
-    "open": 94
+    "built": 9,
+    "open": 91
   },
   "credits": [
     {
@@ -34,6 +34,23 @@
         {
           "id": "o0006",
           "title": "Brass Mechanical Metronome"
+        }
+      ]
+    },
+    {
+      "handle": "msanchezgrice",
+      "props": [
+        {
+          "id": "o0029",
+          "title": "Side B at Alder Studio"
+        },
+        {
+          "id": "o0058",
+          "title": "Marigold Stitchworks"
+        },
+        {
+          "id": "o0088",
+          "title": "Tideworks Yard Engine"
         }
       ]
     }
@@ -74,7 +91,7 @@
           0.4
         ]
       },
-      "preview": "thumbs/o0001.svg",
+      "preview": "shots/parts/o0001.jpg",
       "detail": {
         "summary": "Octagonal faceted cast-aluminum stovetop espresso maker with tapered upper chamber, matte black bakelite handle, lid finial, and pouring spout.",
         "tier": "starter",
@@ -173,7 +190,7 @@
           0.5
         ]
       },
-      "preview": "thumbs/o0002.svg",
+      "preview": "shots/parts/o0002.jpg",
       "detail": {
         "summary": "Weighted stepped brass pedestal desk lamp with curved gooseneck arm, cased emerald-glass trough shade, and beaded brass pull chain.",
         "tier": "standard",
@@ -272,7 +289,7 @@
           0.45
         ]
       },
-      "preview": "thumbs/o0003.svg",
+      "preview": "shots/parts/o0003.jpg",
       "detail": {
         "summary": "Classic medium-format twin-lens reflex camera with leatherette body, dual ringed chrome lenses, folding waist-level finder hood, and knurled advance knobs.",
         "tier": "standard",
@@ -371,7 +388,7 @@
           0.7
         ]
       },
-      "preview": "thumbs/o0004.svg",
+      "preview": "shots/parts/o0004.jpg",
       "detail": {
         "summary": "Steam-bent beechwood cafe chair with arched backrest loop, circular woven cane seat, under-seat stretcher ring, and gently splayed legs.",
         "tier": "standard",
@@ -470,7 +487,7 @@
           0.6
         ]
       },
-      "preview": "thumbs/o0005.svg",
+      "preview": "shots/parts/o0005.jpg",
       "detail": {
         "summary": "Footed glazed ceramic bonsai tray holding a winding multi-branch pine trunk, river-stone moss bed, and sculpted layered foliage pads.",
         "tier": "standard",
@@ -569,7 +586,7 @@
           0.4
         ]
       },
-      "preview": "thumbs/o0006.svg",
+      "preview": "shots/parts/o0006.jpg",
       "detail": {
         "summary": "Tapered walnut pyramid cabinet with recessed brushed-brass tempo scale, angled steel pendulum rod, sliding trapezoid weight, and side winding key.",
         "tier": "starter",
@@ -1872,8 +1889,8 @@
       "category": "tech",
       "tier": "standard",
       "points": 3,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "msanchezgrice",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -1900,7 +1917,7 @@
           0.65
         ]
       },
-      "preview": "thumbs/slot-o0029.svg",
+      "preview": "shots/parts/o0029-5c87f9549e1cc963beb840bdc2ed446a28fc72a5a7a204f4a8d8d6423d482a25.jpg",
       "detail": {
         "summary": "Walnut plinth record player with strobed aluminum platter, grooved vinyl LP, S-curved counterweight tonearm, headshell, and pitch slider.",
         "tier": "standard",
@@ -1918,8 +1935,51 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0029/part.gltf",
+        "metaUrl": "parts/o0029/part.json",
+        "title": "Side B at Alder Studio",
+        "note": "A walnut direct-drive deck with a turned strobe rim, incised playing bands, a two-colour paper label and a balanced S arm riding its cartridge.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "5c87f9549e1cc963beb840bdc2ed446a28fc72a5a7a204f4a8d8d6423d482a25",
+        "total_bytes": 1066040,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 18600,
+        "vertices": 28160,
+        "parts": 75,
+        "materials": 13,
+        "textures": 0,
+        "height_m": 0.28,
+        "surface_area_m2": 6.43,
+        "degenerate_triangles": 128,
+        "degenerate_ratio": 0.00683,
+        "off_axis_area_share": 0.163,
+        "distinct_normals": 1479,
+        "total_bytes": 1066040,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.512499988079071,
+            0,
+            -0.3970000336580389
+          ],
+          "max": [
+            0.512499988079071,
+            0.27950000444346784,
+            0.3675000071525574
+          ],
+          "extent": [
+            1.024999976158142,
+            0.27950000444346784,
+            0.7645000408105962
+          ]
+        },
+        "fingerprint_hash": "8453f05c4f656409206ae321f9bfe6756b57d83c02dca7f6c3b96d572830170a"
+      }
     },
     {
       "id": "o0030",
@@ -3496,8 +3556,8 @@
       "category": "tools",
       "tier": "standard",
       "points": 3,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "msanchezgrice",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -3524,7 +3584,7 @@
           0.5
         ]
       },
-      "preview": "thumbs/slot-o0058.svg",
+      "preview": "shots/parts/o0058-cfa8f8122081b3f6c1182f42cdf2bb65d09f708a533e928332a7f66700a0c437.jpg",
       "detail": {
         "summary": "Curved glossy black cast-iron harp arm with gold pinstripes, handwheel, tension dial, presser foot needle bar, and wooden base box.",
         "tier": "standard",
@@ -3542,8 +3602,51 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0058/part.gltf",
+        "metaUrl": "parts/o0058/part.json",
+        "title": "Marigold Stitchworks",
+        "note": "A walnut-box sewing machine with a sweeping ink-black harp, raised marigold goldwork, mulberry spool, nickel stitchwork and a spoked handwheel. An open throat frames a small muslin sample.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "cfa8f8122081b3f6c1182f42cdf2bb65d09f708a533e928332a7f66700a0c437",
+        "total_bytes": 604467,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 22336,
+        "vertices": 14264,
+        "parts": 167,
+        "materials": 9,
+        "textures": 0,
+        "height_m": 1.2,
+        "surface_area_m2": 12.474,
+        "degenerate_triangles": 48,
+        "degenerate_ratio": 0.00214,
+        "off_axis_area_share": 0.2161,
+        "distinct_normals": 1065,
+        "total_bytes": 604467,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.7350000143051147,
+            0,
+            -0.38999998569488525
+          ],
+          "max": [
+            0.7920000161975622,
+            1.2000000402331352,
+            0.4539999971166253
+          ],
+          "extent": [
+            1.527000030502677,
+            1.2000000402331352,
+            0.8439999828115106
+          ]
+        },
+        "fingerprint_hash": "b39ac04f25cf5f06c2fa871106435a59db43fb2d06be4122d13b16e86f0094f1"
+      }
     },
     {
       "id": "o0059",
@@ -5176,8 +5279,8 @@
       "category": "transport",
       "tier": "showcase",
       "points": 6,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "msanchezgrice",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -5204,7 +5307,7 @@
           0.5
         ]
       },
-      "preview": "thumbs/slot-o0088.svg",
+      "preview": "shots/parts/o0088-0789f56fc28a87aa688521353ac02e79174b1ccb6602bfa42d6478763e1a5770.jpg",
       "detail": {
         "summary": "Cylindrical brass-banded boiler, flared smokestack, steam dome, cowcatcher, flanged driving wheels with coupling rods, and windowed cab.",
         "tier": "showcase",
@@ -5222,8 +5325,51 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0088/part.gltf",
+        "metaUrl": "parts/o0088/part.json",
+        "title": "Tideworks Yard Engine",
+        "note": "A compact quayside tank engine on walnut track: spoked drivers, exposed coupling rods, copper feed lines and an open cab with twin gauges. Built for a full turn around the exhibit.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "0789f56fc28a87aa688521353ac02e79174b1ccb6602bfa42d6478763e1a5770",
+        "total_bytes": 1132337,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 39600,
+        "vertices": 27842,
+        "parts": 248,
+        "materials": 9,
+        "textures": 0,
+        "height_m": 1.201,
+        "surface_area_m2": 30.86,
+        "degenerate_triangles": 48,
+        "degenerate_ratio": 0.00121,
+        "off_axis_area_share": 0.3574,
+        "distinct_normals": 1541,
+        "total_bytes": 1132337,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -1.2300000190734863,
+            0,
+            -0.4399999901652336
+          ],
+          "max": [
+            1.2300000190734863,
+            1.2010000105947256,
+            0.4399999901652336
+          ],
+          "extent": [
+            2.4600000381469727,
+            1.2010000105947256,
+            0.8799999803304672
+          ]
+        },
+        "fingerprint_hash": "22d464688d16865725b32143c0a543468500ca16cb769216a8ff52582a032e31"
+      }
     },
     {
       "id": "o0089",
