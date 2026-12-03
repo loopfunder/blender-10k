@@ -227,7 +227,7 @@ const activity = watchActivity({
   },
   onOffline() { liveStatusEl.textContent = 'Live feed unavailable offline'; },
 });
-liveToggle.addEventListener('change', () => { activity.setLive(liveToggle.checked); if (!liveToggle.checked) liveStatusEl.textContent = 'Live desk feed paused'; });
+liveToggle.addEventListener('change', () => { activity.setLive(liveToggle.checked); if (!liveToggle.checked) liveStatusEl.textContent = 'Live activity off'; });
 
 const presence = createPresenceController({ onChange(_peers, c) { liveStatusEl.textContent = c > 0 ? `${c} browsing now` : 'Presence active'; } });
 presenceToggle.addEventListener('change', () => presence.enable(presenceToggle.checked));
