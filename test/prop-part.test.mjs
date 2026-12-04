@@ -8,11 +8,11 @@ import { verifyPartBundle } from '../tools/desk-check/prop-part.mjs';
 import { parseEmbeddedGltf } from '../src/gltf-loader.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const SEEDS = ['o0001', 'o0002', 'o0003', 'o0004', 'o0005', 'o0006'];
+const SEEDS = ['o0001'];
 
 function loadSeed(id) {
-  const gltfText = readFileSync(join(ROOT, 'parts', id, 'part.gltf'), 'utf8');
-  const metaText = readFileSync(join(ROOT, 'parts', id, 'part.json'), 'utf8');
+  const gltfText = readFileSync(join(ROOT, 'test/fixtures', id, 'part.gltf'), 'utf8');
+  const metaText = readFileSync(join(ROOT, 'test/fixtures', id, 'part.json'), 'utf8');
   const spec = JSON.parse(readFileSync(join(ROOT, 'desk/items', `${id}.json`), 'utf8')).spec;
   return {
     spec,

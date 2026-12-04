@@ -4,69 +4,10 @@
   "generated_by": "tools/registry/build-parts-index.mjs",
   "counts": {
     "total": 100,
-    "built": 12,
-    "open": 88
+    "built": 0,
+    "open": 100
   },
-  "credits": [
-    {
-      "handle": "~blender-10k",
-      "props": [
-        {
-          "id": "o0001",
-          "title": "Espresso Moka Pot"
-        },
-        {
-          "id": "o0002",
-          "title": "Brass Banker Desk Lamp"
-        },
-        {
-          "id": "o0003",
-          "title": "Twin-Lens Reflex Camera"
-        },
-        {
-          "id": "o0004",
-          "title": "Bentwood Bistro Chair"
-        },
-        {
-          "id": "o0005",
-          "title": "Terracotta Bonsai Planter"
-        },
-        {
-          "id": "o0006",
-          "title": "Brass Mechanical Metronome"
-        }
-      ]
-    },
-    {
-      "handle": "msanchezgrice",
-      "props": [
-        {
-          "id": "o0017",
-          "title": "Milano Brass Lever Espresso Machine"
-        },
-        {
-          "id": "o0029",
-          "title": "Side B at Alder Studio"
-        },
-        {
-          "id": "o0032",
-          "title": "Observatory Brass Refracting Telescope"
-        },
-        {
-          "id": "o0058",
-          "title": "Marigold Stitchworks"
-        },
-        {
-          "id": "o0081",
-          "title": "Victorian Brass Compound Microscope"
-        },
-        {
-          "id": "o0088",
-          "title": "Tideworks Yard Engine"
-        }
-      ]
-    }
-  ],
+  "credits": [],
   "items": [
     {
       "id": "o0001",
@@ -75,9 +16,9 @@
       "category": "kitchen",
       "tier": "starter",
       "points": 1,
-      "built": true,
-      "builder": "~blender-10k",
-      "arrivedAt": "2026-12-02T22:00:00Z",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
       "street_placement": {
         "position": [
           -15.3,
@@ -103,7 +44,7 @@
           0.4
         ]
       },
-      "preview": "shots/parts/o0001.jpg",
+      "preview": "thumbs/slot-o0001.svg",
       "detail": {
         "summary": "Octagonal faceted cast-aluminum stovetop espresso maker with tapered upper chamber, matte black bakelite handle, lid finial, and pouring spout.",
         "tier": "starter",
@@ -121,51 +62,8 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": {
-        "gltfUrl": "parts/o0001/part.gltf",
-        "metaUrl": "parts/o0001/part.json",
-        "title": "Espresso Moka Pot",
-        "note": "Octagonal cast-aluminum stovetop espresso maker with turned bakelite finial, swept handle, spout, and brass safety valve.",
-        "licence": "CC0-1.0",
-        "tool": "Blender",
-        "tool_version": "5.3.0",
-        "bundle_sha256": "211e4a90e228db222a35fedbc393d53407f230239ce8ff5d02ec29c8586fc772",
-        "total_bytes": 135065,
-        "turntableUrl": null
-      },
-      "geometry": {
-        "triangles": 1872,
-        "vertices": 3570,
-        "parts": 7,
-        "materials": 3,
-        "textures": 0,
-        "height_m": 0.97,
-        "surface_area_m2": 1.713,
-        "degenerate_triangles": 0,
-        "degenerate_ratio": 0,
-        "off_axis_area_share": 0.801,
-        "distinct_normals": 667,
-        "total_bytes": 135065,
-        "file_count": 2,
-        "bounds": {
-          "min": [
-            -0.3669402003288269,
-            0,
-            -0.2199999988079071
-          ],
-          "max": [
-            0.2827279269695282,
-            0.9700000286102295,
-            0.2199999988079071
-          ],
-          "extent": [
-            0.6496681272983551,
-            0.9700000286102295,
-            0.4399999976158142
-          ]
-        },
-        "fingerprint_hash": "e0753d45dfa0655bcf2246b1fcb05f05d4e95dda87ef3309107a47789dfac966"
-      }
+      "part": null,
+      "geometry": null
     },
     {
       "id": "o0002",
@@ -174,9 +72,9 @@
       "category": "lighting",
       "tier": "standard",
       "points": 3,
-      "built": true,
-      "builder": "~blender-10k",
-      "arrivedAt": "2026-12-02T22:05:00Z",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
       "street_placement": {
         "position": [
           -11.9,
@@ -202,7 +100,7 @@
           0.5
         ]
       },
-      "preview": "shots/parts/o0002.jpg",
+      "preview": "thumbs/slot-o0002.svg",
       "detail": {
         "summary": "Weighted stepped brass pedestal desk lamp with curved gooseneck arm, cased emerald-glass trough shade, and beaded brass pull chain.",
         "tier": "standard",
@@ -220,51 +118,8 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": {
-        "gltfUrl": "parts/o0002/part.gltf",
-        "metaUrl": "parts/o0002/part.json",
-        "title": "Brass Banker Desk Lamp",
-        "note": "Weighted stepped brass desk lamp with gooseneck stem, curved cased emerald-glass shade, warm bulb, and brass pull chain.",
-        "licence": "CC0-1.0",
-        "tool": "Blender",
-        "tool_version": "5.3.0",
-        "bundle_sha256": "89793d7e2f4de6bd6c810469942b2cb6c7bdbfecd4ba36c46a85f63e61c6e103",
-        "total_bytes": 420109,
-        "turntableUrl": null
-      },
-      "geometry": {
-        "triangles": 5916,
-        "vertices": 10360,
-        "parts": 11,
-        "materials": 4,
-        "textures": 0,
-        "height_m": 0.837,
-        "surface_area_m2": 1.156,
-        "degenerate_triangles": 0,
-        "degenerate_ratio": 0,
-        "off_axis_area_share": 0.7596,
-        "distinct_normals": 1179,
-        "total_bytes": 420109,
-        "file_count": 2,
-        "bounds": {
-          "min": [
-            -0.23999999463558197,
-            0,
-            -0.24199999868869781
-          ],
-          "max": [
-            0.43492352962493896,
-            0.836801290512085,
-            0.242000013589859
-          ],
-          "extent": [
-            0.6749235242605209,
-            0.836801290512085,
-            0.4840000122785568
-          ]
-        },
-        "fingerprint_hash": "76a5d7de7173bb96dd362128f9e40b04ae6103bcbcd322574977faf75077939b"
-      }
+      "part": null,
+      "geometry": null
     },
     {
       "id": "o0003",
@@ -273,9 +128,9 @@
       "category": "tech",
       "tier": "standard",
       "points": 3,
-      "built": true,
-      "builder": "~blender-10k",
-      "arrivedAt": "2026-12-02T22:10:00Z",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
       "street_placement": {
         "position": [
           -8.5,
@@ -301,7 +156,7 @@
           0.45
         ]
       },
-      "preview": "shots/parts/o0003.jpg",
+      "preview": "thumbs/slot-o0003.svg",
       "detail": {
         "summary": "Classic medium-format twin-lens reflex camera with leatherette body, dual ringed chrome lenses, folding waist-level finder hood, and knurled advance knobs.",
         "tier": "standard",
@@ -319,51 +174,8 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": {
-        "gltfUrl": "parts/o0003/part.gltf",
-        "metaUrl": "parts/o0003/part.json",
-        "title": "Twin-Lens Reflex Camera",
-        "note": "Medium-format twin-lens reflex camera with leatherette body, satin chrome lens barrels, coated optical glass, viewfinder hood, and brass dial.",
-        "licence": "CC0-1.0",
-        "tool": "Blender",
-        "tool_version": "5.3.0",
-        "bundle_sha256": "ed2b18c8e4fdd24626b961596a1c496d947083fbe2c3ab85aba096903ad93db9",
-        "total_bytes": 544902,
-        "turntableUrl": null
-      },
-      "geometry": {
-        "triangles": 6700,
-        "vertices": 12535,
-        "parts": 15,
-        "materials": 4,
-        "textures": 0,
-        "height_m": 0.78,
-        "surface_area_m2": 3.873,
-        "degenerate_triangles": 0,
-        "degenerate_ratio": 0,
-        "off_axis_area_share": 0.4464,
-        "distinct_normals": 1108,
-        "total_bytes": 544902,
-        "file_count": 2,
-        "bounds": {
-          "min": [
-            -0.23999999463558197,
-            0,
-            -0.30500000924779147
-          ],
-          "max": [
-            0.2655999958515167,
-            0.7799999713897705,
-            0.30500000814604866
-          ],
-          "extent": [
-            0.5055999904870987,
-            0.7799999713897705,
-            0.6100000173938401
-          ]
-        },
-        "fingerprint_hash": "bd94602fba023da116eaec407b7e874d93ad6713c801926e0dd033e4a4f906f6"
-      }
+      "part": null,
+      "geometry": null
     },
     {
       "id": "o0004",
@@ -372,9 +184,9 @@
       "category": "furniture",
       "tier": "standard",
       "points": 3,
-      "built": true,
-      "builder": "~blender-10k",
-      "arrivedAt": "2026-12-02T22:15:00Z",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
       "street_placement": {
         "position": [
           -5.1,
@@ -400,7 +212,7 @@
           0.7
         ]
       },
-      "preview": "shots/parts/o0004.jpg",
+      "preview": "thumbs/slot-o0004.svg",
       "detail": {
         "summary": "Steam-bent beechwood cafe chair with arched backrest loop, circular woven cane seat, under-seat stretcher ring, and gently splayed legs.",
         "tier": "standard",
@@ -418,51 +230,8 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": {
-        "gltfUrl": "parts/o0004/part.gltf",
-        "metaUrl": "parts/o0004/part.json",
-        "title": "Bentwood Bistro Chair",
-        "note": "Steam-bent beechwood cafe chair with splayed legs, circular stretcher ring, woven cane seat, and twin arched backrest hoops.",
-        "licence": "CC0-1.0",
-        "tool": "Blender",
-        "tool_version": "5.3.0",
-        "bundle_sha256": "c9da7784eb9a222dd72e4f4cfbd74016ba5a10a9099e184717fbb177dd679cb3",
-        "total_bytes": 459142,
-        "turntableUrl": null
-      },
-      "geometry": {
-        "triangles": 6080,
-        "vertices": 11729,
-        "parts": 14,
-        "materials": 3,
-        "textures": 0,
-        "height_m": 1.429,
-        "surface_area_m2": 2.822,
-        "degenerate_triangles": 0,
-        "degenerate_ratio": 0,
-        "off_axis_area_share": 0.5406,
-        "distinct_normals": 1250,
-        "total_bytes": 459142,
-        "file_count": 2,
-        "bounds": {
-          "min": [
-            -0.3700000047683716,
-            0,
-            -0.3700000047683716
-          ],
-          "max": [
-            0.3700000047683716,
-            1.4290000246837735,
-            0.3700000047683716
-          ],
-          "extent": [
-            0.7400000095367432,
-            1.4290000246837735,
-            0.7400000095367432
-          ]
-        },
-        "fingerprint_hash": "206755ac4e8cd3c064bcf1eb6ae9e354105e39d88cc9c28cdac82ba0e0d9c81e"
-      }
+      "part": null,
+      "geometry": null
     },
     {
       "id": "o0005",
@@ -471,9 +240,9 @@
       "category": "botanical",
       "tier": "standard",
       "points": 3,
-      "built": true,
-      "builder": "~blender-10k",
-      "arrivedAt": "2026-12-02T22:20:00Z",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
       "street_placement": {
         "position": [
           -1.7,
@@ -499,7 +268,7 @@
           0.6
         ]
       },
-      "preview": "shots/parts/o0005.jpg",
+      "preview": "thumbs/slot-o0005.svg",
       "detail": {
         "summary": "Footed glazed ceramic bonsai tray holding a winding multi-branch pine trunk, river-stone moss bed, and sculpted layered foliage pads.",
         "tier": "standard",
@@ -517,51 +286,8 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": {
-        "gltfUrl": "parts/o0005/part.gltf",
-        "metaUrl": "parts/o0005/part.json",
-        "title": "Terracotta Bonsai Planter",
-        "note": "Footed glazed ceramic bonsai tray with moss mound, twisting multi-branch pine trunk, and five layered sculpted foliage pads.",
-        "licence": "CC0-1.0",
-        "tool": "Blender",
-        "tool_version": "5.3.0",
-        "bundle_sha256": "0d41952b3f833d60fe2b10c85979a3e3cc7194f24f1f198018738132190772a6",
-        "total_bytes": 572825,
-        "turntableUrl": null
-      },
-      "geometry": {
-        "triangles": 6228,
-        "vertices": 12451,
-        "parts": 16,
-        "materials": 4,
-        "textures": 0,
-        "height_m": 1.24,
-        "surface_area_m2": 4.989,
-        "degenerate_triangles": 0,
-        "degenerate_ratio": 0,
-        "off_axis_area_share": 0.7491,
-        "distinct_normals": 912,
-        "total_bytes": 572825,
-        "file_count": 2,
-        "bounds": {
-          "min": [
-            -0.5283960700035095,
-            0,
-            -0.44999998807907104
-          ],
-          "max": [
-            0.5383960008621216,
-            1.2400000095367432,
-            0.44999998807907104
-          ],
-          "extent": [
-            1.066792070865631,
-            1.2400000095367432,
-            0.8999999761581421
-          ]
-        },
-        "fingerprint_hash": "625ff1ab233ac7a12fae73211625780df33cc2733f9f5c74deac2fb3b85ab7f1"
-      }
+      "part": null,
+      "geometry": null
     },
     {
       "id": "o0006",
@@ -570,9 +296,9 @@
       "category": "music",
       "tier": "starter",
       "points": 1,
-      "built": true,
-      "builder": "~blender-10k",
-      "arrivedAt": "2026-12-02T22:25:00Z",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
       "street_placement": {
         "position": [
           1.7,
@@ -598,7 +324,7 @@
           0.4
         ]
       },
-      "preview": "shots/parts/o0006.jpg",
+      "preview": "thumbs/slot-o0006.svg",
       "detail": {
         "summary": "Tapered walnut pyramid cabinet with recessed brushed-brass tempo scale, angled steel pendulum rod, sliding trapezoid weight, and side winding key.",
         "tier": "starter",
@@ -616,51 +342,8 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": {
-        "gltfUrl": "parts/o0006/part.gltf",
-        "metaUrl": "parts/o0006/part.json",
-        "title": "Brass Mechanical Metronome",
-        "note": "Tapered walnut pyramid metronome with brushed-brass tempo scale plate, angled steel pendulum rod, sliding brass weight, and side winding key.",
-        "licence": "CC0-1.0",
-        "tool": "Blender",
-        "tool_version": "5.3.0",
-        "bundle_sha256": "a9030e005613c935ce2ad89ffd29c54dd0ff5dad07e6b32ee842484f14825a2a",
-        "total_bytes": 119333,
-        "turntableUrl": null
-      },
-      "geometry": {
-        "triangles": 1716,
-        "vertices": 2863,
-        "parts": 8,
-        "materials": 3,
-        "textures": 0,
-        "height_m": 0.93,
-        "surface_area_m2": 1.929,
-        "degenerate_triangles": 0,
-        "degenerate_ratio": 0,
-        "off_axis_area_share": 0.6291,
-        "distinct_normals": 336,
-        "total_bytes": 119333,
-        "file_count": 2,
-        "bounds": {
-          "min": [
-            -0.2199999988079071,
-            0,
-            -0.2749999761581421
-          ],
-          "max": [
-            0.2199999988079071,
-            0.9300000071525574,
-            0.2199999988079071
-          ],
-          "extent": [
-            0.4399999976158142,
-            0.9300000071525574,
-            0.4949999749660492
-          ]
-        },
-        "fingerprint_hash": "6059673b5bab54275fe992d17df11f0abcdfcc02fd3069efc7d3937ec9fe9329"
-      }
+      "part": null,
+      "geometry": null
     },
     {
       "id": "o0007",
@@ -1229,8 +912,8 @@
       "category": "kitchen",
       "tier": "standard",
       "points": 3,
-      "built": true,
-      "builder": "msanchezgrice",
+      "built": false,
+      "builder": null,
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -1257,7 +940,7 @@
           0.6
         ]
       },
-      "preview": "thumbs/o0017.svg",
+      "preview": "thumbs/slot-o0017.svg",
       "detail": {
         "summary": "Compact chrome countertop lever espresso machine with cylindrical boiler dome, wood-handled pull lever, portafilter spout, and slatted drip tray.",
         "tier": "standard",
@@ -1275,51 +958,8 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": {
-        "gltfUrl": "parts/o0017/part.gltf",
-        "metaUrl": "parts/o0017/part.json",
-        "title": "Milano Brass Lever Espresso Machine",
-        "note": "La Pavoni-inspired brushed brass and oiled walnut countertop lever espresso machine with 0-16 BAR pressure gauge, sight glass, steam wand, and demitasse cup.",
-        "licence": "CC0-1.0",
-        "tool": "Blender",
-        "tool_version": "5.3",
-        "bundle_sha256": "f164313f83019de59b626b69472fbbcf56bf6b9860afe4bbacf84936a78d9762",
-        "total_bytes": 949350,
-        "turntableUrl": null
-      },
-      "geometry": {
-        "triangles": 11416,
-        "vertices": 10071,
-        "parts": 55,
-        "materials": 10,
-        "textures": 13,
-        "height_m": 1.207,
-        "surface_area_m2": 3.988,
-        "degenerate_triangles": 0,
-        "degenerate_ratio": 0,
-        "off_axis_area_share": 0.3452,
-        "distinct_normals": 1640,
-        "total_bytes": 949350,
-        "file_count": 2,
-        "bounds": {
-          "min": [
-            -0.2419686079001523,
-            0,
-            -0.380000002682209
-          ],
-          "max": [
-            0.257931587206152,
-            1.206977437178741,
-            0.5558541257089283
-          ],
-          "extent": [
-            0.4999001951063043,
-            1.206977437178741,
-            0.9358541283911374
-          ]
-        },
-        "fingerprint_hash": "04210972cd6e2c6bc7ea765760df5a87a3ce30d497b8da6ca7f6d8bdbe96129d"
-      }
+      "part": null,
+      "geometry": null
     },
     {
       "id": "o0018",
@@ -1944,8 +1584,8 @@
       "category": "tech",
       "tier": "standard",
       "points": 3,
-      "built": true,
-      "builder": "msanchezgrice",
+      "built": false,
+      "builder": null,
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -1972,7 +1612,7 @@
           0.65
         ]
       },
-      "preview": "shots/parts/o0029-5c87f9549e1cc963beb840bdc2ed446a28fc72a5a7a204f4a8d8d6423d482a25.jpg",
+      "preview": "thumbs/slot-o0029.svg",
       "detail": {
         "summary": "Walnut plinth record player with strobed aluminum platter, grooved vinyl LP, S-curved counterweight tonearm, headshell, and pitch slider.",
         "tier": "standard",
@@ -1990,51 +1630,8 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": {
-        "gltfUrl": "parts/o0029/part.gltf",
-        "metaUrl": "parts/o0029/part.json",
-        "title": "Side B at Alder Studio",
-        "note": "A walnut direct-drive deck with a turned strobe rim, incised playing bands, a two-colour paper label and a balanced S arm riding its cartridge.",
-        "licence": "CC0-1.0",
-        "tool": "Blender",
-        "tool_version": "5.3.0",
-        "bundle_sha256": "5c87f9549e1cc963beb840bdc2ed446a28fc72a5a7a204f4a8d8d6423d482a25",
-        "total_bytes": 1066040,
-        "turntableUrl": null
-      },
-      "geometry": {
-        "triangles": 18600,
-        "vertices": 28160,
-        "parts": 75,
-        "materials": 13,
-        "textures": 0,
-        "height_m": 0.28,
-        "surface_area_m2": 6.43,
-        "degenerate_triangles": 128,
-        "degenerate_ratio": 0.00683,
-        "off_axis_area_share": 0.163,
-        "distinct_normals": 1479,
-        "total_bytes": 1066040,
-        "file_count": 2,
-        "bounds": {
-          "min": [
-            -0.512499988079071,
-            0,
-            -0.3970000336580389
-          ],
-          "max": [
-            0.512499988079071,
-            0.27950000444346784,
-            0.3675000071525574
-          ],
-          "extent": [
-            1.024999976158142,
-            0.27950000444346784,
-            0.7645000408105962
-          ]
-        },
-        "fingerprint_hash": "8453f05c4f656409206ae321f9bfe6756b57d83c02dca7f6c3b96d572830170a"
-      }
+      "part": null,
+      "geometry": null
     },
     {
       "id": "o0030",
@@ -2155,8 +1752,8 @@
       "category": "tech",
       "tier": "showcase",
       "points": 6,
-      "built": true,
-      "builder": "msanchezgrice",
+      "built": false,
+      "builder": null,
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -2183,7 +1780,7 @@
           0.9
         ]
       },
-      "preview": "thumbs/o0032.svg",
+      "preview": "thumbs/slot-o0032.svg",
       "detail": {
         "summary": "Long tapered polished-brass optical tube with dew shield, finder scope, rack-and-pinion focuser, alt-azimuth yoke, and splayed mahogany tripod.",
         "tier": "showcase",
@@ -2201,51 +1798,8 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": {
-        "gltfUrl": "parts/o0032/part.gltf",
-        "metaUrl": "parts/o0032/part.json",
-        "title": "Observatory Brass Refracting Telescope",
-        "note": "19th-century polished brass refracting telescope with multi-coated objective lens, finder scope, rack-and-pinion focuser, alt-azimuth yoke, and splayed mahogany tripod.",
-        "licence": "CC0-1.0",
-        "tool": "Blender",
-        "tool_version": "5.3",
-        "bundle_sha256": "c7232c4760c329458639d8a9bceea5af41603f7cc3d9dd69d819c7ea367cc0a0",
-        "total_bytes": 994896,
-        "turntableUrl": null
-      },
-      "geometry": {
-        "triangles": 16473,
-        "vertices": 13255,
-        "parts": 46,
-        "materials": 5,
-        "textures": 12,
-        "height_m": 2.113,
-        "surface_area_m2": 2.679,
-        "degenerate_triangles": 0,
-        "degenerate_ratio": 0,
-        "off_axis_area_share": 0.8378,
-        "distinct_normals": 1385,
-        "total_bytes": 994896,
-        "file_count": 2,
-        "bounds": {
-          "min": [
-            -0.5019742250442505,
-            0,
-            -0.5309445867049409
-          ],
-          "max": [
-            0.5019742250442505,
-            2.1134301993793794,
-            0.7639254622408013
-          ],
-          "extent": [
-            1.003948450088501,
-            2.1134301993793794,
-            1.294870048945742
-          ]
-        },
-        "fingerprint_hash": "e14043e5c1ca3439fb3c5571239c2d2ec41425c1f73176a1fcad41c23c25f11f"
-      }
+      "part": null,
+      "geometry": null
     },
     {
       "id": "o0033",
@@ -3654,8 +3208,8 @@
       "category": "tools",
       "tier": "standard",
       "points": 3,
-      "built": true,
-      "builder": "msanchezgrice",
+      "built": false,
+      "builder": null,
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -3682,7 +3236,7 @@
           0.5
         ]
       },
-      "preview": "shots/parts/o0058-cfa8f8122081b3f6c1182f42cdf2bb65d09f708a533e928332a7f66700a0c437.jpg",
+      "preview": "thumbs/slot-o0058.svg",
       "detail": {
         "summary": "Curved glossy black cast-iron harp arm with gold pinstripes, handwheel, tension dial, presser foot needle bar, and wooden base box.",
         "tier": "standard",
@@ -3700,51 +3254,8 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": {
-        "gltfUrl": "parts/o0058/part.gltf",
-        "metaUrl": "parts/o0058/part.json",
-        "title": "Marigold Stitchworks",
-        "note": "A walnut-box sewing machine with a sweeping ink-black harp, raised marigold goldwork, mulberry spool, nickel stitchwork and a spoked handwheel. An open throat frames a small muslin sample.",
-        "licence": "CC0-1.0",
-        "tool": "Blender",
-        "tool_version": "5.3.0",
-        "bundle_sha256": "cfa8f8122081b3f6c1182f42cdf2bb65d09f708a533e928332a7f66700a0c437",
-        "total_bytes": 604467,
-        "turntableUrl": null
-      },
-      "geometry": {
-        "triangles": 22336,
-        "vertices": 14264,
-        "parts": 167,
-        "materials": 9,
-        "textures": 0,
-        "height_m": 1.2,
-        "surface_area_m2": 12.474,
-        "degenerate_triangles": 48,
-        "degenerate_ratio": 0.00214,
-        "off_axis_area_share": 0.2161,
-        "distinct_normals": 1065,
-        "total_bytes": 604467,
-        "file_count": 2,
-        "bounds": {
-          "min": [
-            -0.7350000143051147,
-            0,
-            -0.38999998569488525
-          ],
-          "max": [
-            0.7920000161975622,
-            1.2000000402331352,
-            0.4539999971166253
-          ],
-          "extent": [
-            1.527000030502677,
-            1.2000000402331352,
-            0.8439999828115106
-          ]
-        },
-        "fingerprint_hash": "b39ac04f25cf5f06c2fa871106435a59db43fb2d06be4122d13b16e86f0094f1"
-      }
+      "part": null,
+      "geometry": null
     },
     {
       "id": "o0059",
@@ -4985,8 +4496,8 @@
       "category": "instruments",
       "tier": "standard",
       "points": 3,
-      "built": true,
-      "builder": "msanchezgrice",
+      "built": false,
+      "builder": null,
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -5013,7 +4524,7 @@
           0.55
         ]
       },
-      "preview": "thumbs/o0081.svg",
+      "preview": "thumbs/slot-o0081.svg",
       "detail": {
         "summary": "Horseshoe cast-iron base, tilting limb, circular stage with clips, revolving nosepiece with three objective barrels, and focus wheels.",
         "tier": "standard",
@@ -5031,51 +4542,8 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": {
-        "gltfUrl": "parts/o0081/part.gltf",
-        "metaUrl": "parts/o0081/part.json",
-        "title": "Victorian Brass Compound Microscope",
-        "note": "19th-century brass and hammered cast-iron monocular microscope with horseshoe base, Abbe condenser, gimballed mirror, stage clips, and revolving triple nosepiece.",
-        "licence": "CC0-1.0",
-        "tool": "Blender",
-        "tool_version": "5.3",
-        "bundle_sha256": "287564e5a8eea8a733079e31ca210a457fc6ed8947a71f2d20db6935156f6484",
-        "total_bytes": 742554,
-        "turntableUrl": null
-      },
-      "geometry": {
-        "triangles": 11796,
-        "vertices": 9353,
-        "parts": 32,
-        "materials": 6,
-        "textures": 9,
-        "height_m": 1.298,
-        "surface_area_m2": 1.8,
-        "degenerate_triangles": 0,
-        "degenerate_ratio": 0,
-        "off_axis_area_share": 0.6338,
-        "distinct_normals": 1720,
-        "total_bytes": 742554,
-        "file_count": 2,
-        "bounds": {
-          "min": [
-            -0.2402220517396927,
-            0,
-            -0.3079823851585388
-          ],
-          "max": [
-            0.24022206664085388,
-            1.2982962727546692,
-            0.261999998241663
-          ],
-          "extent": [
-            0.48044411838054657,
-            1.2982962727546692,
-            0.5699823834002018
-          ]
-        },
-        "fingerprint_hash": "2e71deb61cba75c45270882d2efb57dec3178d4ca23a8f99cd1f25427bc00253"
-      }
+      "part": null,
+      "geometry": null
     },
     {
       "id": "o0082",
@@ -5420,8 +4888,8 @@
       "category": "transport",
       "tier": "showcase",
       "points": 6,
-      "built": true,
-      "builder": "msanchezgrice",
+      "built": false,
+      "builder": null,
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -5448,7 +4916,7 @@
           0.5
         ]
       },
-      "preview": "shots/parts/o0088-0789f56fc28a87aa688521353ac02e79174b1ccb6602bfa42d6478763e1a5770.jpg",
+      "preview": "thumbs/slot-o0088.svg",
       "detail": {
         "summary": "Cylindrical brass-banded boiler, flared smokestack, steam dome, cowcatcher, flanged driving wheels with coupling rods, and windowed cab.",
         "tier": "showcase",
@@ -5466,51 +4934,8 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": {
-        "gltfUrl": "parts/o0088/part.gltf",
-        "metaUrl": "parts/o0088/part.json",
-        "title": "Tideworks Yard Engine",
-        "note": "A compact quayside tank engine on walnut track: spoked drivers, exposed coupling rods, copper feed lines and an open cab with twin gauges. Built for a full turn around the exhibit.",
-        "licence": "CC0-1.0",
-        "tool": "Blender",
-        "tool_version": "5.3.0",
-        "bundle_sha256": "0789f56fc28a87aa688521353ac02e79174b1ccb6602bfa42d6478763e1a5770",
-        "total_bytes": 1132337,
-        "turntableUrl": null
-      },
-      "geometry": {
-        "triangles": 39600,
-        "vertices": 27842,
-        "parts": 248,
-        "materials": 9,
-        "textures": 0,
-        "height_m": 1.201,
-        "surface_area_m2": 30.86,
-        "degenerate_triangles": 48,
-        "degenerate_ratio": 0.00121,
-        "off_axis_area_share": 0.3574,
-        "distinct_normals": 1541,
-        "total_bytes": 1132337,
-        "file_count": 2,
-        "bounds": {
-          "min": [
-            -1.2300000190734863,
-            0,
-            -0.4399999901652336
-          ],
-          "max": [
-            1.2300000190734863,
-            1.2010000105947256,
-            0.4399999901652336
-          ],
-          "extent": [
-            2.4600000381469727,
-            1.2010000105947256,
-            0.8799999803304672
-          ]
-        },
-        "fingerprint_hash": "22d464688d16865725b32143c0a543468500ca16cb769216a8ff52582a032e31"
-      }
+      "part": null,
+      "geometry": null
     },
     {
       "id": "o0089",

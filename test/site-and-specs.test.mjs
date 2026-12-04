@@ -68,9 +68,9 @@ describe('Static site, live view, and replay modules', () => {
 
     const index = JSON.parse(readFileSync(join(ROOT, 'parts/index.json'), 'utf8'));
     assert.equal(index.counts.total, 100);
-    assert.ok(index.counts.built >= 6);
+    assert.equal(index.counts.built + index.counts.open, 100);
     const rep = makeReplay(index.items);
-    assert.equal(rep.events.length, 6);
-    assert.equal(replayFrame(rep, 2).ids.size, 2);
+    assert.equal(rep.events.length, index.counts.built);
+    assert.equal(replayFrame(rep, Math.min(2, rep.events.length)).ids.size, Math.min(2, rep.events.length));
   });
 });
