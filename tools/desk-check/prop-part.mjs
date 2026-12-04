@@ -112,7 +112,7 @@ export function verifyPartBundle({ itemId, files, spec, existingFingerprints = [
   const maxVertices = limits.max_vertices ?? Math.max(80_000, maxTriangles * 3);
   const maxDegenerateRatio = limits.max_degenerate_ratio ?? 0.02;
   const maxTextureDim = limits.max_texture_dim ?? 1024;
-  const maxTextures = limits.max_textures ?? 8;
+  const maxTextures = limits.max_textures ?? 24;
 
   if (Buffer.byteLength(gltfFile.text, 'utf8') > MAX_GLTF_BYTES) {
     return fail(`part.gltf exceeds ${MAX_GLTF_BYTES} bytes`);
