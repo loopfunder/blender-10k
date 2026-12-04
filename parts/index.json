@@ -4,8 +4,8 @@
   "generated_by": "tools/registry/build-parts-index.mjs",
   "counts": {
     "total": 100,
-    "built": 9,
-    "open": 91
+    "built": 12,
+    "open": 88
   },
   "credits": [
     {
@@ -41,12 +41,24 @@
       "handle": "msanchezgrice",
       "props": [
         {
+          "id": "o0017",
+          "title": "Milano Brass Lever Espresso Machine"
+        },
+        {
           "id": "o0029",
           "title": "Side B at Alder Studio"
         },
         {
+          "id": "o0032",
+          "title": "Observatory Brass Refracting Telescope"
+        },
+        {
           "id": "o0058",
           "title": "Marigold Stitchworks"
+        },
+        {
+          "id": "o0081",
+          "title": "Victorian Brass Compound Microscope"
         },
         {
           "id": "o0088",
@@ -1217,8 +1229,8 @@
       "category": "kitchen",
       "tier": "standard",
       "points": 3,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "msanchezgrice",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -1245,7 +1257,7 @@
           0.6
         ]
       },
-      "preview": "thumbs/slot-o0017.svg",
+      "preview": "thumbs/o0017.svg",
       "detail": {
         "summary": "Compact chrome countertop lever espresso machine with cylindrical boiler dome, wood-handled pull lever, portafilter spout, and slatted drip tray.",
         "tier": "standard",
@@ -1263,8 +1275,51 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0017/part.gltf",
+        "metaUrl": "parts/o0017/part.json",
+        "title": "Milano Brass Lever Espresso Machine",
+        "note": "La Pavoni-inspired brushed brass and oiled walnut countertop lever espresso machine with 0-16 BAR pressure gauge, sight glass, steam wand, and demitasse cup.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3",
+        "bundle_sha256": "f164313f83019de59b626b69472fbbcf56bf6b9860afe4bbacf84936a78d9762",
+        "total_bytes": 949350,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 11416,
+        "vertices": 10071,
+        "parts": 55,
+        "materials": 10,
+        "textures": 13,
+        "height_m": 1.207,
+        "surface_area_m2": 3.988,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.3452,
+        "distinct_normals": 1640,
+        "total_bytes": 949350,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.2419686079001523,
+            0,
+            -0.380000002682209
+          ],
+          "max": [
+            0.257931587206152,
+            1.206977437178741,
+            0.5558541257089283
+          ],
+          "extent": [
+            0.4999001951063043,
+            1.206977437178741,
+            0.9358541283911374
+          ]
+        },
+        "fingerprint_hash": "04210972cd6e2c6bc7ea765760df5a87a3ce30d497b8da6ca7f6d8bdbe96129d"
+      }
     },
     {
       "id": "o0018",
@@ -2100,8 +2155,8 @@
       "category": "tech",
       "tier": "showcase",
       "points": 6,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "msanchezgrice",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -2128,7 +2183,7 @@
           0.9
         ]
       },
-      "preview": "thumbs/slot-o0032.svg",
+      "preview": "thumbs/o0032.svg",
       "detail": {
         "summary": "Long tapered polished-brass optical tube with dew shield, finder scope, rack-and-pinion focuser, alt-azimuth yoke, and splayed mahogany tripod.",
         "tier": "showcase",
@@ -2146,8 +2201,51 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0032/part.gltf",
+        "metaUrl": "parts/o0032/part.json",
+        "title": "Observatory Brass Refracting Telescope",
+        "note": "19th-century polished brass refracting telescope with multi-coated objective lens, finder scope, rack-and-pinion focuser, alt-azimuth yoke, and splayed mahogany tripod.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3",
+        "bundle_sha256": "c7232c4760c329458639d8a9bceea5af41603f7cc3d9dd69d819c7ea367cc0a0",
+        "total_bytes": 994896,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 16473,
+        "vertices": 13255,
+        "parts": 46,
+        "materials": 5,
+        "textures": 12,
+        "height_m": 2.113,
+        "surface_area_m2": 2.679,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.8378,
+        "distinct_normals": 1385,
+        "total_bytes": 994896,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.5019742250442505,
+            0,
+            -0.5309445867049409
+          ],
+          "max": [
+            0.5019742250442505,
+            2.1134301993793794,
+            0.7639254622408013
+          ],
+          "extent": [
+            1.003948450088501,
+            2.1134301993793794,
+            1.294870048945742
+          ]
+        },
+        "fingerprint_hash": "e14043e5c1ca3439fb3c5571239c2d2ec41425c1f73176a1fcad41c23c25f11f"
+      }
     },
     {
       "id": "o0033",
@@ -4887,8 +4985,8 @@
       "category": "instruments",
       "tier": "standard",
       "points": 3,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "msanchezgrice",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -4915,7 +5013,7 @@
           0.55
         ]
       },
-      "preview": "thumbs/slot-o0081.svg",
+      "preview": "thumbs/o0081.svg",
       "detail": {
         "summary": "Horseshoe cast-iron base, tilting limb, circular stage with clips, revolving nosepiece with three objective barrels, and focus wheels.",
         "tier": "standard",
@@ -4933,8 +5031,51 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0081/part.gltf",
+        "metaUrl": "parts/o0081/part.json",
+        "title": "Victorian Brass Compound Microscope",
+        "note": "19th-century brass and hammered cast-iron monocular microscope with horseshoe base, Abbe condenser, gimballed mirror, stage clips, and revolving triple nosepiece.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3",
+        "bundle_sha256": "287564e5a8eea8a733079e31ca210a457fc6ed8947a71f2d20db6935156f6484",
+        "total_bytes": 742554,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 11796,
+        "vertices": 9353,
+        "parts": 32,
+        "materials": 6,
+        "textures": 9,
+        "height_m": 1.298,
+        "surface_area_m2": 1.8,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.6338,
+        "distinct_normals": 1720,
+        "total_bytes": 742554,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.2402220517396927,
+            0,
+            -0.3079823851585388
+          ],
+          "max": [
+            0.24022206664085388,
+            1.2982962727546692,
+            0.261999998241663
+          ],
+          "extent": [
+            0.48044411838054657,
+            1.2982962727546692,
+            0.5699823834002018
+          ]
+        },
+        "fingerprint_hash": "2e71deb61cba75c45270882d2efb57dec3178d4ca23a8f99cd1f25427bc00253"
+      }
     },
     {
       "id": "o0082",

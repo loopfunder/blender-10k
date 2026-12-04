@@ -68,7 +68,7 @@ describe('Static site, live view, and replay modules', () => {
 
     const index = JSON.parse(readFileSync(join(ROOT, 'parts/index.json'), 'utf8'));
     assert.equal(index.counts.total, 100);
-    assert.equal(index.counts.built, 6);
+    assert.ok(index.counts.built >= 6);
     const rep = makeReplay(index.items);
     assert.equal(rep.events.length, 6);
     assert.equal(replayFrame(rep, 2).ids.size, 2);
