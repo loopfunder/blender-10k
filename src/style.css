@@ -83,7 +83,7 @@ a { color: var(--accent); }
   position: relative;
   width: 100%;
   height: 540px;
-  background: #ede7dc;
+  background: linear-gradient(180deg, #f6f1e8 0%, #e7dfd1 65%, #d5cbb9 100%);
 }
 #stage, #stage canvas { width: 100%; height: 100%; display: block; }
 #plate-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
