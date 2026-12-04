@@ -1,6 +1,9 @@
 // Interactive Three.js 3D viewer for Ten Thousand Blender Objects (architectural design museum).
 import * as THREE from '../vendor/three.mjs';
-import { loadPartModel } from './gltf-loader.js';
+import { detectBrowserDevice, renderCaps } from './gpu-budget.js';
+import { createPieceStreamer, viewFromCamera } from './piece-streamer.js';
+import { declutterPlates } from './plate-layout.js';
+import { frameBuilt } from './gallery-frame.js';
 
 const TIER_COLORS = {
   starter: 0x2c6e5a,
@@ -157,13 +160,14 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   scene.fog = new THREE.Fog(0xe8e0d2, 42, 132);
 
   const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 400);
+  const caps = renderCaps(detectBrowserDevice());
   const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(caps.pixelRatio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   container.appendChild(renderer.domElement);
 
   const envRT = buildMuseumSoftboxEnvironment(renderer);
@@ -177,7 +181,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   const sun = new THREE.DirectionalLight(0xfff4e2, 2.35);
   sun.position.set(14, 26, 12);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(caps.shadowMapSize, caps.shadowMapSize);
   sun.shadow.camera.near = 4;
   sun.shadow.camera.far = 78;
   sun.shadow.camera.left = -24;
@@ -186,7 +190,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   sun.shadow.camera.bottom = -24;
   sun.shadow.bias = -0.00025;
   sun.shadow.normalBias = 0.018;
-  sun.shadow.radius = 2.0;
+  sun.shadow.radius = caps.softShadows ? 2.0 : 1;
   scene.add(sun);
 
   const galleryBounce = new THREE.DirectionalLight(0xffe8c8, 0.58);
@@ -289,8 +293,24 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   const builtGroups = new Map();
   const openWireframes = new Map();
   const plateEls = new Map();
+  const plateSizes = new Map();
   const pickTargets = [];
   const keys = new Set();
+  let presets = PRESETS;
+  let selectedId = null;
+
+  // Objects stream in and out of GPU memory by distance; far ones show a plain block on their plinth.
+  const streamer = createPieceStreamer({
+    caps: { ...caps, maxAnisotropy: Math.min(caps.maxAnisotropy, renderer.capabilities.getMaxAnisotropy()) },
+    proxyColor: 0xc9c0b0,
+  });
+  if (typeof window !== 'undefined') window.__gpuBudget = () => streamer.stats();
+  const walkLook = new THREE.Vector3();
+
+  function pickedId(obj) {
+    for (let o = obj; o; o = o.parent) if (o.userData?.id) return o.userData.id;
+    return null;
+  }
 
   function syncCamera() {
     if (mode === 'orbit') {
@@ -341,6 +361,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   }
 
   function selectItem(id) {
+    selectedId = id;
     for (const [k, el] of plateEls.entries()) el.classList.toggle('is-selected', k === id);
     for (const [k, wf] of openWireframes.entries()) wf.material.opacity = k === id ? 0.95 : 0.45;
   }
@@ -355,24 +376,25 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
       scene.add(buildPlinth(px, pz, fw, fd, isBuilt));
 
       if (isBuilt) {
-        try {
-          const model = await loadPartModel(item.part.gltfUrl);
-          model.position.set(px, py, pz);
-          model.rotation.y = rotY;
-          model.traverse((obj) => {
-            if (obj.isMesh) {
-              obj.castShadow = true;
-              obj.receiveShadow = true;
-              obj.userData = { id: item.id, kind: 'built' };
-              pickTargets.push(obj);
-            }
-          });
-          scene.add(model);
-          builtGroups.set(item.id, { group: model, pos: [px, py, pz], height: item.geometry?.height_m ?? 2.2 });
-          plateEls.set(item.id, makePlate(item));
-        } catch (err) {
-          console.error(`Failed loading ${item.id}:`, err);
-        }
+        if (builtGroups.has(item.id)) continue;
+        const height = item.geometry?.height_m ?? 2.2;
+        const holder = new THREE.Group();
+        holder.position.set(px, py, pz);
+        holder.rotation.y = rotY;
+        holder.userData = { id: item.id, kind: 'built' };
+        scene.add(holder);
+        pickTargets.push(holder);
+        builtGroups.set(item.id, { group: holder, pos: [px, py, pz], height });
+        plateEls.set(item.id, makePlate(item));
+        const extent = item.geometry?.bounds?.extent;
+        streamer.add({
+          id: item.id,
+          url: item.part.gltfUrl,
+          holder,
+          center: [px, py + height * 0.5, pz],
+          radius: Math.max(0.6, height * 0.6),
+          proxySize: [(extent?.[0] ?? fw) * 0.9, height * 0.94, (extent?.[2] ?? fd) * 0.9],
+        });
       } else {
         const h = item.max_height_m;
         const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(fw, h, fd));
@@ -393,11 +415,17 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
         pickTargets.push(hit);
       }
     }
+    // "Front hall" opens on the objects that exist instead of an empty stretch of plinths.
+    const built = [...builtGroups.values()].map((e) => ({ x: e.pos[0], z: e.pos[2], height: e.height }));
+    const hero = frameBuilt(built, camera.aspect, camera.fov);
+    presets = hero ? { ...PRESETS, market: hero } : PRESETS;
     focusPreset('market');
+    streamer.update(viewFromCamera(camera, target), { force: true });
+    await streamer.settle();
   }
 
   function focusPreset(name) {
-    const p = PRESETS[name] ?? PRESETS.market;
+    const p = presets[name] ?? presets.market;
     mode = 'orbit';
     target.set(...p.target);
     const off = new THREE.Vector3(...p.pos).sub(target);
@@ -410,6 +438,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   function focusProp(item) {
     const [px, , pz] = item.street_placement.position;
     const h = item.geometry?.height_m ?? item.max_height_m;
+    streamer.setPinned(builtGroups.has(item.id) ? [item.id] : []);
     mode = 'orbit';
     target.set(px, h * 0.48, pz);
     sphRadius = Math.max(4.5, h * 2.1);
@@ -475,10 +504,11 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(pickTargets, false);
-      if (hits.length > 0 && hits[0].object.userData?.id) {
-        selectItem(hits[0].object.userData.id);
-        onSelect?.(hits[0].object.userData.id);
+      const hits = raycaster.intersectObjects(pickTargets, true);
+      const id = hits.length > 0 ? pickedId(hits[0].object) : null;
+      if (id) {
+        selectItem(id);
+        onSelect?.(id);
       }
     }
   });
@@ -503,15 +533,22 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   function updatePlates() {
     const w = renderer.domElement.clientWidth;
     const h = renderer.domElement.clientHeight;
+    const shown = [];
     for (const [id, entry] of builtGroups.entries()) {
       const el = plateEls.get(id);
       if (!el || !entry.group.visible) continue;
       proj.set(entry.pos[0], entry.height + 0.45, entry.pos[2]).project(camera);
       if (proj.z > 1 || proj.z < -1) { el.style.opacity = '0'; continue; }
-      const x = (proj.x * 0.5 + 0.5) * w;
-      const y = (-proj.y * 0.5 + 0.5) * h;
-      el.style.opacity = '1';
-      el.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      if (!plateSizes.has(id)) plateSizes.set(id, [el.offsetWidth || 180, el.offsetHeight || 42]);
+      const [pw, ph] = plateSizes.get(id);
+      shown.push({ id, el, x: (proj.x * 0.5 + 0.5) * w, y: (-proj.y * 0.5 + 0.5) * h, w: pw, h: ph, depth: proj.z, pinned: id === selectedId });
+    }
+    const keep = declutterPlates(shown);
+    for (const s of shown) {
+      const on = keep.has(s.id);
+      s.el.style.opacity = on ? '1' : '0';
+      s.el.style.pointerEvents = on ? '' : 'none';
+      if (on) s.el.style.transform = `translate(-50%, -100%) translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`;
     }
   }
 
@@ -522,6 +559,12 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
       if (keys.has('KeyS') || keys.has('ArrowDown')) stepWalk(-0.22, 0);
       if (keys.has('KeyA') || keys.has('ArrowLeft')) stepWalk(0, -0.22);
       if (keys.has('KeyD') || keys.has('ArrowRight')) stepWalk(0, 0.22);
+    }
+    if (mode === 'orbit') {
+      streamer.update(viewFromCamera(camera, target));
+    } else {
+      walkLook.set(walkPos.x + Math.sin(walkYaw) * 6, walkPos.y, walkPos.z + Math.cos(walkYaw) * 6);
+      streamer.update(viewFromCamera(camera, walkLook));
     }
     renderer.render(scene, camera);
     updatePlates();
@@ -542,6 +585,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
     stepWalk,
     dispose() {
       cancelAnimationFrame(raf);
+      streamer.dispose();
       envRT.dispose();
       renderer.dispose();
     },
