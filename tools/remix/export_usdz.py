@@ -17,7 +17,7 @@ src, dst = args
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=src)
 rna_props = bpy.ops.wm.usd_export.get_rna_type().properties
-export_kwargs = dict(
+desired = dict(
     filepath=dst,
     selected_objects_only=False,
     export_animation=False,
@@ -33,8 +33,9 @@ export_kwargs = dict(
     export_lights=False,
 )
 if "export_textures_mode" in rna_props:
-    export_kwargs["export_textures_mode"] = "NEW"
+    desired["export_textures_mode"] = "NEW"
 elif "export_textures" in rna_props:
-    export_kwargs["export_textures"] = True
+    desired["export_textures"] = True
+export_kwargs = {k: v for k, v in desired.items() if k in rna_props}
 bpy.ops.wm.usd_export(**export_kwargs)
 print("USDZ_WRITTEN", dst)
