@@ -9,6 +9,8 @@
     "check": "node tools/desk-check/local.mjs",
     "items": "node tools/desk-check/make-items.mjs",
     "registry": "node tools/registry/build-parts-index.mjs --local",
+    "formats": "node tools/remix/build-formats.mjs --out dist/formats --usdz --verify",
+    "release": "node tools/remix/build-release.mjs --usdz --verify",
     "serve": "python3 -m http.server 8080"
   },
   "engines": {

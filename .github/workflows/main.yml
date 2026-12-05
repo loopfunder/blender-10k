@@ -36,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/parts
-          cp -R index.html src vendor LICENSE LICENSE-ASSETS CONTRIBUTING.md docs _site/
+          cp -R index.html src vendor LICENSE LICENSE-ASSETS CONTRIBUTING.md docs use.txt _site/
           cp parts/index.json _site/parts/index.json
           for dir in parts/o*; do
             if [ -d "$dir" ]; then
@@ -48,6 +48,13 @@ jobs:
           for extra in shots thumbs release premiere; do
             if [ -d "$extra" ]; then cp -R "$extra" _site/; fi
           done
+
+      - name: Build the GLB files and the remix catalogue
+        if: ${{ !github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          node tools/remix/build-formats.mjs --out _site
+          node tools/remix/build-catalog.mjs --site _site --out _site/catalog.json
 
       - uses: actions/upload-pages-artifact@v3
         if: ${{ !github.event.repository.private }}
