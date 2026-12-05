@@ -4,6 +4,7 @@ import { detectBrowserDevice, renderCaps } from './gpu-budget.js';
 import { createPieceStreamer, viewFromCamera } from './piece-streamer.js';
 import { declutterPlates } from './plate-layout.js';
 import { frameBuilt } from './gallery-frame.js';
+import { createSiteMarkers } from './site-markers.js';
 
 const TIER_COLORS = {
   starter: 0x2c6e5a,
@@ -253,32 +254,15 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   const openPlinthMat = new THREE.MeshStandardMaterial({ color: 0xe3dbcc, roughness: 0.76, metalness: 0.02, envMapIntensity: 0.65 });
   const revealMat = new THREE.MeshStandardMaterial({ color: 0x3b352d, roughness: 0.6, metalness: 0.35 });
 
-  function buildPlinth(px, pz, fw, fd, isBuilt) {
-    const g = new THREE.Group();
-    const w = Math.max(1.05, fw + 0.28);
-    const d = Math.max(1.05, fd + 0.28);
-    const toeH = 0.045;
-    const bodyH = PLINTH_HEIGHT - toeH;
-
-    const toe = new THREE.Mesh(new THREE.BoxGeometry(w - 0.08, toeH, d - 0.08), revealMat);
-    toe.position.set(px, FLOOR_Y + toeH * 0.5, pz);
-    toe.receiveShadow = true;
-    g.add(toe);
-
-    const body = new THREE.Mesh(new THREE.BoxGeometry(w, bodyH, d), isBuilt ? builtPlinthMat : openPlinthMat);
-    body.position.set(px, FLOOR_Y + toeH + bodyH * 0.5, pz);
-    body.castShadow = true;
-    body.receiveShadow = true;
-    g.add(body);
-
-    if (isBuilt) {
-      const collar = new THREE.Mesh(new THREE.BoxGeometry(w + 0.015, 0.016, d + 0.015), bronzeTrimMat);
-      collar.position.set(px, -0.028, pz);
-      collar.receiveShadow = true;
-      g.add(collar);
-    }
-    return g;
-  }
+  // All plinths and open-slot outlines are scaled copies of one shared box and outline.
+  const markers = createSiteMarkers({
+    floorY: FLOOR_Y,
+    plinthHeight: PLINTH_HEIGHT,
+    builtMat: builtPlinthMat,
+    openMat: openPlinthMat,
+    revealMat,
+    trimMat: bronzeTrimMat,
+  });
 
   let mode = 'orbit';
   const target = new THREE.Vector3(...PRESETS.market.target);
@@ -373,7 +357,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
       const [fw, fd] = item.footprint_m;
       const isBuilt = Boolean(item.built && item.part?.gltfUrl);
 
-      scene.add(buildPlinth(px, pz, fw, fd, isBuilt));
+      scene.add(markers.plinth(px, pz, fw, fd, isBuilt));
 
       if (isBuilt) {
         if (builtGroups.has(item.id)) continue;
@@ -397,21 +381,12 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
         });
       } else {
         const h = item.max_height_m;
-        const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(fw, h, fd));
-        const mat = new THREE.LineBasicMaterial({
+        const { line, hit } = markers.openSlot(item.id, px, pz, fw, h, fd, {
           color: TIER_COLORS[item.tier] ?? 0x2c6e5a,
-          transparent: true,
-          opacity: 0.45,
+          opacity: item.id === selectedId ? 0.95 : 0.45,
         });
-        const line = new THREE.LineSegments(edges, mat);
-        line.position.set(px, h * 0.5, pz);
-        scene.add(line);
+        scene.add(line, hit);
         openWireframes.set(item.id, line);
-
-        const hit = new THREE.Mesh(new THREE.BoxGeometry(fw, h, fd), new THREE.MeshBasicMaterial({ visible: false }));
-        hit.position.set(px, h * 0.5, pz);
-        hit.userData = { id: item.id, kind: 'open' };
-        scene.add(hit);
         pickTargets.push(hit);
       }
     }
@@ -586,6 +561,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
     dispose() {
       cancelAnimationFrame(raf);
       streamer.dispose();
+      markers.dispose();
       envRT.dispose();
       renderer.dispose();
     },
