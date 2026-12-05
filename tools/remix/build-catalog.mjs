@@ -28,7 +28,7 @@ function fileEntry(path, abs, served, baseUrl) {
   return { path, url: served ? `${baseUrl}${path}` : undefined, bytes: buf.length, sha256: sha256(buf) };
 }
 
-export function buildCatalog({ root = ROOT, index, siteDir, commit, baseUrl = SITE_BASE, served = ['gltf', 'glb'] }) {
+export function buildCatalog({ root = ROOT, index, siteDir, commit, baseUrl = SITE_BASE, served = ['gltf', 'glb'], releaseRoot }) {
   if (!index) throw new Error('index is required');
   if (!/^[0-9a-f]{40}$/.test(commit ?? '')) throw new Error('commit must be a full 40-character sha');
   const built = index.items.filter((item) => item.built).sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -81,6 +81,7 @@ export function buildCatalog({ root = ROOT, index, siteDir, commit, baseUrl = SI
     project: { slug: PROJECT_SLUG, title: PROJECT_TITLE, site: baseUrl },
     commit,
     base_url: baseUrl,
+    release_root: releaseRoot,
     licence: {
       assets: 'CC0-1.0',
       code: 'Apache-2.0',
@@ -103,19 +104,36 @@ export function buildCatalog({ root = ROOT, index, siteDir, commit, baseUrl = SI
 
 export const catalogText = (catalog) => stableStringify(catalog);
 
+// `parts/index.json` built with --local (or from a shallow clone) credits every piece to the
+// placeholder "contributor" instead of the maker's handle. Return the ids that carry it.
+export const PLACEHOLDER_MAKERS = new Set(['contributor', null, undefined, '']);
+export function placeholderMakers(catalog) {
+  return catalog.pieces.filter((p) => PLACEHOLDER_MAKERS.has(p.maker)).map((p) => p.id).sort();
+}
+
+export function warnPlaceholderMakers(catalog) {
+  const ids = placeholderMakers(catalog);
+  if (ids.length === 0) return;
+  const text = `MAKERS MISSING: ${ids.join(', ')} credited to a placeholder, not a handle. ` +
+    'Rebuild parts/index.json with node tools/registry/build-parts-index.mjs (no --local) in a full git clone.';
+  console.error(process.env.GITHUB_ACTIONS ? `::warning::${text}` : `\n*** ${text} ***\n`);
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2);
   const opt = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
   try {
     const index = JSON.parse(readFileSync(resolve(opt('--index', join(ROOT, 'parts/index.json'))), 'utf8'));
     const out = resolve(opt('--out', join(ROOT, 'catalog.json')));
-    const text = catalogText(buildCatalog({
+    const catalog = buildCatalog({
       index,
       siteDir: resolve(opt('--site', join(ROOT, 'dist/formats'))),
       commit: opt('--commit', gitCommit(ROOT)),
       baseUrl: opt('--base', SITE_BASE),
       served: opt('--served', 'gltf,glb').split(','),
-    }));
+    });
+    warnPlaceholderMakers(catalog);
+    const text = catalogText(catalog);
     if (argv.includes('--check')) {
       const current = existsSync(out) ? readFileSync(out, 'utf8') : '';
       if (current !== text) throw new Error(`${out} is not current: rebuild it`);

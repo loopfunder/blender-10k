@@ -1,14 +1,14 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIndexData } from '../tools/registry/registry-format.mjs';
 import { gltfToGlb, parseGlb, sceneBounds, stableStringify, SITE_BASE } from '../tools/remix/lib.mjs';
 import { buildFormats } from '../tools/remix/build-formats.mjs';
-import { buildCatalog, catalogText } from '../tools/remix/build-catalog.mjs';
+import { buildCatalog, catalogText, placeholderMakers } from '../tools/remix/build-catalog.mjs';
 import { buildRelease, readZipEntries } from '../tools/remix/build-release.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -240,6 +240,65 @@ describe('remix kit: release zip', () => {
     const credits = entries.find((e) => e.name === `${top}CREDITS.txt`).data.toString('utf8');
     for (const item of INDEX.items.filter((i) => i.built)) assert.ok(credits.includes(item.part.title));
     rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('keeps everything under one top folder that the catalogue names as release_root', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'remix-root-'));
+    const { zipPath } = buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false });
+    const entries = readZipEntries(readFileSync(zipPath));
+    const catalog = JSON.parse(entries.find((e) => e.name.endsWith('/catalog.json')).data.toString('utf8'));
+    assert.equal(catalog.release_root, 'blender-10k-0123456789ab/');
+    for (const e of entries) assert.ok(e.name.startsWith(catalog.release_root), e.name);
+    for (const piece of catalog.pieces) {
+      for (const file of Object.values(piece.files)) assert.ok(entries.some((e) => e.name === catalog.release_root + file.path), file.path);
+    }
+    const use = readFileSync(join(ROOT, 'use.txt'), 'utf8');
+    assert.ok(use.includes('release_root'));
+    assert.ok(use.includes('blender-10k-<commit>/'));
+    assert.ok(use.includes('part.json'));
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('hashes the exact USDZ files it packs, even when every export differs', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'remix-usdz-'));
+    // A stand-in for Blender that writes different bytes on every run, as real exports do.
+    const stub = join(dir, 'fake-blender');
+    writeFileSync(stub, '#!/bin/sh\nfor last; do :; done\nhead -c 256 /dev/urandom > "$last"\n');
+    chmodSync(stub, 0o755);
+    const seen = [];
+    for (let run = 0; run < 2; run++) {
+      const { zipPath } = buildRelease({ root: ROOT, index: INDEX, outDir: join(dir, String(run)), commit: COMMIT, usdz: true, blender: stub });
+      const entries = readZipEntries(readFileSync(zipPath));
+      const catalog = JSON.parse(entries.find((e) => e.name.endsWith('/catalog.json')).data.toString('utf8'));
+      for (const piece of catalog.pieces) {
+        const file = piece.files.usdz;
+        assert.ok(file, `${piece.id} usdz listed`);
+        assert.equal(file.url, undefined);
+        assert.equal(sha(entries.find((e) => e.name === catalog.release_root + file.path).data), file.sha256);
+      }
+      seen.push(catalog.pieces[0].files.usdz.sha256);
+    }
+    assert.notEqual(seen[0], seen[1], 'the stub really produced different files');
+    assert.match(readFileSync(join(ROOT, 'use.txt'), 'utf8'), /usdz sha256 is valid only\s+for the release it came with/);
+    rmSync(dir, { recursive: true, force: true });
+  });
+});
+
+describe('remix kit: maker credit', () => {
+  it('flags the placeholder maker a --local index gives', () => {
+    const out = mkdtempSync(join(tmpdir(), 'remix-makers-'));
+    buildFormats({ root: ROOT, outDir: out, ids: BUILT, usdz: false });
+    const local = buildCatalog({ root: ROOT, index: INDEX, siteDir: out, commit: COMMIT });
+    assert.deepEqual(placeholderMakers(local), [...BUILT].sort());
+    const named = { ...INDEX, items: INDEX.items.map((i) => (i.built ? { ...i, builder: '~someone' } : i)) };
+    assert.deepEqual(placeholderMakers(buildCatalog({ root: ROOT, index: named, siteDir: out, commit: COMMIT })), []);
+    rmSync(out, { recursive: true, force: true });
+  });
+
+  it('builds the CI index without --local, so makers come from git history', () => {
+    const wf = readFileSync(join(ROOT, '.github/workflows/main.yml'), 'utf8');
+    assert.match(wf, /run: node tools\/registry\/build-parts-index\.mjs\n/);
+    assert.doesNotMatch(wf, /build-parts-index\.mjs --local/);
   });
 });
 

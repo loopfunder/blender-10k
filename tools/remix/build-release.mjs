@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crc32, deflateRawSync, inflateRawSync } from 'node:zlib';
 import { buildIndexData } from '../registry/registry-format.mjs';
-import { buildCatalog, catalogText, CREDIT_LINE } from './build-catalog.mjs';
+import { buildCatalog, catalogText, CREDIT_LINE, warnPlaceholderMakers } from './build-catalog.mjs';
 import { buildFormats, verifyFormats } from './build-formats.mjs';
 import { gitCommit, PROJECT_SLUG, PROJECT_TITLE } from './lib.mjs';
 
@@ -138,7 +138,8 @@ export function buildRelease({ root = ROOT, index, outDir, commit, usdz = false,
     if (problems.length) throw new Error(`verification failed:\n${problems.join('\n')}`);
     log(`verified ${results.length} pieces in Blender`);
   }
-  const catalog = buildCatalog({ root, index, siteDir: stage, commit, served: ['gltf', 'glb'] });
+  // Hash the files exactly as staged: this catalogue describes this zip and nothing else.
+  const catalog = buildCatalog({ root, index, siteDir: stage, commit, served: ['gltf', 'glb'], releaseRoot: `${name}/` });
   writeFileSync(join(stage, 'catalog.json'), catalogText(catalog));
   writeFileSync(join(stage, 'CREDITS.txt'), creditsText(catalog));
   for (const f of ['use.txt', 'LICENSE', 'LICENSE-ASSETS']) copyFileSync(join(root, f), join(stage, f));
@@ -161,6 +162,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       blender: opt('--blender', process.env.BLENDER ?? 'blender'),
       log: (line) => console.log(line),
     });
+    warnPlaceholderMakers(catalog);
     console.log(`RELEASE OK: ${zipPath} (${statSync(zipPath).size} bytes, ${catalog.pieces.length} pieces)`);
   } catch (error) {
     console.error(`RELEASE FAILED: ${error.message}`);
