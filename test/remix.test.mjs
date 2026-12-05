@@ -143,7 +143,17 @@ describe('remix kit: catalogue', () => {
       assert.equal(piece.licence, 'CC0-1.0');
       assert.equal(piece.size_m.length, 3);
       assert.deepEqual(Object.keys(piece.files).sort(), ['glb', 'gltf'], 'no USDZ unless produced');
-      assert.equal(piece.thumbnail, undefined, 'no real photograph exists yet');
+      const thumbPath = join(ROOT, 'thumbs', `${piece.id}.svg`);
+      if (existsSync(thumbPath)) {
+        const thumbBuf = readFileSync(thumbPath);
+        assert.equal(piece.thumbnail.path, `thumbs/${piece.id}.svg`);
+        assert.equal(piece.thumbnail.url, `${SITE_BASE}thumbs/${piece.id}.svg`);
+        assert.equal(piece.thumbnail.media_type, 'image/svg+xml');
+        assert.equal(piece.thumbnail.bytes, thumbBuf.length);
+        assert.equal(piece.thumbnail.sha256, sha(thumbBuf));
+      } else {
+        assert.equal(piece.thumbnail, undefined);
+      }
       for (const [fmt, file] of Object.entries(piece.files)) {
         assert.equal(file.url, `${SITE_BASE}${file.path}`);
         assert.equal(file.path, `parts/${piece.id}/part.${fmt}`);
