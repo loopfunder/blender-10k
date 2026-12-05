@@ -1,0 +1,41 @@
+{
+  "schema": "loopfunder-remix-project-v1",
+  "kind": "gltf-bundle",
+  "slug": "blender-10k",
+  "title": "Ten Thousand Blender Objects",
+  "site_base": "https://loopfunder.github.io/blender-10k/",
+  "repo_url": "https://github.com/loopfunder/blender-10k",
+  "catalog": "parts",
+  "id_pattern": "^(?:o(?:000[1-9]|00[1-9][0-9]|0[1-9][0-9]{2}|[1-9][0-9]{3}|10000))$",
+  "id_first": "o0001",
+  "id_last": "o10000",
+  "words": {
+    "item_one": "object slot",
+    "built_one": "object",
+    "built_many": "objects",
+    "whole_name": "3D object museum"
+  },
+  "licence": {
+    "assets": "CC0-1.0",
+    "allowed": [
+      "CC0-1.0"
+    ],
+    "code": "Apache-2.0",
+    "credit": "optional",
+    "summary": "Every piece is CC0-1.0 public domain: use, change and sell it with no conditions. Credit is optional; a suggested line is given.",
+    "credit_line": "3D objects from Ten Thousand Blender Objects (Loopfunder) by their credited makers, CC0-1.0.",
+    "credits_intro": [
+      "Every piece below is dedicated to the public domain under CC0-1.0.",
+      "You may use, change and sell it with no conditions. Credit is optional; a suggested line:"
+    ],
+    "files": [
+      "LICENSE",
+      "LICENSE-ASSETS"
+    ]
+  },
+  "grounded": true,
+  "allowed_extensions": [],
+  "used_extensions": [
+    "KHR_materials_clearcoat"
+  ]
+}

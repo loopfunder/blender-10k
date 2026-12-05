@@ -4,20 +4,22 @@
 //   node tools/remix/build-formats.mjs --out dist/formats --usdz   GLB and USDZ (needs Blender 4.2+)
 //   ... --verify                                                    re-import every output in Blender
 //
-// Writes <out>/parts/<id>/part.glb (and part.usdz). Never writes into the repository's parts/.
+// Writes <out>/<catalog>/<id>/part.glb (and part.usdz). Never writes into the repository's own catalogue
+// folder (the catalog value in tools/remix/project.json, parts/ for most projects).
 import { spawnSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gltfToGlb, parseGlb } from './lib.mjs';
+import { CATALOG_DIR, GLTF_FILE, GLTF_STEM, gltfToGlb, isMainModule, parseGlb, PIECE_ID } from './lib.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const HERE = fileURLToPath(new URL('./', import.meta.url));
 
-// Every piece folder that holds a part.gltf. The registry already refuses any other entry.
+// Every piece folder that holds the piece glTF file. The registry already refuses any other entry.
 export function pieceIds(root) {
-  return readdirSync(join(root, 'parts'))
-    .filter((name) => /^o\d{4,5}$/.test(name) && existsSync(join(root, 'parts', name, 'part.gltf')))
+  if (!existsSync(join(root, CATALOG_DIR))) return [];
+  return readdirSync(join(root, CATALOG_DIR))
+    .filter((name) => PIECE_ID.test(name) && existsSync(join(root, CATALOG_DIR, name, GLTF_FILE)))
     .sort();
 }
 
@@ -33,21 +35,22 @@ function blenderRun(blender, script, args) {
 
 export function buildFormats({ root = ROOT, outDir, ids = pieceIds(root), usdz = false, blender = 'blender', log = () => {} }) {
   if (!outDir) throw new Error('outDir is required');
-  const repoParts = resolve(root, 'parts');
+  const repoParts = resolve(root, CATALOG_DIR);
   const results = [];
   for (const id of ids) {
-    const dir = join(outDir, 'parts', id);
+    const dir = join(outDir, CATALOG_DIR, id);
     if (resolve(dir).startsWith(`${repoParts}/`) || resolve(dir) === repoParts) {
-      throw new Error('refusing to write generated files into the repository parts/ folder');
+      throw new Error(`refusing to write generated files into the repository ${CATALOG_DIR}/ folder`);
     }
     mkdirSync(dir, { recursive: true });
-    const src = join(root, 'parts', id, 'part.gltf');
+    const src = join(root, CATALOG_DIR, id, GLTF_FILE);
     const glb = gltfToGlb(readFileSync(src, 'utf8'));
     parseGlb(glb);
-    writeFileSync(join(dir, 'part.glb'), glb);
-    const entry = { id, glb: join(dir, 'part.glb') };
+    const glbPath = join(dir, `${GLTF_STEM}.glb`);
+    writeFileSync(glbPath, glb);
+    const entry = { id, glb: glbPath };
     if (usdz) {
-      entry.usdz = join(dir, 'part.usdz');
+      entry.usdz = join(dir, `${GLTF_STEM}.usdz`);
       blenderRun(blender, 'export_usdz.py', [src, resolve(entry.usdz)]);
       if (!lstatSync(entry.usdz).isFile()) throw new Error(`${id}: Blender wrote no USDZ`);
     }
@@ -62,7 +65,7 @@ export function verifyFormats({ root = ROOT, results, blender = 'blender' }) {
   const problems = [];
   const reports = [];
   for (const r of results) {
-    const files = [join(root, 'parts', r.id, 'part.gltf'), r.glb, ...(r.usdz ? [r.usdz] : [])].map((f) => resolve(f));
+    const files = [join(root, CATALOG_DIR, r.id, GLTF_FILE), r.glb, ...(r.usdz ? [r.usdz] : [])].map((f) => resolve(f));
     const out = blenderRun(blender, 'verify_formats.py', files);
     const rows = [...out.matchAll(/^VERIFY (.*)$/gm)].map((m) => JSON.parse(m[1]));
     if (rows.length !== files.length) { problems.push(`${r.id}: Blender reported ${rows.length} of ${files.length} files`); continue; }
@@ -82,7 +85,7 @@ export function verifyFormats({ root = ROOT, results, blender = 'blender' }) {
   return { problems, reports };
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isMainModule(import.meta.url)) {
   const argv = process.argv.slice(2);
   const opt = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
   try {

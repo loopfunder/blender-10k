@@ -1,20 +1,21 @@
-// Build the release bundle: dist/blender-10k-<commit12>.zip
+// Build the release bundle: dist/<slug>-<commit12>.zip
 //
 //   node tools/remix/build-release.mjs            gltf + glb for every built piece
 //   node tools/remix/build-release.mjs --usdz     also USDZ (needs Blender 4.2+ on PATH or --blender)
 //
-// The zip holds one folder with catalog.json, use.txt, LICENSE, LICENSE-ASSETS, CREDITS.txt and
-// parts/<id>/{part.gltf, part.json, part.glb[, part.usdz]}. Entries are sorted and carry a fixed
+// The zip holds one folder with catalog.json, use.txt, the licence files, CREDITS.txt and
+// <catalog>/<id>/{part.gltf, part.json, part.glb[, part.usdz]}. Entries are sorted and carry a fixed
 // date, so the same commit gives the same zip (USDZ bytes depend on the Blender build).
 // Maker credit comes from git history, so run it in a full clone (not a shallow one).
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { crc32, deflateRawSync, inflateRawSync } from 'node:zlib';
-import { buildIndexData } from '../registry/registry-format.mjs';
-import { buildCatalog, catalogText, CREDIT_LINE, warnPlaceholderMakers } from './build-catalog.mjs';
+import { buildCatalog, catalogText, CREDIT_LINE, indexFromDisk, warnPlaceholderMakers } from './build-catalog.mjs';
 import { buildFormats, verifyFormats } from './build-formats.mjs';
-import { gitCommit, PROJECT_SLUG, PROJECT_TITLE } from './lib.mjs';
+import {
+  CATALOG_DIR, COMPANION_FILES, gitCommit, GLTF_FILE, isMainModule, LICENCE, META_FILE, PROJECT_SLUG, PROJECT_TITLE,
+} from './lib.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const DOS_DATE_1980_01_01 = (0 << 9) | (1 << 5) | 1;
@@ -24,16 +25,15 @@ export function creditsText(catalog) {
     `${PROJECT_TITLE}: credits`,
     `Built from commit ${catalog.commit}`,
     '',
-    'Every piece below is dedicated to the public domain under CC0-1.0 (see LICENSE-ASSETS).',
-    'You may use, change and sell it with no conditions. Credit is optional; a suggested line:',
+    ...LICENCE.credits_intro,
     '',
     `  ${CREDIT_LINE}`,
     '',
-    'Pieces and their makers (the handle recorded in parts/index.json on the repository):',
+    `Pieces and their makers (the handle recorded in ${CATALOG_DIR}/index.json on the repository):`,
     '',
   ];
   for (const p of catalog.pieces) lines.push(`  ${p.id}  ${p.title}  by ${p.maker ?? 'Loopfunder contributors'}  (${p.licence})`);
-  lines.push('', 'The code in the repository is Apache-2.0 (see LICENSE).', `Repository: ${catalog.links.repo}`, '');
+  lines.push('', `The code in the repository is ${LICENCE.code} (see LICENSE).`, `Repository: ${catalog.links.repo}`, '');
   return lines.join('\n');
 }
 
@@ -129,8 +129,12 @@ export function buildRelease({ root = ROOT, index, outDir, commit, usdz = false,
   mkdirSync(stage, { recursive: true });
   const ids = index.items.filter((i) => i.built).map((i) => i.id).sort();
   for (const id of ids) {
-    mkdirSync(join(stage, 'parts', id), { recursive: true });
-    for (const f of ['part.gltf', 'part.json']) copyFileSync(join(root, 'parts', id, f), join(stage, 'parts', id, f));
+    mkdirSync(join(stage, CATALOG_DIR, id), { recursive: true });
+    for (const f of [GLTF_FILE, META_FILE]) copyFileSync(join(root, CATALOG_DIR, id, f), join(stage, CATALOG_DIR, id, f));
+    for (const cf of COMPANION_FILES) {
+      const src = join(root, CATALOG_DIR, id, cf);
+      if (existsSync(src)) copyFileSync(src, join(stage, CATALOG_DIR, id, cf));
+    }
   }
   const results = buildFormats({ root, outDir: stage, ids, usdz, blender, log });
   if (verify) {
@@ -142,21 +146,32 @@ export function buildRelease({ root = ROOT, index, outDir, commit, usdz = false,
   const catalog = buildCatalog({ root, index, siteDir: stage, commit, served: ['gltf', 'glb'], releaseRoot: `${name}/` });
   writeFileSync(join(stage, 'catalog.json'), catalogText(catalog));
   writeFileSync(join(stage, 'CREDITS.txt'), creditsText(catalog));
-  for (const f of ['use.txt', 'LICENSE', 'LICENSE-ASSETS']) copyFileSync(join(root, f), join(stage, f));
+  copyFileSync(join(root, 'use.txt'), join(stage, 'use.txt'));
+  for (const f of LICENCE.files) {
+    if (existsSync(join(root, f))) copyFileSync(join(root, f), join(stage, f));
+  }
   const zip = writeZip(walk(stage).map((rel) => ({ name: `${name}/${rel}`, data: readFileSync(join(stage, rel)) })));
   const zipPath = join(outDir, `${name}.zip`);
   writeFileSync(zipPath, zip);
   return { zipPath, stage, catalog };
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// The registry builds the index (makers from git history). A project without one yet is listed from disk.
+async function releaseIndex(root) {
+  const registry = join(root, 'tools/registry/registry-format.mjs');
+  if (!existsSync(registry)) return indexFromDisk(root);
+  const { buildIndexData } = await import(pathToFileURL(registry).href);
+  return buildIndexData(root, { local: false });
+}
+
+if (isMainModule(import.meta.url)) {
   const argv = process.argv.slice(2);
   const opt = (flag, fallback) => { const i = argv.indexOf(flag); return i >= 0 ? argv[i + 1] : fallback; };
   try {
     const { zipPath, catalog } = buildRelease({
-      index: buildIndexData(ROOT, { local: false }),
+      index: await releaseIndex(ROOT),
       outDir: resolve(opt('--out', join(ROOT, 'dist'))),
-      commit: opt('--commit', gitCommit(ROOT)),
+      commit: opt('--commit') ?? gitCommit(ROOT),
       usdz: argv.includes('--usdz'),
       verify: argv.includes('--verify'),
       blender: opt('--blender', process.env.BLENDER ?? 'blender'),

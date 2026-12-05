@@ -1,11 +1,140 @@
 // Shared helpers for the remix kit: GLB packing, bounds, hashing and stable JSON.
+// Managed by the shared desk kit. Project values live in tools/remix/project.json.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
+import { extname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const SITE_BASE = 'https://loopfunder.github.io/blender-10k/';
-export const REPO_URL = 'https://github.com/loopfunder/blender-10k';
-export const PROJECT_TITLE = 'Ten Thousand Blender Objects';
-export const PROJECT_SLUG = 'blender-10k';
+export const PROJECT = JSON.parse(readFileSync(new URL('./project.json', import.meta.url), 'utf8'));
+export const PROJECT_KIND = PROJECT.kind ?? 'gltf-bundle';
+export const SITE_BASE = PROJECT.site_base;
+export const REPO_URL = PROJECT.repo_url;
+export const PROJECT_TITLE = PROJECT.title;
+export const PROJECT_SLUG = PROJECT.slug;
+export const CATALOG_DIR = PROJECT.catalog;
+export const PIECE_ID = new RegExp(PROJECT.id_pattern);
+export const LICENCE = PROJECT.licence;
+export const GLTF_FILE = PROJECT.gltf_file ?? 'part.gltf';
+export const META_FILE = PROJECT.meta_file ?? 'part.json';
+export const GLTF_STEM = GLTF_FILE.replace(/\.gltf$/, '');
+export const COMPANION_FILES = Array.isArray(PROJECT.companion_files) ? PROJECT.companion_files : [];
+
+export function isMainModule(metaUrl) {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(metaUrl));
+  } catch {
+    return resolve(process.argv[1]) === fileURLToPath(metaUrl);
+  }
+}
+
+const BOT_AUTHORS = new Set([
+  'github-actions[bot]',
+  'loopfunder-desk[bot]',
+  'dependabot[bot]',
+  'renovate[bot]',
+  'contributor',
+]);
+
+export function resolveMakerFromMeta(meta) {
+  if (!meta || typeof meta !== 'object') return null;
+  for (const key of ['maker', 'handle', 'author']) {
+    const val = typeof meta[key] === 'string' ? meta[key].trim() : '';
+    if (val && !BOT_AUTHORS.has(val.toLowerCase())) return val;
+  }
+  return null;
+}
+
+export function resolveMakerFromGit(root, relPath) {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%aN%n%B', '--', relPath], {
+      cwd: root,
+      stdio: ['ignore', 'pipe', 'ignore'],
+      encoding: 'utf8',
+    });
+    if (!out.trim()) return null;
+    const [authorLine, ...bodyLines] = out.split('\n');
+    const body = bodyLines.join('\n');
+    const deskMaker = /^(?:Desk-Maker|Maker):\s*([^\s<]+)\s*$/mi.exec(body);
+    if (deskMaker && !BOT_AUTHORS.has(deskMaker[1].toLowerCase())) return deskMaker[1];
+    const coAuthor = /^Co-authored-by:\s*([^<\n]+?)\s*(?:<[^>]+>)?$/mi.exec(body);
+    if (coAuthor && !BOT_AUTHORS.has(coAuthor[1].trim().toLowerCase())) return coAuthor[1].trim();
+    const author = (authorLine ?? '').trim();
+    if (author && !BOT_AUTHORS.has(author.toLowerCase())) return author;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export const IMAGE_MEDIA_TYPES = Object.freeze({
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+});
+
+function safeRelPath(rel) {
+  if (typeof rel !== 'string') return null;
+  const clean = rel.trim().replace(/^\/+/, '');
+  if (!clean || clean.includes('..') || clean.includes('\\')) return null;
+  return clean;
+}
+
+function findHashedShot(dir, id) {
+  if (!dir || !existsSync(dir)) return null;
+  const prefix = `${id}-`;
+  const matches = readdirSync(dir)
+    .filter((name) => name.startsWith(prefix) && /\.(?:jpg|jpeg|png|webp)$/i.test(name))
+    .sort();
+  return matches.length ? matches[0] : null;
+}
+
+export function findThumbnail({ root, siteDir, id, preview = null, baseUrl = SITE_BASE }) {
+  const candidates = [];
+  const cleanPreview = safeRelPath(preview);
+  if (cleanPreview && !/(?:^|\/)slot-/.test(cleanPreview)) candidates.push(cleanPreview);
+
+  for (const ext of ['.jpg', '.jpeg', '.png', '.webp']) candidates.push(`shots/parts/${id}${ext}`);
+  const hashedSite = siteDir ? findHashedShot(join(siteDir, 'shots/parts'), id) : null;
+  if (hashedSite) candidates.push(`shots/parts/${hashedSite}`);
+  const hashedRoot = findHashedShot(join(root, 'shots/parts'), id);
+  if (hashedRoot && hashedRoot !== hashedSite) candidates.push(`shots/parts/${hashedRoot}`);
+
+  for (const ext of ['.jpg', '.jpeg', '.png', '.webp']) candidates.push(`shots/${id}/${id}${ext}`);
+  for (const ext of ['.png', '.jpg', '.jpeg', '.webp']) candidates.push(`shots/${id}${ext}`);
+  for (const ext of ['.png', '.jpg', '.jpeg', '.webp', '.svg']) candidates.push(`thumbs/${id}${ext}`);
+  for (const ext of ['.png', '.jpg', '.jpeg', '.webp', '.svg']) candidates.push(`docs/thumbs/${id}${ext}`);
+
+  const seen = new Set();
+  for (const rel of candidates) {
+    if (seen.has(rel)) continue;
+    seen.add(rel);
+    const mediaType = IMAGE_MEDIA_TYPES[extname(rel).toLowerCase()];
+    if (!mediaType) continue;
+    const abs = [siteDir && join(siteDir, rel), join(root, rel)].filter(Boolean).find((p) => existsSync(p));
+    if (!abs) continue;
+    const buf = readFileSync(abs);
+    return {
+      path: rel,
+      url: `${baseUrl}${rel}`,
+      bytes: buf.length,
+      sha256: sha256(buf),
+      media_type: mediaType,
+    };
+  }
+  return undefined;
+}
+
+const LICENCE_URLS = {
+  'CC0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
+  'CC-BY-4.0': 'https://creativecommons.org/licenses/by/4.0/',
+};
+export const licenceUrl = (spdx) => LICENCE_URLS[spdx];
+// Only a public-domain dedication lets a piece go uncredited.
+export const creditRequired = (spdx) => spdx !== 'CC0-1.0';
 
 export const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 
