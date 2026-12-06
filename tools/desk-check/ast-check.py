@@ -39,6 +39,8 @@ FORBIDDEN_CALL_NAMES = {
     "input",
     "memoryview",
     "help",
+    "object",
+    "type",
 }
 
 ALLOWED_BPY_INTERMEDIATE = {
@@ -148,10 +150,62 @@ FORBIDDEN_ATTR_NAMES = {
     "extensions",
     "script_paths",
     "driver_add",
+    "driver_remove",
+    "keyframe_insert",
+    "keyframe_delete",
     "handlers",
     "format",
     "format_map",
+    "id_data",
+    "bl_rna",
+    "rna_type",
+    "path_resolve",
+    "bl_system_properties_get",
+    "evaluated_get",
+    "original",
+    "sequence_editor",
+    "sequence_editor_create",
+    "strips",
+    "sequences",
+    "new_image",
+    "new_sound",
+    "new_movie",
+    "new_scene",
+    "compositing_node_group",
+    "compositor_effects",
+    "filepath_from_user",
+    "world",
+    "camera",
+    "library",
+    "override_library",
+    "users_scene",
+    "users_collection",
+    "cell_contents",
+    "with_traceback",
+    "add_note",
+    "mro",
 }
+
+FORBIDDEN_ATTR_PREFIXES = (
+    "_",
+    "gi_",
+    "cr_",
+    "ag_",
+    "f_",
+    "tb_",
+    "co_",
+    "func_",
+    "im_",
+)
+
+DISALLOWED_GENERATOR_COROUTINE_NODES = (
+    ast.Yield,
+    ast.YieldFrom,
+    ast.Await,
+    ast.AsyncFunctionDef,
+    ast.AsyncFor,
+    ast.AsyncWith,
+)
 
 SAFE_DUNDERS = {"__name__"}
 
@@ -196,6 +250,13 @@ def check_source(source: str, filename: str = "build.py") -> dict:
 
     for node in ast.walk(tree):
         parent = parents.get(node)
+        # 0. Disallowed generator/coroutine constructs
+        if isinstance(node, DISALLOWED_GENERATOR_COROUTINE_NODES):
+            errors.append(
+                f"Line {node.lineno}: generator/coroutine syntax '{type(node).__name__}' is forbidden"
+            )
+            continue
+
         # 1. Import allowlist
         if isinstance(node, ast.Import):
             for alias in node.names:
@@ -220,17 +281,18 @@ def check_source(source: str, filename: str = "build.py") -> dict:
         elif isinstance(node, ast.Name):
             if node.id in FORBIDDEN_CALL_NAMES:
                 errors.append(f"Line {node.lineno}: forbidden builtin/identifier '{node.id}'")
-            elif node.id.startswith("__") and node.id.endswith("__") and node.id not in SAFE_DUNDERS:
+            elif node.id.startswith("__") and node.id not in SAFE_DUNDERS:
                 errors.append(f"Line {node.lineno}: forbidden dunder identifier '{node.id}'")
             elif node.id == "bpy" and not (isinstance(parent, ast.Attribute) and parent.value is node):
                 errors.append(
                     f"Line {node.lineno}: aliasing or passing bare 'bpy' is forbidden"
                 )
 
-        # 3. Forbidden dunder attributes, unsafe receiver attributes, and strict bpy.* allowlist
+        # 3. Forbidden private/dunder/introspection attributes, unsafe receiver attributes, and strict bpy.* allowlist
         elif isinstance(node, ast.Attribute):
-            if node.attr.startswith("__") and node.attr.endswith("__"):
-                errors.append(f"Line {node.lineno}: forbidden dunder attribute '.{node.attr}'")
+            if node.attr.startswith(FORBIDDEN_ATTR_PREFIXES):
+                kind = "dunder/private" if node.attr.startswith("_") else "introspection"
+                errors.append(f"Line {node.lineno}: forbidden {kind} attribute '.{node.attr}'")
             if node.attr in FORBIDDEN_ATTR_NAMES:
                 errors.append(f"Line {node.lineno}: forbidden attribute '.{node.attr}'")
             full = dotted_attr(node)
@@ -248,27 +310,21 @@ def check_source(source: str, filename: str = "build.py") -> dict:
                         f"Line {node.lineno}: disallowed bpy attribute '{full}'"
                     )
 
-        # 4. Forbidden 3-arg type(), .format/.format_map calls, and file-I/O keyword args
+        # 4. Forbidden 3-arg type(), .format/.format_map calls, **kwargs unpacking, and file-I/O keyword args
         elif isinstance(node, ast.Call):
             if isinstance(node.func, ast.Name) and node.func.id == "type" and len(node.args) > 1:
                 errors.append(f"Line {node.lineno}: dynamic 3-argument type() is forbidden")
             if isinstance(node.func, ast.Attribute) and node.func.attr in {"format", "format_map"}:
                 errors.append(f"Line {node.lineno}: '.{node.func.attr}()' calls are forbidden")
             for kw in node.keywords:
-                if kw.arg in FORBIDDEN_KEYWORD_NAMES:
+                if kw.arg is None:
+                    errors.append(
+                        f"Line {node.lineno}: '**kwargs' keyword unpacking is forbidden"
+                    )
+                elif kw.arg in FORBIDDEN_KEYWORD_NAMES:
                     errors.append(
                         f"Line {node.lineno}: forbidden keyword argument '{kw.arg}='"
                     )
-                elif kw.arg is None and isinstance(kw.value, ast.Dict):
-                    for key_node in kw.value.keys:
-                        if (
-                            isinstance(key_node, ast.Constant)
-                            and isinstance(key_node.value, str)
-                            and key_node.value in FORBIDDEN_KEYWORD_NAMES
-                        ):
-                            errors.append(
-                                f"Line {node.lineno}: forbidden unpacked keyword argument '{key_node.value}'"
-                            )
 
     if not build_fns:
         errors.append("Missing required top-level function `def build():`")

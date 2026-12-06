@@ -12,6 +12,7 @@ Usage:
 """
 
 import base64
+import builtins
 import importlib.util
 import json
 import shutil
@@ -22,6 +23,81 @@ from pathlib import Path
 import bpy
 
 sys.dont_write_bytecode = True
+
+ALLOWED_IMPORT_MODULES = frozenset({"bpy", "bmesh", "mathutils", "math"})
+_REAL_IMPORT = builtins.__import__
+
+SAFE_BUILTIN_NAMES = (
+    "abs",
+    "all",
+    "any",
+    "bool",
+    "chr",
+    "dict",
+    "divmod",
+    "enumerate",
+    "filter",
+    "float",
+    "frozenset",
+    "hash",
+    "int",
+    "isinstance",
+    "issubclass",
+    "iter",
+    "len",
+    "list",
+    "map",
+    "max",
+    "min",
+    "next",
+    "ord",
+    "pow",
+    "print",
+    "range",
+    "repr",
+    "reversed",
+    "round",
+    "set",
+    "slice",
+    "sorted",
+    "str",
+    "sum",
+    "tuple",
+    "zip",
+    "ArithmeticError",
+    "AssertionError",
+    "AttributeError",
+    "Exception",
+    "IndexError",
+    "KeyError",
+    "LookupError",
+    "NotImplementedError",
+    "OverflowError",
+    "RuntimeError",
+    "StopIteration",
+    "TypeError",
+    "ValueError",
+    "ZeroDivisionError",
+)
+
+
+def _restricted_import(name, globals=None, locals=None, fromlist=(), level=0):
+    if level != 0:
+        raise ImportError("Relative imports are disallowed in build.py")
+    if not isinstance(name, str) or not name:
+        raise ImportError("Invalid module name")
+    root = name.split(".", 1)[0]
+    if root not in ALLOWED_IMPORT_MODULES:
+        raise ImportError(f"Disallowed import in build.py: {name!r}")
+    if root == "bpy" and (name != "bpy" or fromlist):
+        raise ImportError("Disallowed bpy sub-import; use 'import bpy'")
+    return _REAL_IMPORT(name, globals, locals, fromlist, level)
+
+
+def _make_safe_builtins() -> dict:
+    safe = {name: getattr(builtins, name) for name in SAFE_BUILTIN_NAMES}
+    safe["__import__"] = _restricted_import
+    return safe
 
 
 def parse_cli_args():
@@ -103,9 +179,12 @@ def main():
 
     spec = importlib.util.spec_from_file_location("prop_build", str(build_py))
     mod = importlib.util.module_from_spec(spec)
+    safe_builtins = _make_safe_builtins()
+    mod.__dict__["__builtins__"] = safe_builtins
     spec.loader.exec_module(mod)
     if not hasattr(mod, "build") or not callable(mod.build):
         raise RuntimeError(f"{build_py} must define a callable build() function")
+    mod.__dict__["__builtins__"] = safe_builtins
     mod.build()
 
     _strip_disallowed_scene_items()

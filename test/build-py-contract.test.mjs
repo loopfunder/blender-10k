@@ -154,6 +154,21 @@ describe('3-file bundle contract and build.py AST policy', () => {
       ['def build(*, x) required kwonly', 'import bpy\ndef build(*, x):\n    pass\n'],
       ['missing def build()', 'import bpy\ndef make():\n    pass\n'],
       ['forbidden dunder', 'import bpy\ndef build():\n    return bpy.__class__\n'],
+      ['forbidden gi_frame.f_builtins', 'import bpy\ndef _g():\n    yield 1\ndef build():\n    return _g().gi_frame.f_builtins["__import__"]("os")\n'],
+      ['forbidden generator-exp gi_frame', 'import bpy\ndef build():\n    return (x for x in [1]).gi_frame.f_builtins\n'],
+      ['forbidden cr_frame.f_builtins', 'import bpy\nasync def _c():\n    return 1\ndef build():\n    return _c().cr_frame.f_builtins\n'],
+      ['forbidden ag_frame.f_builtins', 'import bpy\nasync def _ag():\n    yield 1\ndef build():\n    return _ag().ag_frame.f_builtins\n'],
+      ['forbidden tb_frame', 'import bpy\ndef build():\n    try:\n        1 / 0\n    except Exception as e:\n        return e.__traceback__.tb_frame\n'],
+      ['forbidden private/mangled attr', 'import bpy\ndef build():\n    return (1)._private\n'],
+      ['forbidden co_code', 'import bpy\ndef f():\n    pass\ndef build():\n    return f.__code__.co_code\n'],
+      ['forbidden cell_contents', 'import bpy\ndef outer(x):\n    def inner():\n        return x\n    return inner\ndef build():\n    return outer(1).__closure__[0].cell_contents\n'],
+      ['forbidden objs.id_data escape', 'import bpy\ndef build():\n    objs = bpy.context.scene.objects\n    return objs.id_data\n'],
+      ['forbidden subscript id_data escape', 'import bpy\ndef build():\n    return bpy.data.objects["o"].id_data\n'],
+      ['forbidden path_resolve', 'import bpy\ndef build():\n    sc = bpy.context.scene.objects.id_data\n    return sc.path_resolve("render.filepath")\n'],
+      ['forbidden sequence_editor_create', 'import bpy\ndef build():\n    sc = bpy.context.scene.objects.id_data\n    return sc.sequence_editor_create()\n'],
+      ['forbidden dynamic **kw unpacking', 'import bpy\ndef f(filepath=""):\n    return filepath\ndef build():\n    kw = {"filepath": "/etc/hosts"}\n    return f(**kw)\n'],
+      ['forbidden bare type aliasing', 'import bpy\ndef build():\n    t = type\n    return t("X", (), {})\n'],
+      ['forbidden type mro', 'import bpy\ndef build():\n    return type(1).mro(type(1))\n'],
     ];
 
     for (const [label, src] of badCases) {
@@ -161,6 +176,31 @@ describe('3-file bundle contract and build.py AST policy', () => {
       assert.equal(res.status, 1, `expected failure for ${label}`);
       assert.equal(res.json.ok, false, `expected ok=false for ${label}`);
     }
+  });
+
+  it('build_part.py restricted builtins blocks disallowed imports and unsafe builtins', () => {
+    const pyCode = [
+      'import sys, types, importlib.util',
+      'sys.modules["bpy"] = types.ModuleType("bpy")',
+      `spec = importlib.util.spec_from_file_location("build_part", ${JSON.stringify(join(ROOT, 'tools/build_part.py'))})`,
+      'bp = importlib.util.module_from_spec(spec)',
+      'spec.loader.exec_module(bp)',
+      'safe = bp._make_safe_builtins()',
+      'for banned in ("open", "eval", "exec", "compile", "getattr", "setattr", "delattr", "vars", "dir", "globals", "locals", "input", "breakpoint", "object", "type"):',
+      '    assert banned not in safe, f"{banned} must be omitted"',
+      'assert safe["__import__"]("math").pi > 3.0',
+      'for bad_mod in ("os", "sys", "subprocess", "pathlib", "builtins", "bpy.ops"):',
+      '    try:',
+      '        safe["__import__"](bad_mod)',
+      '    except ImportError:',
+      '        pass',
+      '    else:',
+      '        raise AssertionError(f"Expected ImportError for {bad_mod}")',
+      'print("SAFE_BUILTINS_OK")',
+    ].join('\n');
+    const res = spawnSync('python3', ['-B', '-c', pyCode], { encoding: 'utf8' });
+    assert.equal(res.status, 0, res.stdout + res.stderr);
+    assert.match(res.stdout, /SAFE_BUILTINS_OK/);
   });
 
   it('rebuild-compare.py accepts matching glTF and rejects inverted triangle winding', () => {
