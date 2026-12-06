@@ -10,6 +10,7 @@ import { verifyPartBundle } from '../tools/desk-check/prop-part.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const AST_CHECK = join(ROOT, 'tools/desk-check/ast-check.py');
+const REBUILD_COMPARE = join(ROOT, 'tools/desk-check/rebuild-compare.py');
 
 function loadSeedBundle(id) {
   const gltfText = readFileSync(join(ROOT, 'test/fixtures', id, 'part.gltf'), 'utf8');
@@ -47,10 +48,18 @@ describe('3-file bundle contract and build.py AST policy', () => {
     assert.equal(project.rebuild_worker.tolerances.triangle_count_diff, 0);
   });
 
-  it('accepts valid 3-file bundles with build.py and rejects invalid build.py payloads', () => {
+  it('accepts valid 3-file bundles with build.py and rejects missing or invalid build.py payloads', () => {
     const { spec, files } = loadSeedBundle('o0001');
     assert.equal(spec.limits.max_files, 3);
     assert.equal(spec.limits.max_build_py_bytes, 65536);
+
+    const missingPyRes = verifyPartBundle({
+      itemId: 'o0001',
+      files,
+      spec,
+    });
+    assert.equal(missingPyRes.accepted, false);
+    assert.match(missingPyRes.reason, /missing required bundle file build\.py/);
 
     const validPy = 'import bpy\n\ndef build():\n    pass\n';
     const okRes = verifyPartBundle({
@@ -110,7 +119,15 @@ describe('3-file bundle contract and build.py AST policy', () => {
       ['forbidden bpy alias', 'import bpy as b\ndef build():\n    pass\n'],
       ['forbidden from bpy', 'from bpy import data\ndef build():\n    pass\n'],
       ['forbidden wm operator', 'import bpy\ndef build():\n    bpy.ops.wm.read_factory_settings()\n'],
+      ['forbidden ops alias', 'import bpy\ndef build():\n    ops = bpy.ops\n    ops.wm.read_factory_settings()\n'],
+      ['forbidden data alias', 'import bpy\ndef build():\n    d = bpy.data\n    d.images.load("/etc/passwd")\n'],
+      ['forbidden bare bpy alias', 'import bpy\ndef build():\n    b = bpy\n    return b\n'],
       ['forbidden images.load', 'import bpy\ndef build():\n    bpy.data.images.load("x.png")\n'],
+      ['forbidden img.save()', 'import bpy\ndef build():\n    img = bpy.data.images.new("x", 4, 4)\n    img.filepath_raw = "/tmp/pwn.png"\n    img.save()\n'],
+      ['forbidden render write_still', 'import bpy\ndef build():\n    bpy.context.scene.render.filepath = "/tmp/pwn.png"\n    bpy.ops.render.render(write_still=True)\n'],
+      ['def build(x) required positional', 'import bpy\ndef build(x):\n    pass\n'],
+      ['def build(x, /) required posonly', 'import bpy\ndef build(x, /):\n    pass\n'],
+      ['def build(*, x) required kwonly', 'import bpy\ndef build(*, x):\n    pass\n'],
       ['missing def build()', 'import bpy\ndef make():\n    pass\n'],
       ['forbidden dunder', 'import bpy\ndef build():\n    return bpy.__class__\n'],
     ];
@@ -119,6 +136,57 @@ describe('3-file bundle contract and build.py AST policy', () => {
       const res = runAstCheck(src);
       assert.equal(res.status, 1, `expected failure for ${label}`);
       assert.equal(res.json.ok, false, `expected ok=false for ${label}`);
+    }
+  });
+
+  it('rebuild-compare.py accepts matching glTF and rejects inverted triangle winding', () => {
+    const fixturePath = join(ROOT, 'test/fixtures/o0001/part.gltf');
+    const doc = JSON.parse(readFileSync(fixturePath, 'utf8'));
+    const bufs = doc.buffers.map((b) => Buffer.from(b.uri.split(',', 2)[1], 'base64'));
+    for (const mesh of doc.meshes) {
+      for (const prim of mesh.primitives) {
+        const acc = doc.accessors[prim.indices];
+        const bv = doc.bufferViews[acc.bufferView];
+        const buf = bufs[bv.buffer ?? 0];
+        const off = (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+        const step = acc.componentType === 5121 ? 1 : acc.componentType === 5123 ? 2 : 4;
+        for (let t = 0; t + 2 < acc.count; t += 3) {
+          const p1 = off + (t + 1) * step;
+          const p2 = off + (t + 2) * step;
+          const tmp = Buffer.from(buf.subarray(p1, p1 + step));
+          buf.copy(buf, p1, p2, p2 + step);
+          tmp.copy(buf, p2);
+        }
+      }
+    }
+    doc.buffers.forEach((b, i) => {
+      b.uri = `data:application/octet-stream;base64,${bufs[i].toString('base64')}`;
+    });
+
+    const dir = mkdtempSync(join(tmpdir(), 'b10k-rc-'));
+    try {
+      const flippedPath = join(dir, 'flipped.gltf');
+      writeFileSync(flippedPath, JSON.stringify(doc), 'utf8');
+
+      const passRes = spawnSync(
+        'python3',
+        [REBUILD_COMPARE, join(ROOT, 'parts/o0001'), '--submitted', fixturePath, '--rebuilt', fixturePath, '--json'],
+        { encoding: 'utf8' },
+      );
+      assert.equal(passRes.status, 0, passRes.stdout + passRes.stderr);
+      assert.equal(JSON.parse(passRes.stdout).status, 'ACCEPTED');
+
+      const failRes = spawnSync(
+        'python3',
+        [REBUILD_COMPARE, join(ROOT, 'parts/o0001'), '--submitted', flippedPath, '--rebuilt', fixturePath, '--json'],
+        { encoding: 'utf8' },
+      );
+      assert.equal(failRes.status, 1, failRes.stdout + failRes.stderr);
+      const verdict = JSON.parse(failRes.stdout);
+      assert.equal(verdict.status, 'REJECTED');
+      assert.ok(verdict.errors.some((e) => /winding|face normal/i.test(e)), verdict.errors.join('; '));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
     }
   });
 });

@@ -556,7 +556,9 @@ def extract_gltf_scene(gltf_path: Path, *, reject_disallowed_top_level: bool = T
                 if not np.all(np.isfinite(wnorm)):
                     raise ValueError(f"Node '{node_name}' primitive {p_idx} produced non-finite world normals")
 
-                tris = idx_arr[: ntris * 3].reshape((ntris, 3)) + v_offset
+                local_tris = idx_arr[: ntris * 3].reshape((ntris, 3))
+                oriented_tris = local_tris[:, [0, 2, 1]] if np.linalg.det(m3) < 0 else local_tris
+                tris = local_tris + v_offset
                 all_verts.append(wpos)
                 all_tris.append(tris)
                 v_offset += nverts
@@ -570,6 +572,7 @@ def extract_gltf_scene(gltf_path: Path, *, reject_disallowed_top_level: bool = T
                     "pos": wpos,
                     "norm": wnorm,
                     "uv": uv_raw,
+                    "tris": oriented_tris,
                 })
 
         nodes_by_name[node_name] = node_prims
@@ -783,6 +786,59 @@ def _compare_primitive_attrs(sp: dict, rp: dict, tol: float = ATTR_TOL) -> float
     return max(_directed_attr_delta(s_rows, r_rows, tol), _directed_attr_delta(r_rows, s_rows, tol))
 
 
+def _compare_primitive_tris(sp: dict, rp: dict, tol: float = ATTR_TOL) -> tuple[float, float]:
+    ntris = sp["ntris"]
+    if ntris == 0 and rp["ntris"] == 0:
+        return 0.0, 0.0
+    if ntris != rp["ntris"]:
+        return float("inf"), float("inf")
+
+    st = sp["tris"]
+    rt = rp["tris"]
+    sv = np.hstack([sp["pos"], sp["norm"]]).astype(np.float64)
+    rv = np.hstack([rp["pos"], rp["norm"]]).astype(np.float64)
+
+    s0 = sv[st].reshape((ntris, 18))
+    r0 = rv[rt].reshape((ntris, 18))
+    r3 = np.vstack([
+        r0,
+        rv[rt[:, [1, 2, 0]]].reshape((ntris, 18)),
+        rv[rt[:, [2, 0, 1]]].reshape((ntris, 18)),
+    ])
+    s3 = np.vstack([
+        s0,
+        sv[st[:, [1, 2, 0]]].reshape((ntris, 18)),
+        sv[st[:, [2, 0, 1]]].reshape((ntris, 18)),
+    ])
+    tri_delta = max(_directed_attr_delta(s0, r3, tol), _directed_attr_delta(r0, s3, tol))
+
+    s_p = sp["pos"][st]
+    r_p = rp["pos"][rt]
+    s_cross = np.cross(s_p[:, 1] - s_p[:, 0], s_p[:, 2] - s_p[:, 0])
+    r_cross = np.cross(r_p[:, 1] - r_p[:, 0], r_p[:, 2] - r_p[:, 0])
+    s_len = np.linalg.norm(s_cross, axis=1)
+    r_len = np.linalg.norm(r_cross, axis=1)
+    s_mask = s_len > 1e-12
+    r_mask = r_len > 1e-12
+    if int(s_mask.sum()) != int(r_mask.sum()):
+        return tri_delta, float("inf")
+    if not np.any(s_mask):
+        return tri_delta, 0.0
+
+    s_fn = s_cross[s_mask] / s_len[s_mask, None]
+    r_fn = r_cross[r_mask] / r_len[r_mask, None]
+    s_cent = s_p[s_mask].mean(axis=1)
+    r_cent = r_p[r_mask].mean(axis=1)
+    fn_tol = max(tol, 1e-2)
+    s_fn_rows = np.hstack([s_cent, s_fn * 0.1])
+    r_fn_rows = np.hstack([r_cent, r_fn * 0.1])
+    fn_delta = max(
+        _directed_attr_delta(s_fn_rows, r_fn_rows, fn_tol),
+        _directed_attr_delta(r_fn_rows, s_fn_rows, fn_tol),
+    )
+    return tri_delta, fn_delta
+
+
 def _values_match(a, b, tol: float = MAT_SCALAR_TOL) -> bool:
     if isinstance(a, bool) or isinstance(b, bool):
         return type(a) is type(b) and a == b
@@ -913,6 +969,20 @@ def compare_geometries(sub_gltf: Path, reb_gltf: Path, tolerances: dict):
                     errors.append(
                         f"Node '{nname}' primitive {p_idx} (material '{sp['material']}') "
                         f"POSITION/NORMAL/TEXCOORD_0 delta {delta:.6f} exceeds tolerance {ATTR_TOL}"
+                    )
+                    continue
+                tri_delta, fn_delta = _compare_primitive_tris(sp, rp, tol=ATTR_TOL)
+                if math.isfinite(tri_delta):
+                    max_attr_delta = max(max_attr_delta, tri_delta)
+                if not math.isfinite(tri_delta) or tri_delta > ATTR_TOL:
+                    errors.append(
+                        f"Node '{nname}' primitive {p_idx} (material '{sp['material']}') "
+                        f"oriented triangle winding delta {tri_delta:.6f} exceeds tolerance {ATTR_TOL}"
+                    )
+                if not math.isfinite(fn_delta) or fn_delta > max(ATTR_TOL, 1e-2):
+                    errors.append(
+                        f"Node '{nname}' primitive {p_idx} (material '{sp['material']}') "
+                        f"oriented face normal delta {fn_delta:.6f} exceeds tolerance {max(ATTR_TOL, 1e-2)}"
                     )
 
     sub_mat_names = set(sub["materials"].keys())

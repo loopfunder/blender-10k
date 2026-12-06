@@ -51,6 +51,38 @@ FORBIDDEN_BPY_PREFIXES = (
     "bpy.utils.execfile",
 )
 
+FORBIDDEN_ATTR_NAMES = {
+    "wm",
+    "script",
+    "file",
+    "export_scene",
+    "import_scene",
+    "export_mesh",
+    "import_mesh",
+    "export_anim",
+    "render",
+    "preferences",
+    "save",
+    "save_render",
+    "save_mainfile",
+    "save_as_mainfile",
+    "open_mainfile",
+    "read_factory_settings",
+    "read_homefile",
+    "pack",
+    "unpack",
+    "execfile",
+    "load",
+    "load_scripts",
+    "filepath",
+    "filepath_raw",
+    "path",
+    "libraries",
+    "app",
+}
+
+FORBIDDEN_BARE_BPY_REFS = {"bpy.ops", "bpy.data"}
+
 SAFE_DUNDERS = {"__name__"}
 
 
@@ -73,12 +105,27 @@ def check_source(source: str, filename: str = "build.py") -> dict:
     except SyntaxError as exc:
         return {"ok": False, "errors": [f"SyntaxError at line {exc.lineno}: {exc.msg}"]}
 
-    has_build_fn = any(
-        isinstance(stmt, ast.FunctionDef) and stmt.name == "build"
-        for stmt in tree.body
-    )
+    parents = {
+        child: parent
+        for parent in ast.walk(tree)
+        for child in ast.iter_child_nodes(parent)
+    }
+
+    build_fns = [
+        stmt for stmt in tree.body
+        if isinstance(stmt, ast.FunctionDef) and stmt.name == "build"
+    ]
+    for fn in build_fns:
+        req_pos = len(fn.args.posonlyargs) + len(fn.args.args) - len(fn.args.defaults)
+        req_kw = sum(1 for d in fn.args.kw_defaults if d is None)
+        if req_pos > 0 or req_kw > 0:
+            errors.append(
+                f"Line {fn.lineno}: `def build()` must accept 0 required arguments "
+                f"(found {req_pos} required positional and {req_kw} required keyword-only)"
+            )
 
     for node in ast.walk(tree):
+        parent = parents.get(node)
         # 1. Import allowlist
         if isinstance(node, ast.Import):
             for alias in node.names:
@@ -99,18 +146,28 @@ def check_source(source: str, filename: str = "build.py") -> dict:
             elif mod not in ALLOWED_IMPORTS:
                 errors.append(f"Line {node.lineno}: forbidden from-import '{mod}'")
 
-        # 2. Forbidden direct builtin names & dunder identifier escapes
+        # 2. Forbidden direct builtin names, dunder identifier escapes, and bare bpy aliasing
         elif isinstance(node, ast.Name):
             if node.id in FORBIDDEN_CALL_NAMES:
                 errors.append(f"Line {node.lineno}: forbidden builtin/identifier '{node.id}'")
             elif node.id.startswith("__") and node.id.endswith("__") and node.id not in SAFE_DUNDERS:
                 errors.append(f"Line {node.lineno}: forbidden dunder identifier '{node.id}'")
+            elif node.id == "bpy" and not (isinstance(parent, ast.Attribute) and parent.value is node):
+                errors.append(
+                    f"Line {node.lineno}: aliasing or passing bare 'bpy' is forbidden"
+                )
 
-        # 3. Forbidden dunder attribute escapes & bpy file/script I/O
+        # 3. Forbidden dunder attributes, unsafe receiver attributes, and bpy file/script I/O
         elif isinstance(node, ast.Attribute):
             if node.attr.startswith("__") and node.attr.endswith("__"):
                 errors.append(f"Line {node.lineno}: forbidden dunder attribute '.{node.attr}'")
+            if node.attr in FORBIDDEN_ATTR_NAMES:
+                errors.append(f"Line {node.lineno}: forbidden attribute '.{node.attr}'")
             full = dotted_attr(node)
+            if full in FORBIDDEN_BARE_BPY_REFS and not (isinstance(parent, ast.Attribute) and parent.value is node):
+                errors.append(
+                    f"Line {node.lineno}: aliasing or passing '{full}' directly is forbidden"
+                )
             for bad in FORBIDDEN_BPY_PREFIXES:
                 if full == bad.rstrip(".") or full.startswith(bad):
                     errors.append(f"Line {node.lineno}: forbidden Blender I/O attribute '{full}'")
@@ -120,7 +177,7 @@ def check_source(source: str, filename: str = "build.py") -> dict:
             if isinstance(node.func, ast.Name) and node.func.id == "type" and len(node.args) > 1:
                 errors.append(f"Line {node.lineno}: dynamic 3-argument type() is forbidden")
 
-    if not has_build_fn:
+    if not build_fns:
         errors.append("Missing required top-level function `def build():`")
 
     return {"ok": len(errors) == 0, "errors": errors}

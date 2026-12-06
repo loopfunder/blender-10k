@@ -10,6 +10,8 @@ import { parseEmbeddedGltf } from '../src/gltf-loader.js';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SEEDS = ['o0001'];
 
+const VALID_BUILD_PY = 'import bpy\n\ndef build():\n    pass\n';
+
 function loadSeed(id) {
   const gltfText = readFileSync(join(ROOT, 'test/fixtures', id, 'part.gltf'), 'utf8');
   const metaText = readFileSync(join(ROOT, 'test/fixtures', id, 'part.json'), 'utf8');
@@ -19,6 +21,7 @@ function loadSeed(id) {
     files: [
       { rel: 'part.gltf', bytes: Buffer.byteLength(gltfText, 'utf8'), text: gltfText },
       { rel: 'part.json', bytes: Buffer.byteLength(metaText, 'utf8'), text: metaText },
+      { rel: 'build.py', bytes: Buffer.byteLength(VALID_BUILD_PY, 'utf8'), text: VALID_BUILD_PY },
     ],
   };
 }
@@ -103,21 +106,22 @@ describe('Deterministic rejection rules for prop-part.mjs', () => {
   it('rejects extra files, external URIs, out-of-bay geometry, blocky boxes, and floating props', () => {
     const { spec, files } = loadSeed('o0001');
     assert.equal(verifyPartBundle({ itemId: 'o0001', files: [...files, { rel: 'evil.svg', bytes: 10, text: '<svg/>' }], spec }).accepted, false);
+    assert.equal(verifyPartBundle({ itemId: 'o0001', files: [files[0], files[1], { rel: 'evil.svg', bytes: 10, text: '<svg/>' }], spec }).accepted, false);
 
     const doc = JSON.parse(files[0].text);
     doc.extras = { uri: 'https://evil.example/a' };
-    assert.equal(verifyPartBundle({ itemId: 'o0001', files: [{ rel: 'part.gltf', text: JSON.stringify(doc) }, files[1]], spec }).accepted, false);
+    assert.equal(verifyPartBundle({ itemId: 'o0001', files: [{ rel: 'part.gltf', text: JSON.stringify(doc) }, files[1], files[2]], spec }).accepted, false);
 
     const tinyEnv = { ...spec, envelope: { min: [-0.05, -0.01, -0.05], max: [0.05, 1.0, 0.05] } };
     assert.equal(verifyPartBundle({ itemId: 'o0001', files, spec: tinyEnv }).accepted, false);
 
     const relaxed = { ...lampSpec, limits: { ...lampSpec.limits, min_triangles: 1, min_parts: 1, min_materials: 1, min_surface_area_m2: 0.1 } };
-    const rBox = verifyPartBundle({ itemId: 'o0001', files: [{ rel: 'part.gltf', text: makeBoxGltf({ sx: 0.6, sy: 0.8, sz: 0.6 }) }, { rel: 'part.json', text: VALID_META }], spec: relaxed });
+    const rBox = verifyPartBundle({ itemId: 'o0001', files: [{ rel: 'part.gltf', text: makeBoxGltf({ sx: 0.6, sy: 0.8, sz: 0.6 }) }, { rel: 'part.json', text: VALID_META }, files[2]], spec: relaxed });
     assert.equal(rBox.accepted, false);
     assert.match(rBox.reason, /too blocky/i);
 
     const floatSpec = { ...relaxed, limits: { ...relaxed.limits, min_off_axis_area_share: 0, min_distinct_normals: 1 } };
-    const rFloat = verifyPartBundle({ itemId: 'o0001', files: [{ rel: 'part.gltf', text: makeBoxGltf({ sx: 0.5, sy: 0.5, sz: 0.5, y0: 0.3 }) }, { rel: 'part.json', text: VALID_META }], spec: floatSpec });
+    const rFloat = verifyPartBundle({ itemId: 'o0001', files: [{ rel: 'part.gltf', text: makeBoxGltf({ sx: 0.5, sy: 0.5, sz: 0.5, y0: 0.3 }) }, { rel: 'part.json', text: VALID_META }, files[2]], spec: floatSpec });
     assert.equal(rFloat.accepted, false);
     assert.match(rFloat.reason, /does not rest on/i);
   });

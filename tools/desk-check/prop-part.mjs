@@ -101,25 +101,24 @@ export function verifyPartBundle({ itemId, files, spec, existingFingerprints = [
   const metaFile = byRel.get('part.json');
   const gltfFile = byRel.get('part.gltf');
   const buildFile = byRel.get('build.py');
+  if (!buildFile) return fail('missing required bundle file build.py');
   if (!metaFile) return fail('missing required bundle file part.json');
   if (!gltfFile) return fail('missing required bundle file part.gltf');
 
-  if (buildFile) {
-    const buildText = buildFile.text ?? '';
-    const buildBytes = Number.isSafeInteger(buildFile.bytes) ? buildFile.bytes : Buffer.byteLength(buildText, 'utf8');
-    const maxBuildPyBytes = spec?.limits?.max_build_py_bytes ?? MAX_BUILD_PY_BYTES;
-    if (buildBytes <= 0 || !buildText.trim()) {
-      return fail('build.py is empty');
-    }
-    if (buildBytes > maxBuildPyBytes) {
-      return fail(`build.py size ${buildBytes} bytes exceeds maximum allowed ${maxBuildPyBytes} bytes`);
-    }
-    if (DISALLOWED_SCRIPT_RE.test(buildText)) {
-      return fail('build.py contains disallowed control, bidi, or zero-width characters');
-    }
-    if (!/^def\s+build\s*\(/m.test(buildText)) {
-      return fail('build.py must define a top-level def build(): function');
-    }
+  const buildText = buildFile.text ?? '';
+  const buildBytes = Number.isSafeInteger(buildFile.bytes) ? buildFile.bytes : Buffer.byteLength(buildText, 'utf8');
+  const maxBuildPyBytes = spec?.limits?.max_build_py_bytes ?? MAX_BUILD_PY_BYTES;
+  if (buildBytes <= 0 || !buildText.trim()) {
+    return fail('build.py is empty');
+  }
+  if (buildBytes > maxBuildPyBytes) {
+    return fail(`build.py size ${buildBytes} bytes exceeds maximum allowed ${maxBuildPyBytes} bytes`);
+  }
+  if (DISALLOWED_SCRIPT_RE.test(buildText)) {
+    return fail('build.py contains disallowed control, bidi, or zero-width characters');
+  }
+  if (!/^def\s+build\s*\(/m.test(buildText)) {
+    return fail('build.py must define a top-level def build(): function');
   }
 
   let meta;
