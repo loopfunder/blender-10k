@@ -232,11 +232,11 @@ describe('remix kit: use.txt', () => {
 });
 
 describe('remix kit: release zip', () => {
-  it('bundles every piece in each format with the catalogue, licences and credits, byte for byte the same twice', () => {
+  it('bundles every piece in each format with the catalogue, licences and credits, byte for byte the same twice', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'remix-release-'));
-    const a = buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false });
+    const a = await buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false });
     const bytesA = readFileSync(a.zipPath);
-    const b = buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false });
+    const b = await buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false });
     assert.deepEqual(readFileSync(b.zipPath), bytesA);
     assert.match(a.zipPath, /blender-10k-0123456789ab\.zip$/);
     const entries = readZipEntries(bytesA);
@@ -260,9 +260,9 @@ describe('remix kit: release zip', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  it('keeps everything under one top folder that the catalogue names as release_root', () => {
+  it('keeps everything under one top folder that the catalogue names as release_root', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'remix-root-'));
-    const { zipPath } = buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false });
+    const { zipPath } = await buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false });
     const entries = readZipEntries(readFileSync(zipPath));
     const catalog = JSON.parse(entries.find((e) => e.name.endsWith('/catalog.json')).data.toString('utf8'));
     assert.equal(catalog.release_root, 'blender-10k-0123456789ab/');
@@ -277,7 +277,7 @@ describe('remix kit: release zip', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  it('hashes the exact USDZ files it packs, even when every export differs', () => {
+  it('hashes the exact USDZ files it packs, even when every export differs', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'remix-usdz-'));
     // A stand-in for Blender that writes different bytes on every run, as real exports do.
     const stub = join(dir, 'fake-blender');
@@ -285,7 +285,7 @@ describe('remix kit: release zip', () => {
     chmodSync(stub, 0o755);
     const seen = [];
     for (let run = 0; run < 2; run++) {
-      const { zipPath } = buildRelease({ root: ROOT, index: INDEX, outDir: join(dir, String(run)), commit: COMMIT, usdz: true, blender: stub });
+      const { zipPath } = await buildRelease({ root: ROOT, index: INDEX, outDir: join(dir, String(run)), commit: COMMIT, usdz: true, blender: stub });
       const entries = readZipEntries(readFileSync(zipPath));
       const catalog = JSON.parse(entries.find((e) => e.name.endsWith('/catalog.json')).data.toString('utf8'));
       for (const piece of catalog.pieces) {
