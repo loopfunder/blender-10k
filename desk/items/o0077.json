@@ -1,8 +1,8 @@
 {
   "item_id": "o0077",
   "title": "Tiered Ceramic Fruit Etagere",
-  "brief": "Tiered Ceramic Fruit Etagere (ceramics, Standard tier, CC0-1.0 public domain).\n\nThree graduated scalloped stoneware platters stacked along a turned brass central spindle with top ring handle.\n\nSculpt in Blender and export a self-contained embedded glTF 2.0 bundle at parts/o0077/part.gltf plus parts/o0077/part.json (2 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 1.1 m x 1.1 m x 1.5 m.\nYour name on the object you sculpted.",
-  "acceptance": "1. Bundle contains only parts/o0077/part.gltf and parts/o0077/part.json (<= 2 MiB total, zero external URIs, licence CC0-1.0).\n2. Grounded at Y = 0 inside 1.1 m x 1.1 m footprint and <= 1.5 m height with zero floating disconnected islands.\n3. Geometry clears 4500..24000 triangles, >= 5 parts, >= 3 PBR materials, >= 15% off-axis curved/angled area, and >= 22 distinct face normals.",
+  "brief": "Tiered Ceramic Fruit Etagere (ceramics, Standard tier, CC0-1.0 public domain).\n\nThree graduated scalloped stoneware platters stacked along a turned brass central spindle with top ring handle.\n\nSculpt in Blender 5.3.0 via deterministic parts/o0077/build.py (def build():) and export a self-contained embedded glTF 2.0 bundle at parts/o0077/part.gltf plus parts/o0077/part.json (3 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 1.1 m x 1.1 m x 1.5 m.\nYour name on the object you sculpted.",
+  "acceptance": "1. Bundle contains parts/o0077/build.py, parts/o0077/part.gltf, and parts/o0077/part.json (<= 2 MiB total, build.py <= 64 KiB, zero external URIs, licence CC0-1.0).\n2. Rebuilding parts/o0077/build.py in Blender 5.3.0 reproduces parts/o0077/part.gltf cleanly, grounded at Y = 0 inside 1.1 m x 1.1 m footprint and <= 1.5 m height with zero floating disconnected islands.\n3. Geometry clears 4500..24000 triangles, >= 5 parts, >= 3 PBR materials, >= 15% off-axis curved/angled area, and >= 22 distinct face normals.",
   "slot_path": "parts/o0077",
   "slot_kind": "bundle",
   "check_kind": "auto",
@@ -37,8 +37,9 @@
       ]
     },
     "limits": {
-      "max_files": 2,
+      "max_files": 3,
       "max_bytes": 2097152,
+      "max_build_py_bytes": 65536,
       "max_vertices": 72000,
       "min_triangles": 4500,
       "max_triangles": 24000,
@@ -61,7 +62,7 @@
     },
     "preview": "thumbs/slot-o0077.svg",
     "needs": [
-      "Embedded glTF 2.0 at parts/o0077/part.gltf + part.json (<= 2 MiB)",
+      "Deterministic build.py + embedded glTF 2.0 at parts/o0077/part.gltf + part.json (<= 2 MiB)",
       "4500–24000 triangles, >= 3 PBR materials",
       "Grounded at Y = 0 inside 1.1 x 1.1 x 1.5 m",
       "CC0-1.0 public domain dedication"

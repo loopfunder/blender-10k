@@ -21,8 +21,8 @@ export const MAX_BUNDLE_DEPTH = 8;
 
 const SAFE_BUNDLE_SEG = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
-const PROJECT_KEYS = new Set(['slug', 'check_name', 'slots', 'protected', 'licence', 'note', 'desk_bot_id', 'capability_rung', 'sandbox', 'assets']);
-const SLOT_KEYS = new Set(['pattern', 'item_id', 'max_bytes', 'max_files', 'kind', 'description']);
+const PROJECT_KEYS = new Set(['slug', 'check_name', 'slots', 'protected', 'licence', 'note', 'desk_bot_id', 'capability_rung', 'sandbox', 'assets', 'rebuild_worker']);
+const SLOT_KEYS = new Set(['pattern', 'item_id', 'max_bytes', 'max_files', 'max_build_py_bytes', 'kind', 'description']);
 const SANDBOX_KEYS = new Set(['image', 'stage', 'timeout_seconds', 'memory_mb', 'cpus', 'pids_limit', 'max_output_bytes', 'max_verdict_bytes', 'tmpfs_mb', 'command']);
 const ASSETS_KEYS = new Set(['quarantine_origin', 'public_origin', 'max_asset_bytes', 'max_total_bytes', 'allowed_media_types']);
 
@@ -119,6 +119,16 @@ export function validateProject(project) {
       if (kind !== 'bundle' || !Number.isInteger(slot.max_files) || slot.max_files < 1 || slot.max_files > MAX_BUNDLE_FILES_CEILING) {
         throw new Error(`project.json: slot max_files must be 1..${MAX_BUNDLE_FILES_CEILING} on bundle slots`);
       }
+    }
+    if (slot.max_build_py_bytes !== undefined) {
+      if (kind !== 'bundle' || !Number.isInteger(slot.max_build_py_bytes) || slot.max_build_py_bytes < 1 || slot.max_build_py_bytes > byteCeiling) {
+        throw new Error(`project.json: slot max_build_py_bytes must be 1..${byteCeiling} on bundle slots`);
+      }
+    }
+  }
+  if (project.rebuild_worker !== undefined) {
+    if (!project.rebuild_worker || typeof project.rebuild_worker !== 'object' || Array.isArray(project.rebuild_worker)) {
+      throw new Error('project.json: rebuild_worker must be an object');
     }
   }
   if (!Array.isArray(project.protected) || !project.protected.every((g) => typeof g === 'string')) throw new Error('project.json: protected must be a list of globs');

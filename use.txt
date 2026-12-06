@@ -83,7 +83,7 @@ FORMAT NOTES
 - Textures are embedded: base64 data URIs in the .gltf, the binary chunk in the .glb.
   There are no external files to fetch.
 - Materials are glTF metallic-roughness PBR.
-- Extensions used by built pieces in this collection: KHR_materials_clearcoat.
+- Extensions used by built pieces in this collection: KHR_materials_clearcoat, KHR_materials_emissive_strength.
   Each file lists the ones it uses in extensionsUsed and catalog.json records extensions_used; a loader without one may show the piece with less detail.
 - The .glb of a piece is smaller than its .gltf: the base64 text is gone.
 - The .usdz, where built, is Y up, metres (metersPerUnit = 1), UsdPreviewSurface materials,
