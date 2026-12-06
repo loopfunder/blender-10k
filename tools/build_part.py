@@ -124,6 +124,28 @@ def _resolve_contained(base_dir: Path, rel_uri: str, kind: str) -> Path:
     return resolved
 
 
+def _validate_image_names():
+    for img in list(getattr(bpy.data, "images", ())):
+        name = getattr(img, "name", "")
+        if (
+            not isinstance(name, str)
+            or not name
+            or "/" in name
+            or "\\" in name
+            or ".." in name
+            or "\x00" in name
+            or name.startswith(".")
+        ):
+            raise ValueError(f"Disallowed image name before export: {name!r}")
+        source = getattr(img, "source", "GENERATED")
+        if source != "GENERATED":
+            raise ValueError(f"Disallowed external image source {source!r} on {name!r}")
+        filepath = getattr(img, "filepath", "") or ""
+        filepath_raw = getattr(img, "filepath_raw", "") or ""
+        if filepath or filepath_raw:
+            raise ValueError(f"Disallowed image filepath on {name!r}")
+
+
 def _strip_disallowed_scene_items():
     for obj in list(bpy.data.objects):
         if obj.type not in {"MESH", "CURVE", "SURFACE", "META", "EMPTY"}:
@@ -134,6 +156,7 @@ def _strip_disallowed_scene_items():
         bpy.data.cameras.remove(cam)
     for light in list(bpy.data.lights):
         bpy.data.lights.remove(light)
+    _validate_image_names()
 
 
 def inline_gltf(sep_gltf_path: Path, out_gltf_path: Path):
@@ -188,6 +211,7 @@ def main():
     mod.build()
 
     _strip_disallowed_scene_items()
+    _validate_image_names()
 
     tmp_dir = Path(tempfile.mkdtemp(prefix="b10k_export_"))
     try:

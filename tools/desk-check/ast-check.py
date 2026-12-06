@@ -38,6 +38,7 @@ FORBIDDEN_CALL_NAMES = {
     "breakpoint",
     "input",
     "memoryview",
+    "bytearray",
     "help",
     "object",
     "type",
@@ -324,6 +325,19 @@ def check_source(source: str, filename: str = "build.py") -> dict:
                 elif kw.arg in FORBIDDEN_KEYWORD_NAMES:
                     errors.append(
                         f"Line {node.lineno}: forbidden keyword argument '{kw.arg}='"
+                    )
+
+        # 5. Forbidden attribute access via structural pattern matching (MatchClass.kwd_attrs)
+        elif isinstance(node, ast.MatchClass):
+            for attr in node.kwd_attrs:
+                if attr.startswith(FORBIDDEN_ATTR_PREFIXES):
+                    kind = "dunder/private" if attr.startswith("_") else "introspection"
+                    errors.append(
+                        f"Line {node.lineno}: forbidden {kind} pattern attribute '{attr}'"
+                    )
+                if attr in FORBIDDEN_ATTR_NAMES:
+                    errors.append(
+                        f"Line {node.lineno}: forbidden pattern attribute '{attr}'"
                     )
 
     if not build_fns:

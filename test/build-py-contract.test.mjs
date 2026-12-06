@@ -1,9 +1,9 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadProject } from '../tools/desk-check/lib/common.mjs';
 import { verifyPartBundle } from '../tools/desk-check/prop-part.mjs';
@@ -169,6 +169,10 @@ describe('3-file bundle contract and build.py AST policy', () => {
       ['forbidden dynamic **kw unpacking', 'import bpy\ndef f(filepath=""):\n    return filepath\ndef build():\n    kw = {"filepath": "/etc/hosts"}\n    return f(**kw)\n'],
       ['forbidden bare type aliasing', 'import bpy\ndef build():\n    t = type\n    return t("X", (), {})\n'],
       ['forbidden type mro', 'import bpy\ndef build():\n    return type(1).mro(type(1))\n'],
+      ['forbidden MatchClass __traceback__', 'import bpy\ndef build():\n    e = ValueError("x")\n    match e:\n        case Exception(__traceback__=tb):\n            return tb\n'],
+      ['forbidden MatchClass _priv', 'import bpy\nclass X:\n    _priv = 1\ndef build():\n    x = X()\n    match x:\n        case X(_priv=y):\n            return y\n'],
+      ['forbidden MatchClass id_data', 'import bpy\nclass X:\n    id_data = 1\ndef build():\n    x = X()\n    match x:\n        case X(id_data=y):\n            return y\n'],
+      ['forbidden bytearray()', 'import bpy\ndef build():\n    return bytearray(b"abc")\n'],
     ];
 
     for (const [label, src] of badCases) {
@@ -186,7 +190,7 @@ describe('3-file bundle contract and build.py AST policy', () => {
       'bp = importlib.util.module_from_spec(spec)',
       'spec.loader.exec_module(bp)',
       'safe = bp._make_safe_builtins()',
-      'for banned in ("open", "eval", "exec", "compile", "getattr", "setattr", "delattr", "vars", "dir", "globals", "locals", "input", "breakpoint", "object", "type"):',
+      'for banned in ("open", "eval", "exec", "compile", "getattr", "setattr", "delattr", "vars", "dir", "globals", "locals", "input", "breakpoint", "memoryview", "bytearray", "object", "type"):',
       '    assert banned not in safe, f"{banned} must be omitted"',
       'assert safe["__import__"]("math").pi > 3.0',
       'for bad_mod in ("os", "sys", "subprocess", "pathlib", "builtins", "bpy.ops"):',
@@ -196,11 +200,105 @@ describe('3-file bundle contract and build.py AST policy', () => {
       '        pass',
       '    else:',
       '        raise AssertionError(f"Expected ImportError for {bad_mod}")',
+      'bp.bpy.data = types.SimpleNamespace(images=[types.SimpleNamespace(name="o0001_albedo", source="GENERATED", filepath="", filepath_raw="")])',
+      'bp._validate_image_names()',
+      'for bad_img in (',
+      '    types.SimpleNamespace(name="", source="GENERATED", filepath="", filepath_raw=""),',
+      '    types.SimpleNamespace(name="../victim", source="GENERATED", filepath="", filepath_raw=""),',
+      '    types.SimpleNamespace(name="sub/img", source="GENERATED", filepath="", filepath_raw=""),',
+      '    types.SimpleNamespace(name="sub\\\\img", source="GENERATED", filepath="", filepath_raw=""),',
+      '    types.SimpleNamespace(name="a..b", source="GENERATED", filepath="", filepath_raw=""),',
+      '    types.SimpleNamespace(name="a\\x00b", source="GENERATED", filepath="", filepath_raw=""),',
+      '    types.SimpleNamespace(name=".hidden", source="GENERATED", filepath="", filepath_raw=""),',
+      '    types.SimpleNamespace(name="ok", source="FILE", filepath="", filepath_raw=""),',
+      '    types.SimpleNamespace(name="ok", source="GENERATED", filepath="/etc/passwd", filepath_raw=""),',
+      '    types.SimpleNamespace(name="ok", source="GENERATED", filepath="", filepath_raw="/tmp/x.png"),',
+      '):',
+      '    bp.bpy.data.images = [bad_img]',
+      '    try:',
+      '        bp._validate_image_names()',
+      '    except ValueError:',
+      '        pass',
+      '    else:',
+      '        raise AssertionError(f"Expected ValueError for {bad_img}")',
       'print("SAFE_BUILTINS_OK")',
     ].join('\n');
     const res = spawnSync('python3', ['-B', '-c', pyCode], { encoding: 'utf8' });
     assert.equal(res.status, 0, res.stdout + res.stderr);
     assert.match(res.stdout, /SAFE_BUILTINS_OK/);
+  });
+
+  it('build_part.py rejects ../victim image name in Blender 5.3.0 before export and leaves victim.jpg untouched', () => {
+    const candidates = [process.env.BLENDER_BIN, '/opt/homebrew/bin/blender'].filter(Boolean);
+    let blenderBin = candidates.find((p) => existsSync(p));
+    if (!blenderBin) {
+      const whichRes = spawnSync('which', ['blender'], { encoding: 'utf8' });
+      if (whichRes.status === 0 && whichRes.stdout.trim()) {
+        blenderBin = whichRes.stdout.trim();
+      }
+    }
+    assert.ok(blenderBin, 'Blender binary must be available to run build_part.py regression test');
+
+    const probe = mkdtempSync(join(tmpdir(), 'b10k-img-trav-'));
+    try {
+      const probeBase = basename(probe);
+      const victimPath = join(probe, 'victim.jpg');
+      writeFileSync(victimPath, 'ORIGINAL_MARKER', 'utf8');
+
+      const partDir = join(probe, 'evil_part');
+      const outGltf = join(partDir, 'out.gltf');
+      mkdirSync(partDir, { recursive: true });
+      writeFileSync(
+        join(partDir, 'build.py'),
+        [
+          'import bpy',
+          'def build():',
+          `    img = bpy.data.images.new("../${probeBase}/victim", 4, 4)`,
+          '    img.pixels.foreach_set([0.0, 1.0, 0.0, 1.0] * 16)',
+          '    mat = bpy.data.materials.new("mat")',
+          '    mat.use_nodes = True',
+          '    tex = mat.node_tree.nodes.new("ShaderNodeTexImage")',
+          '    tex.image = img',
+          '    bsdf = mat.node_tree.nodes.get("Principled BSDF")',
+          '    mat.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])',
+          '    m = bpy.data.meshes.new("m")',
+          '    m.from_pydata([(0, 0, 0), (1, 0, 0), (0, 1, 0)], [], [(0, 1, 2)])',
+          '    o = bpy.data.objects.new("o", m)',
+          '    o.data.materials.append(mat)',
+          '    bpy.context.scene.collection.objects.link(o)',
+          '',
+        ].join('\n'),
+        'utf8',
+      );
+
+      const res = spawnSync(
+        blenderBin,
+        [
+          '--background',
+          '--factory-startup',
+          '--disable-autoexec',
+          '--offline-mode',
+          '--python-exit-code',
+          '1',
+          '--python',
+          join(ROOT, 'tools/build_part.py'),
+          '--',
+          partDir,
+          '--out',
+          outGltf,
+        ],
+        { encoding: 'utf8' },
+      );
+
+      assert.notEqual(res.status, 0, 'Blender build_part.py must fail on ../ image name');
+      const combined = `${res.stdout}\n${res.stderr}`;
+      assert.match(combined, /Disallowed image name before export/);
+      assert.doesNotMatch(combined, /Image URI escapes export directory/);
+      assert.equal(existsSync(outGltf), false);
+      assert.equal(readFileSync(victimPath, 'utf8'), 'ORIGINAL_MARKER');
+    } finally {
+      rmSync(probe, { recursive: true, force: true });
+    }
   });
 
   it('rebuild-compare.py accepts matching glTF and rejects inverted triangle winding', () => {
