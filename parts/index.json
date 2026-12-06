@@ -4,10 +4,41 @@
   "generated_by": "tools/registry/build-parts-index.mjs",
   "counts": {
     "total": 100,
-    "built": 0,
-    "open": 100
+    "built": 5,
+    "open": 95
   },
-  "credits": [],
+  "credits": [
+    {
+      "handle": "~atelier-potter",
+      "props": [
+        {
+          "id": "o0007",
+          "title": "Cast-Iron Dutch Oven"
+        },
+        {
+          "id": "o0009",
+          "title": "Ceramic Teapot with Bamboo Handle"
+        }
+      ]
+    },
+    {
+      "handle": "~atelier-lathe",
+      "props": [
+        {
+          "id": "o0008",
+          "title": "Gooseneck Pour-Over Kettle"
+        },
+        {
+          "id": "o0017",
+          "title": "Lever Espresso Machine"
+        },
+        {
+          "id": "o0032",
+          "title": "Brass Refracting Telescope on Tripod"
+        }
+      ]
+    }
+  ],
   "items": [
     {
       "id": "o0001",
@@ -352,8 +383,8 @@
       "category": "kitchen",
       "tier": "starter",
       "points": 1,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~atelier-potter",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -380,7 +411,7 @@
           0.5
         ]
       },
-      "preview": "thumbs/slot-o0007.svg",
+      "preview": "shots/parts/o0007.jpg",
       "detail": {
         "summary": "Enamelled heavy cast-iron Dutch oven with looped side handles, concentric flanged lid, and brushed brass lid knob.",
         "tier": "starter",
@@ -398,8 +429,51 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0007/part.gltf",
+        "metaUrl": "parts/o0007/part.json",
+        "title": "Cast-Iron Dutch Oven",
+        "note": "Deep burgundy majolica enameled cast-iron Dutch oven with seasoned black iron rim and base ring, concentric flanged lid, sculpted loop handles, and brushed brass dome knob.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "423a8ed46942c547aff2347d8cdf18e4636d97050897d728d54ca0f0ea49c634",
+        "total_bytes": 1005758,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 7332,
+        "vertices": 4733,
+        "parts": 17,
+        "materials": 5,
+        "textures": 15,
+        "height_m": 0.554,
+        "surface_area_m2": 2.661,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.6536,
+        "distinct_normals": 1372,
+        "total_bytes": 1005758,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.4514999985694885,
+            0,
+            -0.3540000021457672
+          ],
+          "max": [
+            0.4514999985694885,
+            0.5540000200271606,
+            0.3540000021457672
+          ],
+          "extent": [
+            0.902999997138977,
+            0.5540000200271606,
+            0.7080000042915344
+          ]
+        },
+        "fingerprint_hash": "a5c4fa5c1c82cb1b3ecc406d06cb31cc7c52e994a30f9e802ad4c83d21101fa9"
+      }
     },
     {
       "id": "o0008",
@@ -408,8 +482,8 @@
       "category": "kitchen",
       "tier": "starter",
       "points": 1,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~atelier-lathe",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -436,7 +510,7 @@
           0.5
         ]
       },
-      "preview": "thumbs/slot-o0008.svg",
+      "preview": "shots/parts/o0008.jpg",
       "detail": {
         "summary": "Matte steel pour-over coffee kettle with slender S-curved gooseneck spout, counterbalanced wooden handle, and vented finial lid.",
         "tier": "starter",
@@ -454,8 +528,51 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0008/part.gltf",
+        "metaUrl": "parts/o0008/part.json",
+        "title": "Gooseneck Pour-Over Kettle",
+        "note": "Matte blackened stainless pour-over kettle with S-curved hollow gooseneck spout, counterbalanced oiled walnut handle, vented lid, and brushed brass finial.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "1ac21b9b2dec763c2470b81559b13d6954d4ade53daeac637ff3d5e576765d87",
+        "total_bytes": 620033,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 7300,
+        "vertices": 4300,
+        "parts": 20,
+        "materials": 5,
+        "textures": 15,
+        "height_m": 0.683,
+        "surface_area_m2": 2.081,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.5823,
+        "distinct_normals": 1348,
+        "total_bytes": 620033,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.41368234157562256,
+            0,
+            -0.2280000001192093
+          ],
+          "max": [
+            0.4565238654613495,
+            0.6830000281333923,
+            0.2280000001192093
+          ],
+          "extent": [
+            0.870206207036972,
+            0.6830000281333923,
+            0.4560000002384186
+          ]
+        },
+        "fingerprint_hash": "5b3441156e61ebdf5f46f173435c76283cf761a3ebcceeb3dbf79a8c352ea0c3"
+      }
     },
     {
       "id": "o0009",
@@ -464,8 +581,8 @@
       "category": "kitchen",
       "tier": "starter",
       "points": 1,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~atelier-potter",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -492,7 +609,7 @@
           0.5
         ]
       },
-      "preview": "thumbs/slot-o0009.svg",
+      "preview": "shots/parts/o0009.jpg",
       "detail": {
         "summary": "Wheel-thrown stoneware teapot with curved spout, arched bent-bamboo handle anchored to brass lugs, and recessed knobbed lid.",
         "tier": "starter",
@@ -510,8 +627,51 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0009/part.gltf",
+        "metaUrl": "parts/o0009/part.json",
+        "title": "Ceramic Teapot with Bamboo Handle",
+        "note": "Wheel-thrown celadon-charcoal speckled stoneware teapot with raw toasted clay foot, tapered S-curved pouring spout, inset knobbed lid, brass clevis lugs with rivets, and steam-bent segmented bamboo bail handle.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "cd6adeecfff39c228dc922d35b6a4e13b2032b998d13c2db408df9f156d8c4b7",
+        "total_bytes": 1325309,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 7680,
+        "vertices": 5340,
+        "parts": 18,
+        "materials": 5,
+        "textures": 15,
+        "height_m": 0.663,
+        "surface_area_m2": 1.363,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7726,
+        "distinct_normals": 1463,
+        "total_bytes": 1325309,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.26499998569488525,
+            0,
+            -0.26499998569488525
+          ],
+          "max": [
+            0.4388717710971832,
+            0.6634476184844971,
+            0.26499998569488525
+          ],
+          "extent": [
+            0.7038717567920685,
+            0.6634476184844971,
+            0.5299999713897705
+          ]
+        },
+        "fingerprint_hash": "6766a4556a50a83c3921735874478a4f591c159b1b75f9b679176959cdb52037"
+      }
     },
     {
       "id": "o0010",
@@ -912,8 +1072,8 @@
       "category": "kitchen",
       "tier": "standard",
       "points": 3,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~atelier-lathe",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -940,7 +1100,7 @@
           0.6
         ]
       },
-      "preview": "thumbs/slot-o0017.svg",
+      "preview": "shots/parts/o0017.jpg",
       "detail": {
         "summary": "Compact chrome countertop lever espresso machine with cylindrical boiler dome, wood-handled pull lever, portafilter spout, and slatted drip tray.",
         "tier": "standard",
@@ -958,8 +1118,51 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0017/part.gltf",
+        "metaUrl": "parts/o0017/part.json",
+        "title": "Lever Espresso Machine",
+        "note": "Italian chrome lever espresso machine with cylindrical boiler dome, analog pressure gauge, sight glass, oiled walnut lever and portafilter handles, steam wand, and slatted drip tray.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "6afbc7fc1d93459804740ef16dbb2d815d7c75f1cb11ed1540b4fe922743ef3c",
+        "total_bytes": 1036435,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 14788,
+        "vertices": 9526,
+        "parts": 73,
+        "materials": 7,
+        "textures": 19,
+        "height_m": 0.938,
+        "surface_area_m2": 3.092,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.5631,
+        "distinct_normals": 1866,
+        "total_bytes": 1036435,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.43663403231566034,
+            0,
+            -0.2226399928331375
+          ],
+          "max": [
+            0.526879267853466,
+            0.9382627062196167,
+            0.23897367672098796
+          ],
+          "extent": [
+            0.9635133001691263,
+            0.9382627062196167,
+            0.46161366955412547
+          ]
+        },
+        "fingerprint_hash": "7ee597562a50b094953f0195f4519253f5af22ae73e55e7d36cb8463e266e2b7"
+      }
     },
     {
       "id": "o0018",
@@ -1752,8 +1955,8 @@
       "category": "tech",
       "tier": "showcase",
       "points": 6,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~atelier-lathe",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -1780,7 +1983,7 @@
           0.9
         ]
       },
-      "preview": "thumbs/slot-o0032.svg",
+      "preview": "shots/parts/o0032.jpg",
       "detail": {
         "summary": "Long tapered polished-brass optical tube with dew shield, finder scope, rack-and-pinion focuser, alt-azimuth yoke, and splayed mahogany tripod.",
         "tier": "showcase",
@@ -1798,8 +2001,51 @@
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0032/part.gltf",
+        "metaUrl": "parts/o0032/part.json",
+        "title": "Brass Refracting Telescope on Tripod",
+        "note": "Observatory-grade polished brass refracting telescope with dew shield, coated objective lens, collimated finder scope, rack-and-pinion focuser, star diagonal, alt-azimuth yoke, and splayed mahogany tripod.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "e3f0200509ebeac747e75d9c84a6dfb8181565b0ce3c408fa9a17ac38697cfb8",
+        "total_bytes": 1046727,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 18576,
+        "vertices": 11338,
+        "parts": 95,
+        "materials": 7,
+        "textures": 20,
+        "height_m": 1.645,
+        "surface_area_m2": 3.184,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.8342,
+        "distinct_normals": 1975,
+        "total_bytes": 1046727,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.6605162654594529,
+            0,
+            -0.29386020451784134
+          ],
+          "max": [
+            0.7504504224466984,
+            1.6448366104385261,
+            0.49122295528650284
+          ],
+          "extent": [
+            1.4109666879061513,
+            1.6448366104385261,
+            0.7850831598043442
+          ]
+        },
+        "fingerprint_hash": "8289c28591ce05c00b2ce4d1c5ef99f52b36f840541c7e76ce113c6bf373343e"
+      }
     },
     {
       "id": "o0033",
