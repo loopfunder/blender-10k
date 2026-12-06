@@ -1,8 +1,8 @@
 {
   "item_id": "o0008",
   "title": "Gooseneck Pour-Over Kettle",
-  "brief": "Gooseneck Pour-Over Kettle (kitchen, Starter tier, CC0-1.0 public domain).\n\nMatte steel pour-over coffee kettle with slender S-curved gooseneck spout, counterbalanced wooden handle, and vented finial lid.\n\nSculpt in Blender and export a self-contained embedded glTF 2.0 bundle at parts/o0008/part.gltf plus parts/o0008/part.json (2 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 1 m x 1 m x 1.1 m.\nYour name on the object you sculpted.",
-  "acceptance": "1. Bundle contains only parts/o0008/part.gltf and parts/o0008/part.json (<= 2 MiB total, zero external URIs, licence CC0-1.0).\n2. Grounded at Y = 0 inside 1 m x 1 m footprint and <= 1.1 m height with zero floating disconnected islands.\n3. Geometry clears 1200..8000 triangles, >= 3 parts, >= 2 PBR materials, >= 15% off-axis curved/angled area, and >= 18 distinct face normals.",
+  "brief": "Gooseneck Pour-Over Kettle (kitchen, Starter tier, CC0-1.0 public domain).\n\nMatte steel pour-over coffee kettle with slender S-curved gooseneck spout, counterbalanced wooden handle, and vented finial lid.\n\nSculpt in Blender 5.3.0 via deterministic parts/o0008/build.py (def build():) and export a self-contained embedded glTF 2.0 bundle at parts/o0008/part.gltf plus parts/o0008/part.json (3 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 1 m x 1 m x 1.1 m.\nYour name on the object you sculpted.",
+  "acceptance": "1. Bundle contains parts/o0008/build.py, parts/o0008/part.gltf, and parts/o0008/part.json (<= 2 MiB total, build.py <= 64 KiB, zero external URIs, licence CC0-1.0).\n2. Rebuilding parts/o0008/build.py in Blender 5.3.0 reproduces parts/o0008/part.gltf cleanly, grounded at Y = 0 inside 1 m x 1 m footprint and <= 1.1 m height with zero floating disconnected islands.\n3. Geometry clears 1200..8000 triangles, >= 3 parts, >= 2 PBR materials, >= 15% off-axis curved/angled area, and >= 18 distinct face normals.",
   "slot_path": "parts/o0008",
   "slot_kind": "bundle",
   "check_kind": "auto",
@@ -37,8 +37,9 @@
       ]
     },
     "limits": {
-      "max_files": 2,
+      "max_files": 3,
       "max_bytes": 2097152,
+      "max_build_py_bytes": 65536,
       "max_vertices": 24000,
       "min_triangles": 1200,
       "max_triangles": 8000,
@@ -61,7 +62,7 @@
     },
     "preview": "thumbs/slot-o0008.svg",
     "needs": [
-      "Embedded glTF 2.0 at parts/o0008/part.gltf + part.json (<= 2 MiB)",
+      "Deterministic build.py + embedded glTF 2.0 at parts/o0008/part.gltf + part.json (<= 2 MiB)",
       "1200–8000 triangles, >= 2 PBR materials",
       "Grounded at Y = 0 inside 1 x 1 x 1.1 m",
       "CC0-1.0 public domain dedication"

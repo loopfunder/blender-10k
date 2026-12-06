@@ -1,5 +1,41 @@
 {
   "items": {
+    "o0001": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0002": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0003": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0004": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0005": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0006": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
     "o0007": {
       "maker": "~atelier-potter",
       "makers": [
@@ -18,10 +54,76 @@
         "~atelier-potter"
       ]
     },
+    "o0010": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0011": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0012": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0013": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0014": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0015": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0016": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
     "o0017": {
       "maker": "~atelier-lathe",
       "makers": [
         "~atelier-lathe"
+      ]
+    },
+    "o0018": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0019": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0020": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
+      ]
+    },
+    "o0021": {
+      "maker": "~blender-10k",
+      "makers": [
+        "~blender-10k"
       ]
     },
     "o0032": {

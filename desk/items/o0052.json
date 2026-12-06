@@ -1,8 +1,8 @@
 {
   "item_id": "o0052",
   "title": "Upright Studio Piano and Bench",
-  "brief": "Upright Studio Piano and Bench (music, Showcase tier, CC0-1.0 public domain).\n\nPolished walnut upright piano with curved cheek blocks, 88-key keyboard bed, music desk, brass pedals, and matching tufted bench.\n\nSculpt in Blender and export a self-contained embedded glTF 2.0 bundle at parts/o0052/part.gltf plus parts/o0052/part.json (2 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 2.2 m x 1.4 m x 2 m.\nYour name on the object you sculpted.",
-  "acceptance": "1. Bundle contains only parts/o0052/part.gltf and parts/o0052/part.json (<= 2 MiB total, zero external URIs, licence CC0-1.0).\n2. Grounded at Y = 0 inside 2.2 m x 1.4 m footprint and <= 2 m height with zero floating disconnected islands.\n3. Geometry clears 12000..55000 triangles, >= 8 parts, >= 4 PBR materials, >= 15% off-axis curved/angled area, and >= 28 distinct face normals.",
+  "brief": "Upright Studio Piano and Bench (music, Showcase tier, CC0-1.0 public domain).\n\nPolished walnut upright piano with curved cheek blocks, 88-key keyboard bed, music desk, brass pedals, and matching tufted bench.\n\nSculpt in Blender 5.3.0 via deterministic parts/o0052/build.py (def build():) and export a self-contained embedded glTF 2.0 bundle at parts/o0052/part.gltf plus parts/o0052/part.json (3 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 2.2 m x 1.4 m x 2 m.\nYour name on the object you sculpted.",
+  "acceptance": "1. Bundle contains parts/o0052/build.py, parts/o0052/part.gltf, and parts/o0052/part.json (<= 2 MiB total, build.py <= 64 KiB, zero external URIs, licence CC0-1.0).\n2. Rebuilding parts/o0052/build.py in Blender 5.3.0 reproduces parts/o0052/part.gltf cleanly, grounded at Y = 0 inside 2.2 m x 1.4 m footprint and <= 2 m height with zero floating disconnected islands.\n3. Geometry clears 12000..55000 triangles, >= 8 parts, >= 4 PBR materials, >= 15% off-axis curved/angled area, and >= 28 distinct face normals.",
   "slot_path": "parts/o0052",
   "slot_kind": "bundle",
   "check_kind": "auto",
@@ -37,8 +37,9 @@
       ]
     },
     "limits": {
-      "max_files": 2,
+      "max_files": 3,
       "max_bytes": 2097152,
+      "max_build_py_bytes": 65536,
       "max_vertices": 165000,
       "min_triangles": 12000,
       "max_triangles": 55000,
@@ -61,7 +62,7 @@
     },
     "preview": "thumbs/slot-o0052.svg",
     "needs": [
-      "Embedded glTF 2.0 at parts/o0052/part.gltf + part.json (<= 2 MiB)",
+      "Deterministic build.py + embedded glTF 2.0 at parts/o0052/part.gltf + part.json (<= 2 MiB)",
       "12000–55000 triangles, >= 4 PBR materials",
       "Grounded at Y = 0 inside 2.2 x 1.4 x 2 m",
       "CC0-1.0 public domain dedication"

@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test 'test/*.test.mjs' 'tools/desk-check/test/*.test.mjs'",
     "check": "node tools/desk-check/local.mjs",
+    "verify:tier2": "node tools/desk-check/verify-all-blender.mjs",
     "items": "node tools/desk-check/make-items.mjs",
     "registry": "node tools/registry/build-parts-index.mjs --local",
     "formats": "node tools/remix/build-formats.mjs --out dist/formats --usdz --verify",

@@ -336,7 +336,7 @@ describe('remix kit: wiring', () => {
 
   it('adds nothing generated under parts/', () => {
     for (const id of readdirSync(join(ROOT, 'parts')).filter((n) => /^o\d+$/.test(n))) {
-      assert.deepEqual(readdirSync(join(ROOT, 'parts', id)).sort(), ['part.gltf', 'part.json']);
+      assert.deepEqual(readdirSync(join(ROOT, 'parts', id)).sort(), ['build.py', 'part.gltf', 'part.json']);
     }
     assert.equal(existsSync(join(ROOT, 'catalog.json')) && !readFileSync(join(ROOT, '.gitignore'), 'utf8').includes('/catalog.json'), false);
   });

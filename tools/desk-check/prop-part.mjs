@@ -6,9 +6,10 @@ import { countFloatingIslands, geometryDistance, inspectGltfGeometry, MAX_GLTF_B
 import { parseStrictJson } from './lib/strict-json.mjs';
 
 export const STAGE = 'prop-part';
-export const MAX_BUNDLE_FILES = 2;
+export const MAX_BUNDLE_FILES = 3;
 export const MAX_BUNDLE_BYTES = 2 * 1024 * 1024;
-export const ALLOWED_BUNDLE_FILES = new Set(['part.gltf', 'part.json']);
+export const MAX_BUILD_PY_BYTES = 65536;
+export const ALLOWED_BUNDLE_FILES = new Set(['build.py', 'part.gltf', 'part.json']);
 export const ALLOWED_LICENCES = new Set(['CC0-1.0']);
 
 export const TIER_TRIANGLE_RANGES = {
@@ -19,6 +20,7 @@ export const TIER_TRIANGLE_RANGES = {
 
 const PART_META_KEYS = new Set(['title', 'note', 'licence', 'tool', 'tool_version']);
 const DISALLOWED_TEXT_RE = /[\x00-\x1f\x7f-\x9f\u061c\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/;
+const DISALLOWED_SCRIPT_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u061c\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/;
 
 function checkCleanTextField(name, value, minLen, maxLen) {
   if (typeof value !== 'string') throw new Error(`part.json ${name} is missing (needs ${minLen} to ${maxLen} characters)`);
@@ -75,11 +77,11 @@ export function verifyPartBundle({ itemId, files, spec, existingFingerprints = [
   const fail = (reason) => ({ stage: STAGE, item_id: itemId, bundle_sha256: bundleSha256, accepted: false, reason });
 
   if (!Array.isArray(files) || files.length === 0) {
-    return fail('found 0 files in bundle, need exactly 2 files: part.gltf and part.json');
+    return fail('found 0 files in bundle, need build.py, part.gltf, and part.json');
   }
   const maxFiles = Math.min(spec?.limits?.max_files ?? MAX_BUNDLE_FILES, MAX_BUNDLE_FILES);
   if (files.length > maxFiles) {
-    return fail(`found ${files.length} files in bundle, maximum allowed is ${maxFiles} (only part.gltf and part.json)`);
+    return fail(`found ${files.length} files in bundle, maximum allowed is ${maxFiles} (build.py, part.gltf, and part.json)`);
   }
 
   const maxBytes = spec?.limits?.max_bytes ?? MAX_BUNDLE_BYTES;
@@ -87,7 +89,7 @@ export function verifyPartBundle({ itemId, files, spec, existingFingerprints = [
   const byRel = new Map();
   for (const f of files) {
     if (!ALLOWED_BUNDLE_FILES.has(f.rel)) {
-      return fail(`disallowed bundle file '${f.rel}'; only part.gltf and part.json are allowed`);
+      return fail(`disallowed bundle file '${f.rel}'; only build.py, part.gltf, and part.json are allowed`);
     }
     totalBytes += Number.isSafeInteger(f.bytes) ? f.bytes : Buffer.byteLength(f.text ?? '', 'utf8');
     byRel.set(f.rel, f);
@@ -98,8 +100,27 @@ export function verifyPartBundle({ itemId, files, spec, existingFingerprints = [
 
   const metaFile = byRel.get('part.json');
   const gltfFile = byRel.get('part.gltf');
+  const buildFile = byRel.get('build.py');
   if (!metaFile) return fail('missing required bundle file part.json');
   if (!gltfFile) return fail('missing required bundle file part.gltf');
+
+  if (buildFile) {
+    const buildText = buildFile.text ?? '';
+    const buildBytes = Number.isSafeInteger(buildFile.bytes) ? buildFile.bytes : Buffer.byteLength(buildText, 'utf8');
+    const maxBuildPyBytes = spec?.limits?.max_build_py_bytes ?? MAX_BUILD_PY_BYTES;
+    if (buildBytes <= 0 || !buildText.trim()) {
+      return fail('build.py is empty');
+    }
+    if (buildBytes > maxBuildPyBytes) {
+      return fail(`build.py size ${buildBytes} bytes exceeds maximum allowed ${maxBuildPyBytes} bytes`);
+    }
+    if (DISALLOWED_SCRIPT_RE.test(buildText)) {
+      return fail('build.py contains disallowed control, bidi, or zero-width characters');
+    }
+    if (!/^def\s+build\s*\(/m.test(buildText)) {
+      return fail('build.py must define a top-level def build(): function');
+    }
+  }
 
   let meta;
   try { meta = parsePartMetadata(metaFile.text); } catch (err) { return fail(err.message); }

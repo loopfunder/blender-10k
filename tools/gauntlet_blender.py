@@ -28,7 +28,11 @@ def configure_cycles(scene, samples=40, res_x=960, res_y=720):
                 break
         except Exception:
             pass
-    scene.cycles.device = "GPU" if gpu_ok else "CPU"
+    force_dev = os.environ.get("GAUNTLET_DEVICE", "").upper()
+    if force_dev in ("CPU", "GPU"):
+        scene.cycles.device = force_dev
+    else:
+        scene.cycles.device = "GPU" if gpu_ok else "CPU"
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
     scene.cycles.max_bounces = 8
