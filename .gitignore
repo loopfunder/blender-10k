@@ -2,3 +2,5 @@
 /_site/
 /dist/
 /catalog.json
+__pycache__/
+

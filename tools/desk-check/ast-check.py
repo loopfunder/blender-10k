@@ -4,8 +4,10 @@ Static Python AST lint for blender-10k contributor build.py scripts.
 Runs purely on syntax trees (zero execution).
 
 Allowed imports ONLY: bpy, bmesh, mathutils, math
-Blocks forbidden builtins, dunder escapes, bpy aliasing/from-imports,
-and Blender file/script I/O operators. Requires top-level `def build():`.
+Enforces a strict bpy.* attribute allowlist, blocks forbidden builtins,
+dunder escapes, bpy aliasing/from-imports, .format/.format_map calls,
+and file/script I/O keyword arguments and attributes.
+Requires top-level `def build():`.
 """
 
 import ast
@@ -39,17 +41,57 @@ FORBIDDEN_CALL_NAMES = {
     "help",
 }
 
-FORBIDDEN_BPY_PREFIXES = (
-    "bpy.ops.wm.",
-    "bpy.ops.export_scene.",
-    "bpy.ops.import_scene.",
-    "bpy.ops.script.",
-    "bpy.ops.file.",
-    "bpy.data.images.load",
-    "bpy.data.libraries.",
-    "bpy.path.",
-    "bpy.utils.execfile",
-)
+ALLOWED_BPY_INTERMEDIATE = {
+    "bpy.context",
+    "bpy.context.scene",
+    "bpy.context.scene.collection",
+    "bpy.context.view_layer",
+    "bpy.context.collection",
+    "bpy.data",
+    "bpy.data.images",
+}
+
+ALLOWED_BPY_TERMINAL = {
+    "bpy.context.scene.objects",
+    "bpy.context.scene.collection.objects",
+    "bpy.context.scene.collection.objects.link",
+    "bpy.context.scene.collection.objects.unlink",
+    "bpy.context.scene.collection.children",
+    "bpy.context.scene.collection.children.link",
+    "bpy.context.scene.collection.children.unlink",
+    "bpy.context.collection.objects",
+    "bpy.context.collection.objects.link",
+    "bpy.context.collection.objects.unlink",
+    "bpy.context.collection.children",
+    "bpy.context.collection.children.link",
+    "bpy.context.collection.children.unlink",
+    "bpy.context.view_layer.update",
+    "bpy.data.images.new",
+    "bpy.data.materials",
+    "bpy.data.materials.new",
+    "bpy.data.materials.get",
+    "bpy.data.materials.remove",
+    "bpy.data.meshes",
+    "bpy.data.meshes.new",
+    "bpy.data.meshes.get",
+    "bpy.data.meshes.remove",
+    "bpy.data.objects",
+    "bpy.data.objects.new",
+    "bpy.data.objects.get",
+    "bpy.data.objects.remove",
+    "bpy.data.collections",
+    "bpy.data.collections.new",
+    "bpy.data.collections.get",
+    "bpy.data.collections.remove",
+}
+
+FORBIDDEN_KEYWORD_NAMES = {
+    "filepath",
+    "filepath_raw",
+    "directory",
+    "filename",
+    "files",
+}
 
 FORBIDDEN_ATTR_NAMES = {
     "wm",
@@ -60,12 +102,20 @@ FORBIDDEN_ATTR_NAMES = {
     "export_mesh",
     "import_mesh",
     "export_anim",
+    "import_anim",
+    "export_curve",
+    "import_curve",
+    "usd_export",
+    "usd_import",
     "render",
     "preferences",
     "save",
+    "save_as",
+    "save_all",
     "save_render",
     "save_mainfile",
     "save_as_mainfile",
+    "open",
     "open_mainfile",
     "read_factory_settings",
     "read_homefile",
@@ -74,14 +124,34 @@ FORBIDDEN_ATTR_NAMES = {
     "execfile",
     "load",
     "load_scripts",
+    "reload",
     "filepath",
     "filepath_raw",
     "path",
     "libraries",
     "app",
+    "utils",
+    "texts",
+    "text",
+    "fonts",
+    "sounds",
+    "movieclips",
+    "masks",
+    "cachefile",
+    "cache_files",
+    "from_string",
+    "as_string",
+    "run_script",
+    "temp_override",
+    "screenshot",
+    "window_manager",
+    "extensions",
+    "script_paths",
+    "driver_add",
+    "handlers",
+    "format",
+    "format_map",
 }
-
-FORBIDDEN_BARE_BPY_REFS = {"bpy.ops", "bpy.data"}
 
 SAFE_DUNDERS = {"__name__"}
 
@@ -139,9 +209,9 @@ def check_source(source: str, filename: str = "build.py") -> dict:
             if node.level and node.level > 0:
                 errors.append(f"Line {node.lineno}: relative imports are forbidden")
             mod = node.module or ""
-            if mod == "bpy":
+            if mod == "bpy" or mod.startswith("bpy."):
                 errors.append(
-                    f"Line {node.lineno}: 'from bpy import ...' is forbidden; use 'import bpy'"
+                    f"Line {node.lineno}: 'from {mod} import ...' is forbidden; use 'import bpy'"
                 )
             elif mod not in ALLOWED_IMPORTS:
                 errors.append(f"Line {node.lineno}: forbidden from-import '{mod}'")
@@ -157,25 +227,48 @@ def check_source(source: str, filename: str = "build.py") -> dict:
                     f"Line {node.lineno}: aliasing or passing bare 'bpy' is forbidden"
                 )
 
-        # 3. Forbidden dunder attributes, unsafe receiver attributes, and bpy file/script I/O
+        # 3. Forbidden dunder attributes, unsafe receiver attributes, and strict bpy.* allowlist
         elif isinstance(node, ast.Attribute):
             if node.attr.startswith("__") and node.attr.endswith("__"):
                 errors.append(f"Line {node.lineno}: forbidden dunder attribute '.{node.attr}'")
             if node.attr in FORBIDDEN_ATTR_NAMES:
                 errors.append(f"Line {node.lineno}: forbidden attribute '.{node.attr}'")
             full = dotted_attr(node)
-            if full in FORBIDDEN_BARE_BPY_REFS and not (isinstance(parent, ast.Attribute) and parent.value is node):
-                errors.append(
-                    f"Line {node.lineno}: aliasing or passing '{full}' directly is forbidden"
-                )
-            for bad in FORBIDDEN_BPY_PREFIXES:
-                if full == bad.rstrip(".") or full.startswith(bad):
-                    errors.append(f"Line {node.lineno}: forbidden Blender I/O attribute '{full}'")
+            if full == "bpy" or full.startswith("bpy."):
+                is_chained = isinstance(parent, ast.Attribute) and parent.value is node
+                if full in ALLOWED_BPY_TERMINAL:
+                    pass
+                elif full in ALLOWED_BPY_INTERMEDIATE:
+                    if not is_chained:
+                        errors.append(
+                            f"Line {node.lineno}: aliasing or passing '{full}' directly is forbidden"
+                        )
+                else:
+                    errors.append(
+                        f"Line {node.lineno}: disallowed bpy attribute '{full}'"
+                    )
 
-        # 4. Forbidden 3-arg type() dynamic class creation
+        # 4. Forbidden 3-arg type(), .format/.format_map calls, and file-I/O keyword args
         elif isinstance(node, ast.Call):
             if isinstance(node.func, ast.Name) and node.func.id == "type" and len(node.args) > 1:
                 errors.append(f"Line {node.lineno}: dynamic 3-argument type() is forbidden")
+            if isinstance(node.func, ast.Attribute) and node.func.attr in {"format", "format_map"}:
+                errors.append(f"Line {node.lineno}: '.{node.func.attr}()' calls are forbidden")
+            for kw in node.keywords:
+                if kw.arg in FORBIDDEN_KEYWORD_NAMES:
+                    errors.append(
+                        f"Line {node.lineno}: forbidden keyword argument '{kw.arg}='"
+                    )
+                elif kw.arg is None and isinstance(kw.value, ast.Dict):
+                    for key_node in kw.value.keys:
+                        if (
+                            isinstance(key_node, ast.Constant)
+                            and isinstance(key_node.value, str)
+                            and key_node.value in FORBIDDEN_KEYWORD_NAMES
+                        ):
+                            errors.append(
+                                f"Line {node.lineno}: forbidden unpacked keyword argument '{key_node.value}'"
+                            )
 
     if not build_fns:
         errors.append("Missing required top-level function `def build():`")
