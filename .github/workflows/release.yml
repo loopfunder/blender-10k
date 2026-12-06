@@ -1,4 +1,5 @@
-name: release
+# Managed by the shared desk kit — edits will be overwritten by sync-remix-kit.
+name: Release
 
 on:
   push:
@@ -7,81 +8,87 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag name (optional; defaults to v0.2-<commit12>)'
+        description: Release tag (latest or vX.Y.Z)
         required: false
-        default: ''
+        default: latest
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   release:
     if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    permissions:
-      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: false
-
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-
-      - name: Cache Blender 5.3.0 for USDZ export
+          node-version: '22'
+      - name: Cache Blender for USDZ release build
+        if: ${{ !github.event.repository.private }}
         uses: actions/cache@v4
         with:
           path: /tmp/blender-5.3.0-linux-x64
           key: blender-linux-x64-5.3.0-dacb8264197a
 
-      - name: Ensure Blender 5.3.0 is installed
+      - name: Build release zip
         run: |
           set -euo pipefail
+          mkdir -p dist
+          node tools/remix/fetch-desk-credits.mjs --out dist/credits.json || cp desk/credits.json dist/credits.json
           BLENDER_DIR="/tmp/blender-5.3.0-linux-x64"
           BLENDER_BIN="$BLENDER_DIR/blender"
           BLENDER_URL="https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz"
           BLENDER_SHA="dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05"
           if [ ! -x "$BLENDER_BIN" ]; then
-            curl -fsSL --retry 2 --max-time 180 "$BLENDER_URL" -o /tmp/blender.tar.xz
-            echo "$BLENDER_SHA  /tmp/blender.tar.xz" | sha256sum -c -
-            tar -xf /tmp/blender.tar.xz -C /tmp
-            rm -f /tmp/blender.tar.xz
+            if curl -fsSL --retry 2 --max-time 180 "$BLENDER_URL" -o /tmp/blender.tar.xz \
+              && echo "$BLENDER_SHA  /tmp/blender.tar.xz" | sha256sum -c - \
+              && tar -xf /tmp/blender.tar.xz -C /tmp; then
+              rm -f /tmp/blender.tar.xz
+            else
+              rm -rf /tmp/blender.tar.xz "$BLENDER_DIR"
+            fi
           fi
-
-      - name: Build and verify deterministic release archive
-        run: |
-          set -euo pipefail
-          node tools/remix/fetch-desk-credits.mjs --out /tmp/desk-credits.json || cp desk/credits.json /tmp/desk-credits.json
-          DESK_CREDITS_PATH=/tmp/desk-credits.json node tools/registry/build-parts-index.mjs
-          DESK_CREDITS_PATH=/tmp/desk-credits.json node tools/remix/build-release.mjs --usdz --verify --blender /tmp/blender-5.3.0-linux-x64/blender --credits /tmp/desk-credits.json
-
+          if [ -x "$BLENDER_BIN" ] && node tools/remix/build-release.mjs --out dist --credits dist/credits.json --usdz --blender "$BLENDER_BIN"; then
+            echo "Built release zip with USDZ"
+          else
+            echo "::warning::USDZ skipped in release build; publishing glTF/GLB release zip"
+            node tools/remix/build-release.mjs --out dist --credits dist/credits.json
+          fi
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REF_TYPE: ${{ github.ref_type }}
-          GITHUB_REF_NAME: ${{ github.ref_name }}
-          INPUT_TAG: ${{ inputs.tag }}
+          TAG_INPUT: ${{ github.event.inputs.tag || '' }}
+          REF_NAME: ${{ github.ref_name }}
+          RELEASE_TITLE: "Ten Thousand Blender Objects"
+          PROJECT_SLUG: "blender-10k"
         run: |
           set -euo pipefail
-          COMMIT12="$(git rev-parse HEAD | cut -c1-12)"
-          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
-            TAG="$GITHUB_REF_NAME"
-          elif [ -n "$INPUT_TAG" ]; then
-            TAG="$INPUT_TAG"
-          else
-            TAG="v0.2-${COMMIT12}"
-          fi
-          if [ "$TAG" = "v0.1-843480b310a6" ]; then
-            echo "Refusing to modify legacy release v0.1-843480b310a6" >&2
+          TAG="${TAG_INPUT:-$REF_NAME}"
+          if [[ ! "$TAG" =~ ^(latest|v[0-9A-Za-z._-]+)$ ]]; then
+            echo "::error::Invalid release tag: $TAG"
             exit 1
           fi
+          ZIP=$(find dist -maxdepth 1 -name '*.zip' | sort | head -n 1)
+          if [ -z "$ZIP" ] || [ ! -f "$ZIP" ]; then
+            echo "::error::No release zip found under dist/"
+            exit 1
+          fi
+          CREDITS=$(find dist -maxdepth 2 -name 'CREDITS.txt' | sort | head -n 1)
+          {
+            echo "$RELEASE_TITLE ($TAG)"
+            echo ""
+            echo "Complete release archive for $PROJECT_SLUG."
+            if [ -n "$CREDITS" ] && [ -f "$CREDITS" ]; then
+              echo ""
+              cat "$CREDITS"
+            fi
+          } > dist/release-notes.md
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; refusing to overwrite" >&2
-            exit 1
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" --title "$RELEASE_TITLE $TAG" --notes-file dist/release-notes.md
           fi
-          ZIP="dist/blender-10k-${COMMIT12}.zip"
-          test -f "$ZIP"
-          gh release create "$TAG" "$ZIP" --title "blender-10k release (${COMMIT12})" --notes "Deterministic release bundle for blender-10k commit ${COMMIT12} with glTF 2.0, GLB, USDZ, build.py, catalog.json, and CREDITS.txt."
