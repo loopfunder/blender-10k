@@ -143,8 +143,16 @@ describe('remix kit: catalogue', () => {
       assert.equal(piece.licence, 'CC0-1.0');
       assert.equal(piece.size_m.length, 3);
       assert.deepEqual(Object.keys(piece.files).sort(), ['glb', 'gltf'], 'no USDZ unless produced');
+      const shotPath = join(ROOT, 'shots', 'parts', `${piece.id}.jpg`);
       const thumbPath = join(ROOT, 'thumbs', `${piece.id}.svg`);
-      if (existsSync(thumbPath)) {
+      if (existsSync(shotPath)) {
+        const shotBuf = readFileSync(shotPath);
+        assert.equal(piece.thumbnail.path, `shots/parts/${piece.id}.jpg`);
+        assert.equal(piece.thumbnail.url, `${SITE_BASE}shots/parts/${piece.id}.jpg`);
+        assert.equal(piece.thumbnail.media_type, 'image/jpeg');
+        assert.equal(piece.thumbnail.bytes, shotBuf.length);
+        assert.equal(piece.thumbnail.sha256, sha(shotBuf));
+      } else if (existsSync(thumbPath)) {
         const thumbBuf = readFileSync(thumbPath);
         assert.equal(piece.thumbnail.path, `thumbs/${piece.id}.svg`);
         assert.equal(piece.thumbnail.url, `${SITE_BASE}thumbs/${piece.id}.svg`);
@@ -295,19 +303,23 @@ describe('remix kit: release zip', () => {
 });
 
 describe('remix kit: maker credit', () => {
-  it('flags the placeholder maker a --local index gives', () => {
+  it('uses verified Desk credit handles and refuses placeholder makers', () => {
     const out = mkdtempSync(join(tmpdir(), 'remix-makers-'));
     buildFormats({ root: ROOT, outDir: out, ids: BUILT, usdz: false });
-    const local = buildCatalog({ root: ROOT, index: INDEX, siteDir: out, commit: COMMIT });
-    assert.deepEqual(placeholderMakers(local), [...BUILT].sort());
-    const named = { ...INDEX, items: INDEX.items.map((i) => (i.built ? { ...i, builder: '~someone' } : i)) };
-    assert.deepEqual(placeholderMakers(buildCatalog({ root: ROOT, index: named, siteDir: out, commit: COMMIT })), []);
+    const catalog = buildCatalog({ root: ROOT, index: INDEX, siteDir: out, commit: COMMIT });
+    assert.deepEqual(placeholderMakers(catalog), []);
+    const unnamed = { ...INDEX, items: INDEX.items.map((i) => (i.built ? { ...i, builder: 'contributor' } : i)) };
+    assert.throws(
+      () => buildCatalog({ root: ROOT, index: unnamed, siteDir: out, commit: COMMIT, credits: new Map() }),
+      /placeholder/,
+    );
     rmSync(out, { recursive: true, force: true });
   });
 
-  it('builds the CI index without --local, so makers come from git history', () => {
+  it('fetches Desk credits and builds the CI index without --local', () => {
     const wf = readFileSync(join(ROOT, '.github/workflows/main.yml'), 'utf8');
-    assert.match(wf, /run: node tools\/registry\/build-parts-index\.mjs\n/);
+    assert.match(wf, /node tools\/remix\/fetch-desk-credits\.mjs/);
+    assert.match(wf, /node tools\/registry\/build-parts-index\.mjs/);
     assert.doesNotMatch(wf, /build-parts-index\.mjs --local/);
   });
 });
@@ -316,7 +328,7 @@ describe('remix kit: wiring', () => {
   it('publishes the catalogue, use.txt and GLB files from the Pages workflow', () => {
     const wf = readFileSync(join(ROOT, '.github/workflows/main.yml'), 'utf8');
     assert.match(wf, /node tools\/remix\/build-formats\.mjs --out _site/);
-    assert.match(wf, /node tools\/remix\/build-catalog\.mjs --site _site --out _site\/catalog\.json/);
+    assert.match(wf, /node tools\/remix\/build-catalog\.mjs --site _site --credits _site\/credits\.json --out _site\/catalog\.json/);
     assert.match(wf, /cp [^\n]*\buse\.txt\b/);
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
     assert.match(pkg.scripts.test, /test\/\*\.test\.mjs/);
