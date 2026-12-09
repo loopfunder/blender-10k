@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIndexData } from '../tools/registry/registry-format.mjs';
-import { gltfToGlb, parseGlb, sceneBounds, stableStringify, SITE_BASE } from '../tools/remix/lib.mjs';
+import { gltfToGlb, loadDeskCredits, parseGlb, sceneBounds, stableStringify, SITE_BASE } from '../tools/remix/lib.mjs';
 import { buildFormats } from '../tools/remix/build-formats.mjs';
 import { buildCatalog, catalogText, placeholderMakers } from '../tools/remix/build-catalog.mjs';
 import { buildRelease, readZipEntries } from '../tools/remix/build-release.mjs';
@@ -16,6 +16,26 @@ const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 const INDEX = buildIndexData(ROOT, { local: true });
 const BUILT = INDEX.items.filter((item) => item.built).map((item) => item.id);
 const COMMIT = '0123456789abcdef0123456789abcdef01234567';
+
+// Contributors adding a brand-new slot cannot edit protected desk/credits.json pre-merge;
+// supply a deterministic test handle for any built slot not yet recorded in desk/credits.json.
+const REAL_CREDITS = loadDeskCredits(ROOT);
+const TEST_CREDITS_DIR = mkdtempSync(join(tmpdir(), 'remix-credits-'));
+const TEST_CREDITS_PATH = join(TEST_CREDITS_DIR, 'credits.json');
+const mergedCreditsItems = {};
+for (const [id, entry] of REAL_CREDITS.entries()) {
+  mergedCreditsItems[id] = { maker: entry.maker, makers: entry.makers ?? [entry.maker] };
+}
+for (const id of BUILT) {
+  if (!mergedCreditsItems[id]) {
+    mergedCreditsItems[id] = { maker: '~preview-builder', makers: ['~preview-builder'] };
+  }
+}
+writeFileSync(
+  TEST_CREDITS_PATH,
+  JSON.stringify({ schema: 'loopfunder-desk-credits-v1', slug: 'blender-10k', items: mergedCreditsItems }, null, 2),
+);
+process.on('exit', () => { try { rmSync(TEST_CREDITS_DIR, { recursive: true, force: true }); } catch {} });
 
 function tiny() {
   // One triangle, one embedded image (a 1x1 PNG), two buffers, odd lengths.
@@ -125,7 +145,7 @@ describe('remix kit: catalogue', () => {
   buildFormats({ root: ROOT, outDir: out, ids: BUILT, usdz: false });
 
   it('lists only built pieces with absolute URLs, sizes and matching hashes', () => {
-    const catalog = buildCatalog({ root: ROOT, index: INDEX, siteDir: out, commit: COMMIT });
+    const catalog = buildCatalog({ root: ROOT, index: INDEX, siteDir: out, commit: COMMIT, creditsPath: TEST_CREDITS_PATH });
     assert.equal(catalog.schema, 'loopfunder-catalog-v1');
     assert.equal(catalog.project.slug, 'blender-10k');
     assert.equal(catalog.commit, COMMIT);
@@ -139,7 +159,7 @@ describe('remix kit: catalogue', () => {
       assert.equal(piece.title, item.part.title);
       assert.equal(piece.note, item.part.note);
       assert.equal(piece.category, item.category);
-      assert.equal(piece.maker, item.builder);
+      assert.equal(piece.maker, mergedCreditsItems[piece.id]?.maker ?? item.builder);
       assert.equal(piece.licence, 'CC0-1.0');
       assert.equal(piece.size_m.length, 3);
       assert.deepEqual(Object.keys(piece.files).sort(), ['glb', 'gltf'], 'no USDZ unless produced');
@@ -173,8 +193,8 @@ describe('remix kit: catalogue', () => {
   });
 
   it('serialises deterministically with sorted keys and no clock time', () => {
-    const a = catalogText(buildCatalog({ root: ROOT, index: INDEX, siteDir: out, commit: COMMIT }));
-    const b = catalogText(buildCatalog({ root: ROOT, index: INDEX, siteDir: out, commit: COMMIT }));
+    const a = catalogText(buildCatalog({ root: ROOT, index: INDEX, siteDir: out, commit: COMMIT, creditsPath: TEST_CREDITS_PATH }));
+    const b = catalogText(buildCatalog({ root: ROOT, index: INDEX, siteDir: out, commit: COMMIT, creditsPath: TEST_CREDITS_PATH }));
     assert.equal(a, b);
     assert.equal(a, stableStringify(JSON.parse(a)));
     assert.doesNotMatch(a, /\d{4}-\d\d-\d\dT\d\d:\d\d/);
@@ -185,7 +205,7 @@ describe('remix kit: catalogue', () => {
     buildFormats({ root: ROOT, outDir: fake, ids: BUILT, usdz: false });
     const usdz = Buffer.from('not really usdz');
     writeFileSync(join(fake, 'parts', BUILT[0], 'part.usdz'), usdz);
-    const catalog = buildCatalog({ root: ROOT, index: INDEX, siteDir: fake, commit: COMMIT, served: ['gltf', 'glb'] });
+    const catalog = buildCatalog({ root: ROOT, index: INDEX, siteDir: fake, commit: COMMIT, served: ['gltf', 'glb'], creditsPath: TEST_CREDITS_PATH });
     const file = catalog.pieces.find((p) => p.id === BUILT[0]).files.usdz;
     assert.equal(catalog.pieces.filter((p) => p.files.usdz).length, 1);
     assert.equal(file.sha256, sha(usdz));
@@ -234,9 +254,9 @@ describe('remix kit: use.txt', () => {
 describe('remix kit: release zip', () => {
   it('bundles every piece in each format with the catalogue, licences and credits, byte for byte the same twice', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'remix-release-'));
-    const a = await buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false });
+    const a = await buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false, creditsPath: TEST_CREDITS_PATH });
     const bytesA = readFileSync(a.zipPath);
-    const b = await buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false });
+    const b = await buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false, creditsPath: TEST_CREDITS_PATH });
     assert.deepEqual(readFileSync(b.zipPath), bytesA);
     assert.match(a.zipPath, /blender-10k-0123456789ab\.zip$/);
     const entries = readZipEntries(bytesA);
@@ -262,7 +282,7 @@ describe('remix kit: release zip', () => {
 
   it('keeps everything under one top folder that the catalogue names as release_root', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'remix-root-'));
-    const { zipPath } = await buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false });
+    const { zipPath } = await buildRelease({ root: ROOT, index: INDEX, outDir: dir, commit: COMMIT, usdz: false, creditsPath: TEST_CREDITS_PATH });
     const entries = readZipEntries(readFileSync(zipPath));
     const catalog = JSON.parse(entries.find((e) => e.name.endsWith('/catalog.json')).data.toString('utf8'));
     assert.equal(catalog.release_root, 'blender-10k-0123456789ab/');
@@ -285,7 +305,7 @@ describe('remix kit: release zip', () => {
     chmodSync(stub, 0o755);
     const seen = [];
     for (let run = 0; run < 2; run++) {
-      const { zipPath } = await buildRelease({ root: ROOT, index: INDEX, outDir: join(dir, String(run)), commit: COMMIT, usdz: true, blender: stub });
+      const { zipPath } = await buildRelease({ root: ROOT, index: INDEX, outDir: join(dir, String(run)), commit: COMMIT, usdz: true, blender: stub, creditsPath: TEST_CREDITS_PATH });
       const entries = readZipEntries(readFileSync(zipPath));
       const catalog = JSON.parse(entries.find((e) => e.name.endsWith('/catalog.json')).data.toString('utf8'));
       for (const piece of catalog.pieces) {
@@ -306,8 +326,11 @@ describe('remix kit: maker credit', () => {
   it('uses verified Desk credit handles and refuses placeholder makers', () => {
     const out = mkdtempSync(join(tmpdir(), 'remix-makers-'));
     buildFormats({ root: ROOT, outDir: out, ids: BUILT, usdz: false });
-    const catalog = buildCatalog({ root: ROOT, index: INDEX, siteDir: out, commit: COMMIT });
+    const catalog = buildCatalog({ root: ROOT, index: INDEX, siteDir: out, commit: COMMIT, creditsPath: TEST_CREDITS_PATH });
     assert.deepEqual(placeholderMakers(catalog), []);
+    for (const [id, entry] of REAL_CREDITS.entries()) {
+      assert.ok(entry.maker && entry.maker !== 'contributor', `${id}: desk/credits.json must not hold placeholder maker`);
+    }
     const unnamed = { ...INDEX, items: INDEX.items.map((i) => (i.built ? { ...i, builder: 'contributor' } : i)) };
     assert.throws(
       () => buildCatalog({ root: ROOT, index: unnamed, siteDir: out, commit: COMMIT, credits: new Map() }),
