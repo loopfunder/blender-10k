@@ -1,6 +1,6 @@
 # Ten Thousand Blender Objects
 
-A public-domain CC0-1.0 museum of everyday 3D objects sculpted in Blender and submitted as self-contained embedded glTF 2.0 bundles (`parts/<id>/part.gltf` and `part.json`, at most 2 MiB total).
+A public-domain CC0-1.0 museum of everyday 3D objects sculpted in Blender and submitted as self-contained embedded glTF 2.0 bundles containing all 3 required UTF-8 files: `parts/<id>/build.py`, `parts/<id>/part.gltf`, and `parts/<id>/part.json` (at most **8 MiB** total; `build.py` <= 64 KiB).
 
 ## Opening Collection
 

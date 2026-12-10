@@ -1,13 +1,14 @@
-"""Contributor export helper for City of Towers in Blender (Blender 4.0+ / 5.3 headless).
+"""Contributor export helper for Ten Thousand Blender Objects (Blender 5.3 headless).
 
 Exports the current Blender scene (mesh objects only — cameras, lights, armatures, and
-animations are stripped) into a self-contained Rung 1 bundle folder `parts/<id>/`:
+animations are stripped) into a self-contained 3-file bundle folder `parts/<id>/`:
+  - build.py   (deterministic Blender 5.3.0 Python script defining def build():, <= 64 KiB)
   - part.gltf  (glTF 2.0 JSON with base64 data URI buffers, zero external URIs)
-  - part.json  (title, one-line note, licence CC0-1.0 or CC-BY-4.0, tool and version)
+  - part.json  (title, one-line note, licence CC0-1.0, tool and version)
 
-Plot-local coordinates:
-  glTF Y up: X and Z in [-14.5, 14.5] m, Y = 0.0 m is the paved plot plinth.
-  Blender Z up: X in [-14.5, 14.5] m, Y in [-14.5, 14.5] m, Z = 0.0 m is the ground plinth.
+Coordinates:
+  glTF Y up: centred on X = 0, Z = 0, grounded flat at Y = 0.0 m inside the slot footprint.
+  Blender Z up: centred on X = 0, Y = 0, grounded flat at Z = 0.0 m.
   export_yup=True maps Blender (x, y, z) -> glTF (x, z, -y).
 """
 import argparse
@@ -21,8 +22,8 @@ from pathlib import Path
 import bpy
 
 ROOT = Path(__file__).resolve().parents[2]
-MAX_BUNDLE_BYTES = 2 * 1024 * 1024
-ALLOWED_LICENCES = ("CC0-1.0", "CC-BY-4.0")
+MAX_BUNDLE_BYTES = 8 * 1024 * 1024
+ALLOWED_LICENCES = ("CC0-1.0",)
 
 
 def clear_scene():
@@ -113,7 +114,7 @@ def export_bundle(
     slot_id: str,
     title: str,
     note: str,
-    licence: str = "CC-BY-4.0",
+    licence: str = "CC0-1.0",
     out_dir: Path | None = None,
     export_texcoords: bool = True,
 ):
@@ -161,7 +162,7 @@ def export_bundle(
     total_bytes = gltf_path.stat().st_size + meta_path.stat().st_size
     if total_bytes > MAX_BUNDLE_BYTES:
         raise RuntimeError(
-            f"Bundle {slot_id} is {total_bytes} bytes, exceeding the {MAX_BUNDLE_BYTES} byte (2 MiB) cap"
+            f"Bundle {slot_id} is {total_bytes} bytes, exceeding the {MAX_BUNDLE_BYTES} byte (8 MiB) cap"
         )
     print(
         f"EXPORTED {slot_id}: part.gltf={gltf_path.stat().st_size} B, "
@@ -176,11 +177,11 @@ def _parse_cli():
         argv = argv[argv.index("--") + 1 :]
     else:
         argv = []
-    parser = argparse.ArgumentParser(description="Export a Blender scene to a City of Towers bundle.")
-    parser.add_argument("--slot", required=True, help="Target plot id, e.g. p004")
+    parser = argparse.ArgumentParser(description="Export a Blender scene to a Ten Thousand Blender Objects bundle.")
+    parser.add_argument("--slot", required=True, help="Target object id, e.g. o0007")
     parser.add_argument("--title", required=True, help="One-line title for part.json")
     parser.add_argument("--note", required=True, help="One-line modeling note for part.json")
-    parser.add_argument("--licence", default="CC-BY-4.0", choices=ALLOWED_LICENCES)
+    parser.add_argument("--licence", default="CC0-1.0", choices=ALLOWED_LICENCES)
     parser.add_argument("--out", default=None, help="Optional output directory (defaults to parts/<slot>)")
     parser.add_argument("--texcoords", dest="texcoords", action="store_true", default=True, help="Include UV texture coordinates (default)")
     parser.add_argument("--no-texcoords", dest="texcoords", action="store_false", help="Omit UV texture coordinates")

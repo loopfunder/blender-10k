@@ -181,7 +181,7 @@ function buildItem(entry, idx) {
     },
     limits: {
       max_files: 3,
-      max_bytes: 2097152,
+      max_bytes: 8388608,
       max_build_py_bytes: 65536,
       max_vertices: specBase.max_triangles * 3,
       min_triangles: specBase.min_triangles,
@@ -203,11 +203,11 @@ function buildItem(entry, idx) {
       '',
       summary,
       '',
-      `Sculpt in Blender 5.3.0 via deterministic parts/${id}/build.py (def build():) and export a self-contained embedded glTF 2.0 bundle at parts/${id}/part.gltf plus parts/${id}/part.json (3 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside ${fw} m x ${fd} m x ${maxH} m.`,
+      `Sculpt in Blender 5.3.0 via deterministic parts/${id}/build.py (def build():) and export a self-contained embedded glTF 2.0 bundle at parts/${id}/part.gltf plus parts/${id}/part.json (all 3 required UTF-8 files: build.py, part.gltf, part.json, <= 8 MiB total). Ground the base at Y = 0 inside ${fw} m x ${fd} m x ${maxH} m.`,
       'Your name on the object you sculpted.',
     ].join('\n'),
     acceptance: [
-      `1. Bundle contains parts/${id}/build.py, parts/${id}/part.gltf, and parts/${id}/part.json (<= 2 MiB total, build.py <= 64 KiB, zero external URIs, licence CC0-1.0).`,
+      `1. Bundle contains all 3 required files: parts/${id}/build.py, parts/${id}/part.gltf, and parts/${id}/part.json (<= 8 MiB total, build.py <= 64 KiB, zero external URIs, licence CC0-1.0).`,
       `2. Rebuilding parts/${id}/build.py in Blender 5.3.0 reproduces parts/${id}/part.gltf cleanly, grounded at Y = 0 inside ${fw} m x ${fd} m footprint and <= ${maxH} m height with zero floating disconnected islands.`,
       `3. Geometry clears ${specBase.min_triangles}..${specBase.max_triangles} triangles, >= ${specBase.min_parts} parts, >= ${specBase.min_materials} PBR materials, >= 15% off-axis curved/angled area, and >= ${specBase.min_distinct_normals} distinct face normals.`,
     ].join('\n'),
@@ -223,7 +223,7 @@ function buildItem(entry, idx) {
       effort: { ...specBase.effort, why: `Clean Blender silhouette with ${specBase.min_materials}+ PBR materials and curved/bevelled topology.` },
       preview: isSeed ? `thumbs/${id}.svg` : `thumbs/slot-${id}.svg`,
       needs: [
-        `Deterministic build.py + embedded glTF 2.0 at parts/${id}/part.gltf + part.json (<= 2 MiB)`,
+        `All 3 required files: build.py + parts/${id}/part.gltf + part.json (<= 8 MiB total)`,
         `${specBase.min_triangles}–${specBase.max_triangles} triangles, >= ${specBase.min_materials} PBR materials`,
         `Grounded at Y = 0 inside ${fw} x ${fd} x ${maxH} m`,
         `CC0-1.0 public domain dedication`,

@@ -7,7 +7,7 @@ import { parseStrictJson } from './lib/strict-json.mjs';
 
 export const STAGE = 'prop-part';
 export const MAX_BUNDLE_FILES = 3;
-export const MAX_BUNDLE_BYTES = 2 * 1024 * 1024;
+export const MAX_BUNDLE_BYTES = 8 * 1024 * 1024;
 export const MAX_BUILD_PY_BYTES = 65536;
 export const ALLOWED_BUNDLE_FILES = new Set(['build.py', 'part.gltf', 'part.json']);
 export const ALLOWED_LICENCES = new Set(['CC0-1.0']);
