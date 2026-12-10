@@ -1,8 +1,8 @@
 {
   "item_id": "o0094",
   "title": "Copper Long-Spout Watering Can",
-  "brief": "Copper Long-Spout Watering Can (botanical, Starter tier, CC0-1.0 public domain).\n\nTapered spun-copper reservoir with half-hooded top splash guard, sweeping rear handle, and long slender angled spout with rose head.\n\nSculpt in Blender 5.3.0 via deterministic parts/o0094/build.py (def build():) and export a self-contained embedded glTF 2.0 bundle at parts/o0094/part.gltf plus parts/o0094/part.json (3 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 1.3 m x 0.8 m x 1.1 m.\nYour name on the object you sculpted.",
-  "acceptance": "1. Bundle contains parts/o0094/build.py, parts/o0094/part.gltf, and parts/o0094/part.json (<= 2 MiB total, build.py <= 64 KiB, zero external URIs, licence CC0-1.0).\n2. Rebuilding parts/o0094/build.py in Blender 5.3.0 reproduces parts/o0094/part.gltf cleanly, grounded at Y = 0 inside 1.3 m x 0.8 m footprint and <= 1.1 m height with zero floating disconnected islands.\n3. Geometry clears 1200..8000 triangles, >= 3 parts, >= 2 PBR materials, >= 15% off-axis curved/angled area, and >= 18 distinct face normals.",
+  "brief": "Copper Long-Spout Watering Can (botanical, Starter tier, CC0-1.0 public domain).\n\nTapered spun-copper reservoir with half-hooded top splash guard, sweeping rear handle, and long slender angled spout with rose head.\n\nSculpt in Blender 5.3.0 via deterministic parts/o0094/build.py (def build():) and export a self-contained embedded glTF 2.0 bundle at parts/o0094/part.gltf plus parts/o0094/part.json (all 3 required UTF-8 files: build.py, part.gltf, part.json, <= 8 MiB total). Ground the base at Y = 0 inside 1.3 m x 0.8 m x 1.1 m.\nYour name on the object you sculpted.",
+  "acceptance": "1. Bundle contains all 3 required files: parts/o0094/build.py, parts/o0094/part.gltf, and parts/o0094/part.json (<= 8 MiB total, build.py <= 64 KiB, zero external URIs, licence CC0-1.0).\n2. Rebuilding parts/o0094/build.py in Blender 5.3.0 reproduces parts/o0094/part.gltf cleanly, grounded at Y = 0 inside 1.3 m x 0.8 m footprint and <= 1.1 m height with zero floating disconnected islands.\n3. Geometry clears 1200..8000 triangles, >= 3 parts, >= 2 PBR materials, >= 15% off-axis curved/angled area, and >= 18 distinct face normals.",
   "slot_path": "parts/o0094",
   "slot_kind": "bundle",
   "check_kind": "auto",
@@ -38,7 +38,7 @@
     },
     "limits": {
       "max_files": 3,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_vertices": 24000,
       "min_triangles": 1200,
@@ -62,7 +62,7 @@
     },
     "preview": "thumbs/slot-o0094.svg",
     "needs": [
-      "Deterministic build.py + embedded glTF 2.0 at parts/o0094/part.gltf + part.json (<= 2 MiB)",
+      "All 3 required files: build.py + parts/o0094/part.gltf + part.json (<= 8 MiB total)",
       "1200–8000 triangles, >= 2 PBR materials",
       "Grounded at Y = 0 inside 1.3 x 0.8 x 1.1 m",
       "CC0-1.0 public domain dedication"

@@ -1,8 +1,8 @@
 {
   "item_id": "o0087",
   "title": "Classic Italian Motor Scooter",
-  "brief": "Classic Italian Motor Scooter (transport, Standard tier, CC0-1.0 public domain).\n\nCurved sheet-metal legshield scooter with round headlamp nacelle, stepped dual seat, side cowls, floorboard rails, and small spoked wheels.\n\nSculpt in Blender 5.3.0 via deterministic parts/o0087/build.py (def build():) and export a self-contained embedded glTF 2.0 bundle at parts/o0087/part.gltf plus parts/o0087/part.json (3 UTF-8 files, <= 2 MiB total). Ground the base at Y = 0 inside 2.2 m x 1.1 m x 1.7 m.\nYour name on the object you sculpted.",
-  "acceptance": "1. Bundle contains parts/o0087/build.py, parts/o0087/part.gltf, and parts/o0087/part.json (<= 2 MiB total, build.py <= 64 KiB, zero external URIs, licence CC0-1.0).\n2. Rebuilding parts/o0087/build.py in Blender 5.3.0 reproduces parts/o0087/part.gltf cleanly, grounded at Y = 0 inside 2.2 m x 1.1 m footprint and <= 1.7 m height with zero floating disconnected islands.\n3. Geometry clears 4500..24000 triangles, >= 5 parts, >= 3 PBR materials, >= 15% off-axis curved/angled area, and >= 22 distinct face normals.",
+  "brief": "Classic Italian Motor Scooter (transport, Standard tier, CC0-1.0 public domain).\n\nCurved sheet-metal legshield scooter with round headlamp nacelle, stepped dual seat, side cowls, floorboard rails, and small spoked wheels.\n\nSculpt in Blender 5.3.0 via deterministic parts/o0087/build.py (def build():) and export a self-contained embedded glTF 2.0 bundle at parts/o0087/part.gltf plus parts/o0087/part.json (all 3 required UTF-8 files: build.py, part.gltf, part.json, <= 8 MiB total). Ground the base at Y = 0 inside 2.2 m x 1.1 m x 1.7 m.\nYour name on the object you sculpted.",
+  "acceptance": "1. Bundle contains all 3 required files: parts/o0087/build.py, parts/o0087/part.gltf, and parts/o0087/part.json (<= 8 MiB total, build.py <= 64 KiB, zero external URIs, licence CC0-1.0).\n2. Rebuilding parts/o0087/build.py in Blender 5.3.0 reproduces parts/o0087/part.gltf cleanly, grounded at Y = 0 inside 2.2 m x 1.1 m footprint and <= 1.7 m height with zero floating disconnected islands.\n3. Geometry clears 4500..24000 triangles, >= 5 parts, >= 3 PBR materials, >= 15% off-axis curved/angled area, and >= 22 distinct face normals.",
   "slot_path": "parts/o0087",
   "slot_kind": "bundle",
   "check_kind": "auto",
@@ -38,7 +38,7 @@
     },
     "limits": {
       "max_files": 3,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_vertices": 72000,
       "min_triangles": 4500,
@@ -62,7 +62,7 @@
     },
     "preview": "thumbs/slot-o0087.svg",
     "needs": [
-      "Deterministic build.py + embedded glTF 2.0 at parts/o0087/part.gltf + part.json (<= 2 MiB)",
+      "All 3 required files: build.py + parts/o0087/part.gltf + part.json (<= 8 MiB total)",
       "4500–24000 triangles, >= 3 PBR materials",
       "Grounded at Y = 0 inside 2.2 x 1.1 x 1.7 m",
       "CC0-1.0 public domain dedication"

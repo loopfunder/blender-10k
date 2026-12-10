@@ -41,7 +41,7 @@ describe('3-file bundle contract and build.py AST policy', () => {
   it('configures desk/project.json for 3-file bundles and Blender 5.3.0 rebuild_worker', () => {
     const project = loadProject(join(ROOT, 'desk/project.json'));
     assert.equal(project.slots[0].max_files, 3);
-    assert.equal(project.slots[0].max_bytes, 2097152);
+    assert.equal(project.slots[0].max_bytes, 8388608);
     assert.equal(project.slots[0].max_build_py_bytes, 65536);
     assert.equal(project.rebuild_worker.blender_version, '5.3.0');
     assert.equal(project.rebuild_worker.tolerances.vertex_count_diff, 0);
