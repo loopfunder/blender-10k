@@ -1,5 +1,5 @@
 // Interactive Three.js 3D viewer for Ten Thousand Blender Objects (architectural design museum).
-import { buildScenery, parquet } from './scenery.js';
+import { buildScenery, parquet, labels } from './scenery.js';
 import * as THREE from '../vendor/three.mjs';
 import { detectBrowserDevice, renderCaps } from './gpu-budget.js';
 import { createPieceStreamer, viewFromCamera } from './piece-streamer.js';
@@ -158,7 +158,9 @@ function createTravertineFloorTexture() {
 
 export function createStreetViewer({ container, plateLayer, onSelect }) {
   const scene = new THREE.Scene();
-  scene.add(buildScenery());
+  const hall = buildScenery();
+  const exhibits = labels();
+  scene.add(hall);
   scene.background = new THREE.Color(0xeae3d6);
   scene.fog = new THREE.Fog(0xffdfb3, 7, 56);
 
@@ -204,7 +206,19 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   skylightRim.position.set(-12, 18, 16);
   scene.add(skylightRim);
 
-  scene.add(createGalleryBackdrop());
+  const sky = createGalleryBackdrop();
+  scene.add(sky);
+  function setEvening(evening) {
+    hall.userData.lighting(evening);
+    sky.material.uniforms.uTop.value.setHex(evening ? 0x111935 : 0xf6f1e8);
+    sky.material.uniforms.uHorizon.value.setHex(evening ? 0x46355c : 0xe7dfd1);
+    sun.color.setHex(evening ? 0xffb868 : 0xffdfac);
+    sun.intensity = evening ? 1.15 : 3.3;
+    hemi.intensity = evening ? .21 : .56;
+    skylightRim.color.setHex(evening ? 0x90bfff : 0xd9e8fa);
+    skylightRim.intensity = evening ? 1.73 : .42;
+    scene.environmentIntensity = evening ? .32 : .51;
+  }
 
   // Honed travertine gallery floor + subtle bronze inlay border framing the 10x10 plinth hall
   const floorTex = createTravertineFloorTexture();
@@ -372,6 +386,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
         scene.add(holder);
         pickTargets.push(holder);
         builtGroups.set(item.id, { group: holder, pos: [px, py, pz], height });
+        exhibits.mount(scene, item, px, pz, fw, fd);
         plateEls.set(item.id, makePlate(item));
         const extent = item.geometry?.bounds?.extent;
         streamer.add({
@@ -555,6 +570,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
 
   return {
     loadIndex,
+    setEvening,
     focusPreset,
     focusProp,
     setMode,
@@ -564,6 +580,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
     dispose() {
       cancelAnimationFrame(raf);
       streamer.dispose();
+      exhibits.dispose();
       markers.dispose();
       envRT.dispose();
       renderer.dispose();

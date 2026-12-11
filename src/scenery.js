@@ -86,6 +86,12 @@ export function buildScenery() {
   const gold = surface(0xda9b4e, 0.75, 0.28);
   const opal = luminous(0xfff1cd);
   const skylight = luminous(0xffd592);
+  const pane = luminous(0xffefce);
+  const frieze = surface(0xf7c372, 0.58, 0.34);
+  frieze.name = 'brass frieze';
+  const glass = new THREE.PlaneGeometry();
+  const light = spill(0xffbc62, 0.61);
+  const wash = spill(0xffc477, 0.32);
   const arch = new THREE.RingGeometry(1.42, 1.65, 36, 1, 0, Math.PI);
   const fan = new THREE.RingGeometry(0.001, 1.42, 36, 1, 0, Math.PI);
   const globe = new THREE.SphereGeometry(0.5, 16, 12);
@@ -113,13 +119,18 @@ export function buildScenery() {
         bay(gold, x, 0.4 + 0.36 * side, -19.675, 1.77, 0.018, 0.022);
         bay(gold, x + 0.87 * side, 0.4, -19.675, 0.018, 0.73, 0.022);
       }
+      for (const flip of [-1, 1]) {
+        for (let k = -2; k <= 2; k++) {
+          bay(frieze, x + k * 0.29 + flip * 0.137, 0.4, -19.63, 0.012, 0.74, 0.022, flip * 0.38);
+        }
+      }
       bay(gold, x, 0.4, -19.65, 0.14, 0.14, 0.03, Math.PI / 4);
     }
     for (const y of [0, 1.06, 6.58, 7.05]) bay(gold, 0, y, -19.66, 40, 0.055, 0.2);
     bay(limestone, 0, 6.82, -19.86, 40, 0.32, 0.48);
     for (let i = -4; i <= 4; i++) {
       const x = i * 4.4;
-      bay(opal, x, 2.9, -19.93, 2.84, 3.6, 0.04);
+      bay(pane, x, 2.9, -19.93, 2.84, 3.6, 0.04);
       bay(skylight, x, 4.7, -19.9, 1, 1, 1, 0, fan);
       bay(limestone, x, 4.7, -19.84, 1, 1, 1, 0, arch);
       for (let j = -2; j <= 2; j++) {
@@ -130,6 +141,20 @@ export function buildScenery() {
       for (const y of [2.12, 3.36, 4.68]) bay(oak, x, y, -19.78, 2.98, 0.06, 0.1);
       for (let j = -3; j <= 3; j++) bay(limestone, x + 2.2 + j * 0.084, 3, -19.66, 0.055, 6.88, 0.32);
       bay(gold, x + 2.2, 2.75, -19.37, 0.15, 0.87, 0.25);
+      bay(light, x + 2.2, 3.22, -18.98, 2.2, 2.2, 1, 0, glass);
+      place(
+        wash,
+        Math.cos(a) * x - 17.1 * Math.sin(a),
+        -0.305,
+        -17.1 * Math.cos(a) - Math.sin(a) * x,
+        3.55,
+        5,
+        1,
+        a,
+        0,
+        glass,
+        -Math.PI / 2,
+      );
       bay(opal, x + 2.2, 3.22, -19.23, 0.42, 0.42, 0.42, 0, globe);
     }
   }
@@ -140,5 +165,90 @@ export function buildScenery() {
     place(fins, x, 7.2, -18, 0.28, 0.32, 4);
     place(fins, x, 7.2, 18, 0.28, 0.32, 4);
   }
-  return finish();
+  const hall = finish();
+  hall.userData.lighting = (evening) => {
+    pane.color.setHex(evening ? 0x263967 : 0xffefce);
+    skylight.color.setHex(evening ? 0x526796 : 0xffd592);
+    light.opacity = evening ? 0.95 : 0.61;
+    wash.opacity = evening ? 0.08 : 0.32;
+  };
+  return hall;
+}
+
+// Soft falloff cards are instanced along with the fixtures. No full-frame postprocessing.
+function spill(color, opacity) {
+  const mat = new THREE.MeshBasicMaterial({
+    color,
+    transparent: true,
+    opacity,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  if (typeof document === 'undefined') return mat;
+  const c = document.createElement('canvas');
+  c.width = c.height = 96;
+  const ctx = c.getContext('2d');
+  const falloff = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+  falloff.addColorStop(0, 'white');
+  falloff.addColorStop(0.18, 'rgba(255,255,255,.58)');
+  falloff.addColorStop(0.5, 'rgba(255,255,255,.18)');
+  falloff.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = falloff;
+  ctx.fillRect(0, 0, 96, 96);
+  mat.map = new THREE.CanvasTexture(c);
+  return mat;
+}
+
+// Share the contact texture across exhibits. Face the label toward the centre aisle.
+export function labels() {
+  const quad = new THREE.PlaneGeometry();
+  const contact = spill(0x29170d, 0.78);
+  const plates = [];
+  return {
+    mount(scene, item, x, z, w, d) {
+      const shade = new THREE.Mesh(quad, contact);
+      shade.rotation.x = -Math.PI / 2;
+      shade.position.set(x, 0.002, z);
+      const extent = item.geometry?.bounds?.extent;
+      const diameter = Math.min(w, d, Math.max(0.5, 1.52 * Math.max(extent?.[0] ?? w, extent?.[2] ?? d)));
+      shade.scale.set(diameter, diameter, 1);
+      scene.add(shade);
+      const c = document.createElement('canvas');
+      c.width = 768;
+      c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#e4b369';
+      ctx.fillRect(0, 0, 768, 160);
+      ctx.fillStyle = '#0f282b';
+      ctx.fillRect(7, 7, 754, 146);
+      ctx.fillStyle = '#e4b369';
+      ctx.textAlign = 'center';
+      ctx.font = '600 27px monospace';
+      ctx.fillText(item.id.toUpperCase(), 384, 53, 638);
+      ctx.font = '52px Georgia,serif';
+      ctx.fillStyle = '#fff2d2';
+      ctx.fillText(item.part?.title ?? item.title, 384, 119, 668);
+      const map = new THREE.CanvasTexture(c);
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.anisotropy = 4;
+      const enamel = new THREE.MeshBasicMaterial({ map, toneMapped: false });
+      plates.push(enamel);
+      const tag = new THREE.Mesh(quad, enamel);
+      const sign = z <= 0 ? 1 : -1;
+      tag.rotation.y = sign < 0 ? Math.PI : 0;
+      tag.position.set(x, -0.156, z + sign * (Math.max(1.05, d + 0.28) * 0.5 + 0.002));
+      tag.scale.set(0.82, 0.17, 1);
+      scene.add(tag);
+    },
+    dispose() {
+      quad.dispose();
+      contact.map.dispose();
+      contact.dispose();
+      for (const mat of plates) {
+        mat.map.dispose();
+        mat.dispose();
+      }
+    },
+  };
 }

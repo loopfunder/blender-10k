@@ -39,10 +39,10 @@ export function frameBuilt(built, aspect = 16 / 9, fovDeg = 42, reach = 8) {
 // A human-scale entrance view, leaving room for the plinth and wider objects on phones.
 export function portrait({ x, z, height }, aspect) {
   const h = Math.max(.55, height);
-  const distance = Math.max(1.9, 2.12 * h, 1.5 / Math.max(.4, aspect));
+  const distance = Math.max(1.9, 2.42 * h, 1.5 / Math.max(.4, aspect));
   const side = x < 0 ? -1 : 1;
   return {
-    pos: [x + side * distance * .68, h * .48 + distance * .28, z + (z <= 0 ? 1 : -1) * distance * .7],
-    target: [x, h * .48, z],
+    pos: [x + side * distance * .54, h * .48 + distance * .28, z + (z <= 0 ? 1 : -1) * distance * .8],
+    target: [x, h * .385, z],
   };
 }

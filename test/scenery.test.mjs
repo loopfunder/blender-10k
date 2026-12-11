@@ -42,3 +42,12 @@ test('the gallery floor has a repeating parquet inlay pattern', async () => {
   assert.ok(tile.image.width >= 256);
   assert.ok(new Set(tile.image.data).size > 50);
 });
+
+test('the brass frieze is batched and has finite bounds', async () => {
+  const { buildScenery } = await import('../src/scenery.js');
+  const scene = buildScenery(5);
+  const batch = scene.children.find((child) => child.material?.name === 'brass frieze');
+  assert.ok(batch?.isInstancedMesh && batch.count > 6);
+  const box = new T.Box3().setFromObject(batch);
+  assert.ok(!box.isEmpty() && Number.isFinite(box.min.x + box.max.y + box.min.z));
+});

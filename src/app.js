@@ -245,3 +245,10 @@ async function init() {
 }
 
 init().catch((err) => { statsEl.textContent = `Could not load object index: ${err.message}`; });
+
+const nightButton = document.querySelector('#gallery-night');
+nightButton.addEventListener('click', () => {
+  const evening = nightButton.getAttribute('aria-pressed') !== 'true';
+  nightButton.setAttribute('aria-pressed', String(evening));
+  viewer.setEvening(evening);
+});
