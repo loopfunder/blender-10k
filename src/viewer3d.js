@@ -1,9 +1,10 @@
 // Interactive Three.js 3D viewer for Ten Thousand Blender Objects (architectural design museum).
+import { buildScenery, parquet } from './scenery.js';
 import * as THREE from '../vendor/three.mjs';
 import { detectBrowserDevice, renderCaps } from './gpu-budget.js';
 import { createPieceStreamer, viewFromCamera } from './piece-streamer.js';
 import { declutterPlates } from './plate-layout.js';
-import { frameBuilt } from './gallery-frame.js';
+import { frameBuilt, portrait } from './gallery-frame.js';
 import { createSiteMarkers } from './site-markers.js';
 
 const TIER_COLORS = {
@@ -157,8 +158,9 @@ function createTravertineFloorTexture() {
 
 export function createStreetViewer({ container, plateLayer, onSelect }) {
   const scene = new THREE.Scene();
+  scene.add(buildScenery());
   scene.background = new THREE.Color(0xeae3d6);
-  scene.fog = new THREE.Fog(0xe8e0d2, 42, 132);
+  scene.fog = new THREE.Fog(0xffdfb3, 7, 56);
 
   const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 400);
   const caps = renderCaps(detectBrowserDevice());
@@ -166,21 +168,21 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   renderer.setPixelRatio(caps.pixelRatio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMappingExposure = 0.91;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   container.appendChild(renderer.domElement);
 
   const envRT = buildMuseumSoftboxEnvironment(renderer);
   scene.environment = envRT.texture;
-  scene.environmentIntensity = 0.95;
+  scene.environmentIntensity = 0.51;
 
   // Warm architectural design-museum lighting: overhead softbox key + warm gallery bounce + north skylight rim
-  const hemi = new THREE.HemisphereLight(0xfcf7ee, 0x9b9080, 0.74);
+  const hemi = new THREE.HemisphereLight(0xfcf7ee, 0x8797a3, 0.56);
   scene.add(hemi);
 
-  const sun = new THREE.DirectionalLight(0xfff4e2, 2.35);
-  sun.position.set(14, 26, 12);
+  const sun = new THREE.DirectionalLight(0xffdfac, 3.3);
+  sun.position.set(-17, 19, -8);
   sun.castShadow = true;
   sun.shadow.mapSize.set(caps.shadowMapSize, caps.shadowMapSize);
   sun.shadow.camera.near = 4;
@@ -214,8 +216,9 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
     envMapIntensity: 0.75,
   });
   const borderMat = new THREE.MeshStandardMaterial({
-    color: 0xc9bfab,
-    roughness: 0.72,
+    color: 0xffffff,
+    map: parquet(),
+    roughness: 0.48,
     metalness: 0.08,
     envMapIntensity: 0.85,
   });
@@ -250,8 +253,8 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   }
 
   // Shared materials for museum plinths (flush top at Y = 0.0 so objects rest cleanly on top)
-  const builtPlinthMat = new THREE.MeshStandardMaterial({ color: 0xf2ede3, roughness: 0.56, metalness: 0.04, envMapIntensity: 0.9 });
-  const openPlinthMat = new THREE.MeshStandardMaterial({ color: 0xe3dbcc, roughness: 0.76, metalness: 0.02, envMapIntensity: 0.65 });
+  const builtPlinthMat = new THREE.MeshStandardMaterial({ color: 0xeee1c5, map: floorTex, roughness: 0.56, metalness: 0.04, envMapIntensity: 0.9 });
+  const openPlinthMat = new THREE.MeshStandardMaterial({ color: 0x485254, roughness: 0.76, metalness: 0.02, envMapIntensity: 0.65 });
   const revealMat = new THREE.MeshStandardMaterial({ color: 0x3b352d, roughness: 0.6, metalness: 0.35 });
 
   // All plinths and open-slot outlines are scaled copies of one shared box and outline.
@@ -347,7 +350,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   function selectItem(id) {
     selectedId = id;
     for (const [k, el] of plateEls.entries()) el.classList.toggle('is-selected', k === id);
-    for (const [k, wf] of openWireframes.entries()) wf.material.opacity = k === id ? 0.95 : 0.45;
+    for (const [k, wf] of openWireframes.entries()) wf.material.opacity = k === id ? 0.95 : 0.09;
   }
 
   async function loadIndex(index) {
@@ -383,7 +386,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
         const h = item.max_height_m;
         const { line, hit } = markers.openSlot(item.id, px, pz, fw, h, fd, {
           color: TIER_COLORS[item.tier] ?? 0x2c6e5a,
-          opacity: item.id === selectedId ? 0.95 : 0.45,
+          opacity: item.id === selectedId ? 0.95 : 0.09,
         });
         scene.add(line, hit);
         openWireframes.set(item.id, line);
@@ -392,8 +395,8 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
     }
     // "Front hall" opens on the objects that exist instead of an empty stretch of plinths.
     const built = [...builtGroups.values()].map((e) => ({ x: e.pos[0], z: e.pos[2], height: e.height }));
-    const hero = frameBuilt(built, camera.aspect, camera.fov);
-    presets = hero ? { ...PRESETS, market: hero } : PRESETS;
+    const hero = built.length ? portrait(built[0], camera.aspect) : null;
+    presets = hero ? { ...PRESETS, market: hero, north: frameBuilt(built, camera.aspect, camera.fov) } : PRESETS;
     focusPreset('market');
     streamer.update(viewFromCamera(camera, target), { force: true });
     await streamer.settle();
@@ -416,7 +419,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
     streamer.setPinned(builtGroups.has(item.id) ? [item.id] : []);
     mode = 'orbit';
     target.set(px, h * 0.48, pz);
-    sphRadius = Math.max(4.5, h * 2.1);
+    sphRadius = Math.max(1.86, h * 2.18, 1.6 / camera.aspect);
     sphPhi = 1.18;
     syncCamera();
   }
@@ -424,7 +427,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   function setMode(nextMode) {
     mode = nextMode === 'walk' ? 'walk' : 'orbit';
     if (mode === 'walk') {
-      walkPos.set(-10.0, 1.65, 0.0);
+      walkPos.set(-16.8, 1.48, -13.6);
       walkYaw = Math.PI * 0.5;
       walkPitch = 0.02;
     }
@@ -490,7 +493,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   renderer.domElement.addEventListener('wheel', (e) => {
     e.preventDefault();
     if (mode === 'orbit') {
-      sphRadius = THREE.MathUtils.clamp(sphRadius * (1 + e.deltaY * 0.0012), 2.5, 65);
+      sphRadius = THREE.MathUtils.clamp(sphRadius * (1 + e.deltaY * 0.0012), 1.1, 65);
       syncCamera();
     } else {
       stepWalk(-Math.sign(e.deltaY) * 1.2, 0);
@@ -520,7 +523,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
     }
     const keep = declutterPlates(shown);
     for (const s of shown) {
-      const on = keep.has(s.id);
+      const on = keep.has(s.id) && s.x > s.w/2 && s.x < w-s.w/2 && s.y > s.h && s.y < h && (s.pinned || mode === 'walk' || sphRadius > 6);
       s.el.style.opacity = on ? '1' : '0';
       s.el.style.pointerEvents = on ? '' : 'none';
       if (on) s.el.style.transform = `translate(-50%, -100%) translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`;
