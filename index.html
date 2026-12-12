@@ -6,36 +6,50 @@
   <title>Ten Thousand Blender Objects</title>
   <link rel="stylesheet" href="./src/desk-kit.css">
   <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/studio/theme.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">Ten Thousand Blender Objects</div>
-    <nav class="nav-links">
-      <a href="./premiere/">Premiere</a>
-      <a href="#street-scene">3D museum</a>
-      <a href="#props">All 100 objects</a>
-      <a href="#credits">Credits</a>
-      <a href="./CONTRIBUTING.md">Contribute</a>
-      <a href="./docs/FORMAT.md">Format</a>
-      <a href="./docs/QUALITY.md">Quality floor</a>
-    </nav>
-  </header>
+  <nav class="lf-nav" aria-label="Loopfunder">
+  <div class="lf-inner">
+    <a class="lf-brand" href="https://loopfunder.com/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+  <rect width="44" height="44" rx="13" fill="#114a3b"/>
+  <g transform="rotate(-29 22 22)" stroke="#f9f7ef" stroke-width="3.5" stroke-linecap="round">
+    <path d="M22 22c-3-5-5-8-9-8a8 8 0 0 0 0 16c4.5 0 6.3-3.7 9-8s5-8 9-8a8 8 0 0 1 0 16c-2.4 0-4.3-1.1-5.8-3.2"/>
+    <circle cx="31" cy="22" r="2.4" stroke="none" fill="#ffd56b"/>
+  </g>
+</svg>Loopfunder</a>
+    <a class="lf-browse" href="https://loopfunder.com/help-build">All projects</a>
+    <a class="lf-board" href="https://loopfunder.com/help-build/blender-10k">Project board <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div>
+</nav>
 
-  <section class="hero">
-    <div>
-      <p class="eyebrow">Public-Domain CC0 3D Museum</p>
-      <h1>Ten thousand everyday objects, sculpted in Blender.</h1>
-      <p>
-        Kitchen espresso pots, brass desk lamps, vintage cameras, bentwood chairs, bonsai planters,
-        and mechanical instruments modelled in Blender as self-contained embedded glTF 2.0 bundles.
-      </p>
-      <div id="kit-stats" class="stats-pill">Loading 3D museum...</div>
-    </div>
-    <picture>
+  <section class="exhibit" aria-labelledby="collection-title">
+    <div class="exhibit-inner">
+      <div class="exhibit-title">
+        <p class="exhibit-type"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 16 2l12 6-12 6ZM4 8v15l12 7 12-7V8M16 14v16M10 5l12 6v7"/></svg>Object museum</p>
+        <h1 id="collection-title">Ten Thousand<br>Blender Objects</h1>
+      </div>
+      <div class="exhibit-copy">
+        <p>From the rim of a compass to the wheels of a toy train, inspect the small details that make familiar objects feel real.</p>
+        <div class="exhibit-actions">
+          <a href="#street-scene">Visit the museum <span aria-hidden="true">↓</span></a>
+          <a href="#props">Objects</a>
+          <a href="#credits">Credits</a>
+        </div>
+      </div>
+      <div class="exhibit-view">
+        <picture>
       <source media="(max-width: 640px)" srcset="./shots/world-mobile.jpg" width="640" height="480">
       <img class="hero-shot" src="./shots/world.jpg" width="1600" height="1000" alt="Green model locomotive on a writing desk with a brass lamp, twin-lens camera, split-flap clock and an open compass on a map." loading="eager" fetchpriority="high" decoding="async">
     </picture>
+        <a class="lf-credit" href="https://github.com/loopfunder/blender-10k/blob/21df9e85b3a5591b9eacbae874dd5081a97f729d/docs/SCENE.md">The collector’s desk <span>Scene credits ↗</span></a>
+      </div>
+    </div>
   </section>
+  <div class="lf-model">
+    <h2>3D viewer</h2>
+    <div id="kit-stats" class="stats-pill">Loading 3D museum...</div>
+  </div>
 
   <main id="street-scene" class="workspace">
     <section class="viewer-card">
@@ -108,5 +122,17 @@
   </section>
 
   <script type="module" src="./src/app.js"></script>
+<footer class="topbar">
+    <div class="brand">Ten Thousand Blender Objects</div>
+    <nav class="nav-links">
+      <a href="./premiere/">Premiere</a>
+      <a href="#street-scene">3D museum</a>
+      <a href="#props">All 100 objects</a>
+      <a href="#credits">Credits</a>
+      <a href="./CONTRIBUTING.md">Contribute</a>
+      <a href="./docs/FORMAT.md">Format</a>
+      <a href="./docs/QUALITY.md">Quality floor</a>
+    </nav>
+  </footer>
 </body>
 </html>
