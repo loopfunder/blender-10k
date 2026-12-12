@@ -4,8 +4,8 @@
   "generated_by": "tools/registry/build-parts-index.mjs",
   "counts": {
     "total": 100,
-    "built": 22,
-    "open": 78
+    "built": 27,
+    "open": 73
   },
   "credits": [
     {
@@ -110,6 +110,41 @@
           "title": "Brass Refracting Telescope on Tripod"
         }
       ]
+    },
+    {
+      "handle": "~studio-vet-beta",
+      "props": [
+        {
+          "id": "o0025",
+          "title": "Mechanical Split-Flap Desk Clock"
+        }
+      ]
+    },
+    {
+      "handle": "~kestrel-workshop",
+      "props": [
+        {
+          "id": "o0028",
+          "title": "Analog Pocket Compass"
+        }
+      ]
+    },
+    {
+      "handle": "~loopfunder-team",
+      "props": [
+        {
+          "id": "o0029",
+          "title": "Tide No. 29 — Direct-Drive Vinyl Turntable"
+        },
+        {
+          "id": "o0058",
+          "title": "Marigold No. 58 — Vintage Cast-Iron Sewing Machine"
+        },
+        {
+          "id": "o0088",
+          "title": "Night Mail No. 88 — Steam Locomotive Table Model"
+        }
+      ]
     }
   ],
   "items": [
@@ -160,7 +195,7 @@
         },
         "preview": "thumbs/o0001.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0001/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0001/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.8 x 0.8 x 1.2 m",
           "CC0-1.0 public domain dedication"
@@ -174,42 +209,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "55ada795bc32b7e083398bc9c1871c2eabd8bace2eb23c5f3c5409bce7c22197",
-        "total_bytes": 263117,
+        "bundle_sha256": "a0643c482b91d2c7ceb3efa1846ec96d9ed06bfd02a628bf2b0ea4cd51d4beac",
+        "total_bytes": 445227,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 4464,
-        "vertices": 4025,
-        "parts": 11,
+        "triangles": 6201,
+        "vertices": 7060,
+        "parts": 15,
         "materials": 4,
         "textures": 12,
-        "height_m": 0.974,
-        "surface_area_m2": 2.099,
-        "degenerate_triangles": 0,
-        "degenerate_ratio": 0,
-        "off_axis_area_share": 0.683,
-        "distinct_normals": 1003,
-        "total_bytes": 263117,
+        "height_m": 0.946,
+        "surface_area_m2": 2.917,
+        "degenerate_triangles": 3,
+        "degenerate_ratio": 0.00048,
+        "off_axis_area_share": 0.6004,
+        "distinct_normals": 1009,
+        "total_bytes": 445227,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.3734174072742462,
+            -0.39193692803382874,
             0,
-            -0.22200000286102295
+            -0.22540655732154846
           ],
           "max": [
-            0.2849849760532379,
-            0.9739999771118164,
-            0.22200000286102295
+            0.2918950021266937,
+            0.9459999799728394,
+            0.22540655732154846
           ],
           "extent": [
-            0.6584023833274841,
-            0.9739999771118164,
-            0.4440000057220459
+            0.6838319301605225,
+            0.9459999799728394,
+            0.4508131146430969
           ]
         },
-        "fingerprint_hash": "f4e1dfbc605fb36ccc8d405b8fb01eea2aa30e478a3b776b0fa7b9194a1db0a8"
+        "fingerprint_hash": "ab37b0da6a669d136f579c3db8c2285872de20cd3cdd6ccea7771a4744d1fdd7"
       }
     },
     {
@@ -259,7 +294,7 @@
         },
         "preview": "thumbs/o0002.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0002/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0002/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 1.4 m",
           "CC0-1.0 public domain dedication"
@@ -273,42 +308,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "c225a4ec7bf2a42b20af3690a07d040c89f37ee31e284597d041741f2db40d0a",
-        "total_bytes": 368715,
+        "bundle_sha256": "305291570ad73937bd5d46eee7703636c1fe6324f42bac186e0cf09cc9f145cc",
+        "total_bytes": 846929,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 8612,
-        "vertices": 5720,
-        "parts": 12,
-        "materials": 4,
-        "textures": 12,
-        "height_m": 0.837,
-        "surface_area_m2": 1.171,
+        "triangles": 18540,
+        "vertices": 13585,
+        "parts": 26,
+        "materials": 6,
+        "textures": 18,
+        "height_m": 0.805,
+        "surface_area_m2": 2.028,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.7457,
-        "distinct_normals": 1454,
-        "total_bytes": 368715,
+        "off_axis_area_share": 0.7208,
+        "distinct_normals": 1705,
+        "total_bytes": 846929,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.23999999463558197,
+            -0.24500000476837158,
             0,
-            -0.2439999971538782
+            -0.3160000145435333
           ],
           "max": [
-            0.4349794387817383,
-            0.8369908928871155,
-            0.24399999529123306
+            0.4350000023841858,
+            0.8050000071525574,
+            0.3160000145435333
           ],
           "extent": [
-            0.6749794334173203,
-            0.8369908928871155,
-            0.4879999924451113
+            0.6800000071525574,
+            0.8050000071525574,
+            0.6320000290870667
           ]
         },
-        "fingerprint_hash": "8878f95e22264afbbe08c64f46c891a76a79971174634527b5f965987fee8205"
+        "fingerprint_hash": "bce3c8166e6d385675a65af369c17611ffc28288b7126a628650ed94f0e54e5a"
       }
     },
     {
@@ -358,7 +393,7 @@
         },
         "preview": "thumbs/o0003.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0003/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0003/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1.2 m",
           "CC0-1.0 public domain dedication"
@@ -372,42 +407,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "634952a652e5fc3d7cb09c64b6d76bd535310ab5649b3330b51506a930b33d51",
-        "total_bytes": 323062,
+        "bundle_sha256": "1e9615b027743546194957f3bd5dfdbdde50796a4b6295aa4bcf2daf19246e63",
+        "total_bytes": 1263743,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 7052,
-        "vertices": 5351,
-        "parts": 16,
-        "materials": 4,
-        "textures": 12,
-        "height_m": 0.78,
-        "surface_area_m2": 3.935,
+        "triangles": 19122,
+        "vertices": 21682,
+        "parts": 31,
+        "materials": 8,
+        "textures": 24,
+        "height_m": 0.794,
+        "surface_area_m2": 7.104,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.451,
-        "distinct_normals": 1148,
-        "total_bytes": 323062,
+        "off_axis_area_share": 0.1603,
+        "distinct_normals": 1164,
+        "total_bytes": 1263743,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.23999999463558197,
+            -0.2019999921321869,
             0,
-            -0.29500001878453463
+            -0.29200002551078796
           ],
           "max": [
-            0.2625999916344881,
-            0.7799999713897705,
-            0.2950000176827918
+            0.26259806752204895,
+            0.7944999933242798,
+            0.34300002455711365
           ],
           "extent": [
-            0.5025999862700701,
-            0.7799999713897705,
-            0.5900000364673265
+            0.46459805965423584,
+            0.7944999933242798,
+            0.6350000500679016
           ]
         },
-        "fingerprint_hash": "3dfe7c8261f5b301b0bc066d59dec4a98026c1e66ee2633bf7192444b0006db5"
+        "fingerprint_hash": "a59307ff0ef3eadeb517b7225d9df8c8c73263388ecb78a08e27cd8d00e1b008"
       }
     },
     {
@@ -457,7 +492,7 @@
         },
         "preview": "thumbs/o0004.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0004/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0004/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.4 x 1.4 x 1.8 m",
           "CC0-1.0 public domain dedication"
@@ -471,42 +506,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "35d7d730ba72f4a359c86b063e1aa3a32add759c6a3f85b7bffeea93bd9ef790",
-        "total_bytes": 404997,
+        "bundle_sha256": "1f7aefcbd95e40dfb611227f623f902971beea8ce41fe162c5815f6e4be0b1c5",
+        "total_bytes": 852453,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 9396,
-        "vertices": 6604,
+        "triangles": 17144,
+        "vertices": 13831,
         "parts": 17,
-        "materials": 4,
-        "textures": 12,
-        "height_m": 1.429,
-        "surface_area_m2": 3.03,
+        "materials": 5,
+        "textures": 15,
+        "height_m": 1.448,
+        "surface_area_m2": 2.585,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.578,
-        "distinct_normals": 1489,
-        "total_bytes": 404997,
+        "off_axis_area_share": 0.869,
+        "distinct_normals": 1509,
+        "total_bytes": 852453,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.3700000047683716,
+            -0.37299999594688416,
             0,
-            -0.3700000047683716
+            -0.37299999594688416
           ],
           "max": [
-            0.3700000047683716,
-            1.4290000246837735,
-            0.3700000047683716
+            0.37299999594688416,
+            1.4477215586230159,
+            0.37299999594688416
           ],
           "extent": [
-            0.7400000095367432,
-            1.4290000246837735,
-            0.7400000095367432
+            0.7459999918937683,
+            1.4477215586230159,
+            0.7459999918937683
           ]
         },
-        "fingerprint_hash": "54191d7807751378ab25d2bb194d2bebcac276fbdd87fd88b716b9b7b06395f9"
+        "fingerprint_hash": "0744b4b95db3b0a73ae1abb23e0612cc7a8b1a5b86de687bee8e5e92cafa1512"
       }
     },
     {
@@ -556,7 +591,7 @@
         },
         "preview": "thumbs/o0005.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0005/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0005/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.2 x 1.2 x 1.5 m",
           "CC0-1.0 public domain dedication"
@@ -570,42 +605,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "390abde5cc9acbfc35f6cf73418332f7c47d4036571a35e978bb91164b36e7b1",
-        "total_bytes": 348794,
+        "bundle_sha256": "11cd7449c49d2cf6c552a4c23c40f14ca6e1c5b4a6749cc52e660d91f26dba48",
+        "total_bytes": 1573581,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 7972,
-        "vertices": 5392,
-        "parts": 19,
-        "materials": 5,
-        "textures": 15,
-        "height_m": 1.24,
-        "surface_area_m2": 5.077,
+        "triangles": 21126,
+        "vertices": 29136,
+        "parts": 32,
+        "materials": 8,
+        "textures": 24,
+        "height_m": 1.195,
+        "surface_area_m2": 7.546,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.7594,
-        "distinct_normals": 1195,
-        "total_bytes": 348794,
+        "off_axis_area_share": 0.8112,
+        "distinct_normals": 1689,
+        "total_bytes": 1573581,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.5299999117851257,
+            -0.5611185431480408,
             0,
-            -0.44999998807907104
+            -0.4580000042915344
           ],
           "max": [
-            0.5399999469518661,
-            1.2399999871850014,
-            0.44999998807907104
+            0.574770450592041,
+            1.1945523023605347,
+            0.4580000042915344
           ],
           "extent": [
-            1.0699998587369919,
-            1.2399999871850014,
-            0.8999999761581421
+            1.1358889937400818,
+            1.1945523023605347,
+            0.9160000085830688
           ]
         },
-        "fingerprint_hash": "ddb58694278485928c798a48372e4b6f90062f1fee5f3c0e7c7e12a23ca193a4"
+        "fingerprint_hash": "d062c25d627ddc36525df4c636ff4b1f0412daf4eac9e7e4ee36a4661fbdc576"
       }
     },
     {
@@ -655,7 +690,7 @@
         },
         "preview": "thumbs/o0006.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0006/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0006/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.8 x 0.8 x 1.2 m",
           "CC0-1.0 public domain dedication"
@@ -669,42 +704,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "ff397b0dfc0fb2f28f0ee1257768706269df4e513f249342df298b4d0ff5fa08",
-        "total_bytes": 198516,
+        "bundle_sha256": "98c888e91d70643fffd569886fd9fdc17a7d03636060013d12b4655f10c97d1d",
+        "total_bytes": 405381,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 3244,
-        "vertices": 2907,
-        "parts": 13,
-        "materials": 4,
-        "textures": 12,
-        "height_m": 0.93,
-        "surface_area_m2": 2.226,
+        "triangles": 5142,
+        "vertices": 4757,
+        "parts": 18,
+        "materials": 6,
+        "textures": 18,
+        "height_m": 0.99,
+        "surface_area_m2": 2.897,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.5576,
-        "distinct_normals": 503,
-        "total_bytes": 198516,
+        "off_axis_area_share": 0.6253,
+        "distinct_normals": 854,
+        "total_bytes": 405381,
         "file_count": 3,
         "bounds": {
           "min": [
             -0.2199999988079071,
             0,
-            -0.27499998547136784
+            -0.27179422974586487
           ],
           "max": [
-            0.2199999988079071,
-            0.9300000071525574,
+            0.2721085548400879,
+            0.9902227520942688,
             0.2199999988079071
           ],
           "extent": [
-            0.4399999976158142,
-            0.9300000071525574,
-            0.49499998427927494
+            0.492108553647995,
+            0.9902227520942688,
+            0.491794228553772
           ]
         },
-        "fingerprint_hash": "071ae041411c376f0cdb6fc7438538fb0501b2561dc728aed0e8c494f5c9278e"
+        "fingerprint_hash": "ca3c35bdfee32bb795a724e2cea38fdf17bcf0f2a973c49541d557bf83b557fa"
       }
     },
     {
@@ -754,7 +789,7 @@
         },
         "preview": "thumbs/slot-o0007.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0007/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0007/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 1 m",
           "CC0-1.0 public domain dedication"
@@ -768,42 +803,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "f1098317612eb576eba146f34134e7416688d3125278e75b3640fed2afbb0845",
-        "total_bytes": 349225,
+        "bundle_sha256": "7c2f4c62f62eaaf6c8d40da63c197185defafbce1f01730d42c0f122eb5c2464",
+        "total_bytes": 442681,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 6392,
-        "vertices": 5169,
-        "parts": 17,
+        "triangles": 7896,
+        "vertices": 6318,
+        "parts": 18,
         "materials": 5,
         "textures": 15,
         "height_m": 0.554,
-        "surface_area_m2": 3.543,
+        "surface_area_m2": 3.714,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.5753,
-        "distinct_normals": 1170,
-        "total_bytes": 349225,
+        "off_axis_area_share": 0.5928,
+        "distinct_normals": 1271,
+        "total_bytes": 442681,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.4560000002384186,
+            -0.4615738093852997,
             0,
-            -0.3540000021457672
+            -0.35600000619888306
           ],
           "max": [
-            0.4560000002384186,
+            0.4615738093852997,
             0.5540000200271606,
-            0.3540000021457672
+            0.35600000619888306
           ],
           "extent": [
-            0.9120000004768372,
+            0.9231476187705994,
             0.5540000200271606,
-            0.7080000042915344
+            0.7120000123977661
           ]
         },
-        "fingerprint_hash": "d86afe708c54fcf2d5732c5cfeb0249403b13fcb80fa6b4eaaea12956cdd414a"
+        "fingerprint_hash": "92a31a4f8a44943beb60b312d763d68e0ed47c39c7643be05b5192aaa7bbd1a8"
       }
     },
     {
@@ -853,7 +888,7 @@
         },
         "preview": "thumbs/slot-o0008.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0008/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0008/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -867,27 +902,27 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "ff9579c5fcb08c527d8e8cd76f5aea9bd22c9592aed38d10cc71fe0b899406ae",
-        "total_bytes": 308799,
+        "bundle_sha256": "5a3227906677f290ff305fef3302f9d11893e5690bdc930bdfcd531e304f9139",
+        "total_bytes": 424917,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 5080,
-        "vertices": 4341,
-        "parts": 20,
+        "triangles": 7341,
+        "vertices": 5584,
+        "parts": 24,
         "materials": 5,
         "textures": 15,
         "height_m": 0.683,
-        "surface_area_m2": 2.075,
+        "surface_area_m2": 2.142,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.5389,
-        "distinct_normals": 1144,
-        "total_bytes": 308799,
+        "off_axis_area_share": 0.5454,
+        "distinct_normals": 1334,
+        "total_bytes": 424917,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.41755473613739014,
+            -0.4267354905605316,
             0,
             -0.2280000001192093
           ],
@@ -897,12 +932,12 @@
             0.2280000001192093
           ],
           "extent": [
-            0.8796253878626747,
+            0.8888061422858162,
             0.6830000281333923,
             0.4560000002384186
           ]
         },
-        "fingerprint_hash": "750c4ddf298808ffecab495e460b73256642d2451ca0cfd270903016bb259552"
+        "fingerprint_hash": "47adc1658dff76240e9f7586046cee3cbd9b7ad64226dc4ca565878b63cc961c"
       }
     },
     {
@@ -952,7 +987,7 @@
         },
         "preview": "thumbs/slot-o0009.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0009/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0009/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -966,42 +1001,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "6bf4ff072803ed2ca6ee58600d0f0f05631acaa60794ca1b35b627d6f68a5ce4",
-        "total_bytes": 299051,
+        "bundle_sha256": "df084ecbc9ef020059a832f21b8b4de890c930afb9fac060530f3629b73e9e1c",
+        "total_bytes": 499889,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 4784,
-        "vertices": 4126,
-        "parts": 18,
-        "materials": 5,
-        "textures": 15,
-        "height_m": 0.664,
-        "surface_area_m2": 1.515,
+        "triangles": 7520,
+        "vertices": 5310,
+        "parts": 20,
+        "materials": 6,
+        "textures": 18,
+        "height_m": 0.696,
+        "surface_area_m2": 1.576,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.6913,
-        "distinct_normals": 1088,
-        "total_bytes": 299051,
+        "off_axis_area_share": 0.6789,
+        "distinct_normals": 1286,
+        "total_bytes": 499889,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.26499998569488525,
+            -0.2680000066757202,
             0,
-            -0.26499998569488525
+            -0.2675465941429138
           ],
           "max": [
-            0.45033934712409973,
-            0.6639999747276306,
-            0.26499998569488525
+            0.4515165090560913,
+            0.6956489682197571,
+            0.2675465941429138
           ],
           "extent": [
-            0.715339332818985,
-            0.6639999747276306,
-            0.5299999713897705
+            0.7195165157318115,
+            0.6956489682197571,
+            0.5350931882858276
           ]
         },
-        "fingerprint_hash": "af38323d4d490af71472878d6b83fbd962a6d14346ecbf594b20344251978865"
+        "fingerprint_hash": "2cdf3e15865192c0791d1484a65cb2a06a8bb5439cce65bf304ce8b5a9809ad2"
       }
     },
     {
@@ -1051,7 +1086,7 @@
         },
         "preview": "thumbs/slot-o0010.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0010/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0010/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.6 x 0.6 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -1065,42 +1100,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "58bb3e5c5782655518c526e79f149264e2aee59898263a034394164a1d53268d",
-        "total_bytes": 266015,
+        "bundle_sha256": "3640da91d0f18ab850f893e73aa826577aaae5c17380516c9b0e7fb9f4bd3d9c",
+        "total_bytes": 424392,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 6256,
-        "vertices": 4244,
-        "parts": 7,
-        "materials": 3,
-        "textures": 9,
-        "height_m": 1.022,
-        "surface_area_m2": 1.253,
+        "triangles": 7924,
+        "vertices": 5807,
+        "parts": 13,
+        "materials": 4,
+        "textures": 12,
+        "height_m": 1.025,
+        "surface_area_m2": 1.488,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.605,
-        "distinct_normals": 1306,
-        "total_bytes": 266015,
+        "off_axis_area_share": 0.6215,
+        "distinct_normals": 1370,
+        "total_bytes": 424392,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.16200000047683716,
+            -0.1648000031709671,
             0,
-            -0.16200000047683716
+            -0.16409699618816376
           ],
           "max": [
-            0.16200000047683716,
-            1.0219999551773071,
-            0.16200000047683716
+            0.1648000031709671,
+            1.024999976158142,
+            0.16409699618816376
           ],
           "extent": [
-            0.3240000009536743,
-            1.0219999551773071,
-            0.3240000009536743
+            0.3296000063419342,
+            1.024999976158142,
+            0.3281939923763275
           ]
         },
-        "fingerprint_hash": "395977c4af7c1c6c7c369914e675c551dd5ded2aefdcc78714cd1453e803ce7b"
+        "fingerprint_hash": "9da9b9f5ac4a66c4fd40331c8b691ddf03b1a8c43664d2223bbda5815f489f28"
       }
     },
     {
@@ -1150,7 +1185,7 @@
         },
         "preview": "thumbs/slot-o0011.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0011/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0011/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.2 x 0.8 x 0.9 m",
           "CC0-1.0 public domain dedication"
@@ -1164,42 +1199,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "78bfb2eecf20ea62512ce15cd076f633349c5cf2433dbd274892b9a6c35abad4",
-        "total_bytes": 240605,
+        "bundle_sha256": "d31f86c4d13b498324da3627f0f1d02675f44c55dcc31e75befb8312fc62cb91",
+        "total_bytes": 347025,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 4996,
-        "vertices": 3871,
-        "parts": 11,
+        "triangles": 6848,
+        "vertices": 4828,
+        "parts": 14,
         "materials": 3,
         "textures": 9,
-        "height_m": 0.555,
-        "surface_area_m2": 2.327,
+        "height_m": 0.554,
+        "surface_area_m2": 2.481,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.5991,
-        "distinct_normals": 1051,
-        "total_bytes": 240605,
+        "off_axis_area_share": 0.6076,
+        "distinct_normals": 1363,
+        "total_bytes": 347025,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.5299999713897705,
+            -0.49699997901916504,
             0,
-            -0.28200000524520874
+            -0.28299999237060547
           ],
           "max": [
-            0.4620000123977661,
-            0.5550860166549683,
-            0.28200000524520874
+            0.4860000014305115,
+            0.5544000267982483,
+            0.28299999237060547
           ],
           "extent": [
-            0.9919999837875366,
-            0.5550860166549683,
-            0.5640000104904175
+            0.9829999804496765,
+            0.5544000267982483,
+            0.5659999847412109
           ]
         },
-        "fingerprint_hash": "c20a981b633e50aa96ac3aa2b31d6904fd0b20152f55c040c80774dea441107b"
+        "fingerprint_hash": "9a82990581a1b71df0d063cf1f5419e3050fe0d6d0a6c6b716f9b136e55bdcb4"
       }
     },
     {
@@ -1249,7 +1284,7 @@
         },
         "preview": "thumbs/slot-o0012.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0012/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0012/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.8 x 0.8 x 1.2 m",
           "CC0-1.0 public domain dedication"
@@ -1263,42 +1298,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "294df226e307d86cc48633bec95293d3d3a4eb02bf2499bba7950a520e6a920b",
-        "total_bytes": 223556,
+        "bundle_sha256": "fa070c39a2e0d7ef37e74f25c9b0bf8cedd59343896d98c8148e9613905735c4",
+        "total_bytes": 402158,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 3996,
-        "vertices": 3414,
-        "parts": 13,
-        "materials": 4,
-        "textures": 12,
+        "triangles": 6532,
+        "vertices": 5586,
+        "parts": 18,
+        "materials": 6,
+        "textures": 18,
         "height_m": 1.122,
-        "surface_area_m2": 3.823,
+        "surface_area_m2": 4.364,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.6983,
-        "distinct_normals": 751,
-        "total_bytes": 223556,
+        "off_axis_area_share": 0.6452,
+        "distinct_normals": 1092,
+        "total_bytes": 402158,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.37491846084594727,
+            -0.3854411542415619,
             0,
             -0.21400000154972076
           ],
           "max": [
-            0.21400000154972076,
+            0.2549999952316284,
             1.121999979019165,
             0.21400000154972076
           ],
           "extent": [
-            0.588918462395668,
+            0.6404411494731903,
             1.121999979019165,
             0.42800000309944153
           ]
         },
-        "fingerprint_hash": "44b2a379c3fd0be85a841e601e4be155b893b427f911b4fb2217c9d8ab247b72"
+        "fingerprint_hash": "2245c5c2aa7fd65bb7510bb865aa04c7a84bce416d8bc14fd55bb6a0fab63231"
       }
     },
     {
@@ -1348,7 +1383,7 @@
         },
         "preview": "thumbs/slot-o0013.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0013/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0013/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 0.9 m",
           "CC0-1.0 public domain dedication"
@@ -1362,23 +1397,23 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "4d7471ab8f8825393d9f067c68bdc1e59d8f395f13c2bf9dc8dc4001eb9c62af",
-        "total_bytes": 169135,
+        "bundle_sha256": "008cad04f76afa71e64f3bc0ff4cfa191ae8d3e0d1173a1d2c70d73c9d133e40",
+        "total_bytes": 322131,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 3368,
-        "vertices": 2558,
-        "parts": 5,
-        "materials": 3,
-        "textures": 9,
-        "height_m": 0.741,
-        "surface_area_m2": 3.958,
+        "triangles": 6488,
+        "vertices": 4123,
+        "parts": 7,
+        "materials": 4,
+        "textures": 12,
+        "height_m": 0.679,
+        "surface_area_m2": 2.822,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.8044,
-        "distinct_normals": 879,
-        "total_bytes": 169135,
+        "off_axis_area_share": 0.7403,
+        "distinct_normals": 1306,
+        "total_bytes": 322131,
         "file_count": 3,
         "bounds": {
           "min": [
@@ -1387,17 +1422,17 @@
             -0.36500000953674316
           ],
           "max": [
-            0.36500000953674316,
-            0.7408528923988342,
+            0.41380056738853455,
+            0.6790885925292969,
             0.36500000953674316
           ],
           "extent": [
-            0.7300000190734863,
-            0.7408528923988342,
+            0.7788005769252777,
+            0.6790885925292969,
             0.7300000190734863
           ]
         },
-        "fingerprint_hash": "33c4c96f69d69f13a8235a658b98e49eda3f68bba2096accf828d4fc4ad32155"
+        "fingerprint_hash": "c34272993451a19b62d3ddcfb56f119e459cd6ef56321ded65a3ffe6a1eb88b3"
       }
     },
     {
@@ -1447,7 +1482,7 @@
         },
         "preview": "thumbs/slot-o0014.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0014/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0014/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.8 x 0.8 x 0.8 m",
           "CC0-1.0 public domain dedication"
@@ -1461,42 +1496,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "b9252719d560c80c012e30ad3dfe82fee4099dabb39e7f64085cdbad9032c9bd",
-        "total_bytes": 215302,
+        "bundle_sha256": "6c3a4a9a0fca5077e493582f1b43d6eb5b8daed041698c4a1bf3fb7fcbebd973",
+        "total_bytes": 495164,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 4128,
-        "vertices": 3362,
-        "parts": 12,
+        "triangles": 7528,
+        "vertices": 8390,
+        "parts": 13,
         "materials": 3,
         "textures": 9,
-        "height_m": 0.61,
-        "surface_area_m2": 2.399,
+        "height_m": 0.565,
+        "surface_area_m2": 2.449,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.65,
-        "distinct_normals": 1089,
-        "total_bytes": 215302,
+        "off_axis_area_share": 0.7051,
+        "distinct_normals": 1310,
+        "total_bytes": 495164,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.3769870102405548,
+            -0.3837270140647888,
             0,
             -0.2879999876022339
           ],
           "max": [
-            0.3328005373477936,
-            0.6100000143051147,
+            0.3404410481452942,
+            0.5649999976158142,
             0.2879999876022339
           ],
           "extent": [
-            0.7097875475883484,
-            0.6100000143051147,
+            0.724168062210083,
+            0.5649999976158142,
             0.5759999752044678
           ]
         },
-        "fingerprint_hash": "b5025c119fe1ee9b8ab65d9db39cb21948acfcff867aa23765b118911c9341f7"
+        "fingerprint_hash": "7d026408e64e341815a24a6942fed3c79fbde75e371556523af4d0efe2f82706"
       }
     },
     {
@@ -1546,7 +1581,7 @@
         },
         "preview": "thumbs/slot-o0015.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0015/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0015/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 0.8 m",
           "CC0-1.0 public domain dedication"
@@ -1560,23 +1595,23 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "f79e0d19a1b5a6847fabb3d88bc8b9e4b2fdced7d2fd3bb83c7a95d8a48d554f",
-        "total_bytes": 169094,
+        "bundle_sha256": "005ad700d8bd2744fe3561fbf835ae71f641360fd2571ca821a24e970443580c",
+        "total_bytes": 525452,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 2928,
-        "vertices": 2338,
-        "parts": 6,
-        "materials": 5,
-        "textures": 15,
-        "height_m": 0.408,
-        "surface_area_m2": 2.826,
+        "triangles": 7656,
+        "vertices": 5323,
+        "parts": 10,
+        "materials": 8,
+        "textures": 24,
+        "height_m": 0.409,
+        "surface_area_m2": 3.389,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.6383,
-        "distinct_normals": 663,
-        "total_bytes": 169094,
+        "off_axis_area_share": 0.6959,
+        "distinct_normals": 1580,
+        "total_bytes": 525452,
         "file_count": 3,
         "bounds": {
           "min": [
@@ -1586,16 +1621,16 @@
           ],
           "max": [
             0.38999998569488525,
-            0.4079994261264801,
+            0.409199982881546,
             0.38999998569488525
           ],
           "extent": [
             0.810635894536972,
-            0.4079994261264801,
+            0.409199982881546,
             0.7799999713897705
           ]
         },
-        "fingerprint_hash": "df75d1773cdd2297ebe84f8d9b5bf94bb95b69704e90a1e30bdb5e25c066ef70"
+        "fingerprint_hash": "43b941b63c8a14fd298911c3f70e82c828c076542f09e09f41040ab6cd8743e0"
       }
     },
     {
@@ -1645,7 +1680,7 @@
         },
         "preview": "thumbs/slot-o0016.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0016/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0016/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.8 x 0.8 x 1 m",
           "CC0-1.0 public domain dedication"
@@ -1659,42 +1694,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "76c351075dbced4b3ec4d9a1b3b2915028f2a9e01ff11ff66eeb566b87d38252",
-        "total_bytes": 203490,
+        "bundle_sha256": "505aa238ebeaa6d81922e52af0e54199a6daa1e5a29e435626fb14520bf16707",
+        "total_bytes": 436881,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 3960,
-        "vertices": 2985,
-        "parts": 8,
-        "materials": 4,
-        "textures": 12,
-        "height_m": 0.866,
-        "surface_area_m2": 2.692,
+        "triangles": 7464,
+        "vertices": 5268,
+        "parts": 13,
+        "materials": 6,
+        "textures": 18,
+        "height_m": 0.648,
+        "surface_area_m2": 3.012,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.6383,
-        "distinct_normals": 978,
-        "total_bytes": 203490,
+        "off_axis_area_share": 0.6328,
+        "distinct_normals": 1408,
+        "total_bytes": 436881,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.28199999406933784,
+            -0.38693224638700485,
             0,
             -0.20091789960861206
           ],
           "max": [
-            0.37199999392032623,
-            0.8658543508499861,
-            0.2719999998807907
+            0.39100000262260437,
+            0.6478022933006287,
+            0.2766308933496475
           ],
           "extent": [
-            0.6539999879896641,
-            0.8658543508499861,
-            0.47291789948940277
+            0.7779322490096092,
+            0.6478022933006287,
+            0.4775487929582596
           ]
         },
-        "fingerprint_hash": "58e83fd1e584a6ce9e5fb5e22b44fb134354e771f1b542c9de9cbfaeee5245aa"
+        "fingerprint_hash": "662c6bab2e9238becdca9e8d40ce3d56dffbeb2f3a8ac6efe963d27e7df89a78"
       }
     },
     {
@@ -1744,7 +1779,7 @@
         },
         "preview": "thumbs/slot-o0017.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0017/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0017/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.2 x 1.2 x 1.4 m",
           "CC0-1.0 public domain dedication"
@@ -1758,42 +1793,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "520bd9b38e5157e30727b4b0395bd100f1e2e2cc17bae976e5820fc6dbd66bc0",
-        "total_bytes": 560715,
+        "bundle_sha256": "60fd6763ad2432a85f9dbb7f1a5b7085bd51e489609c115154b6ff3f24a0a3e1",
+        "total_bytes": 1228102,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 8120,
-        "vertices": 8320,
-        "parts": 73,
+        "triangles": 23596,
+        "vertices": 19201,
+        "parts": 87,
         "materials": 7,
         "textures": 21,
-        "height_m": 0.962,
-        "surface_area_m2": 3.205,
+        "height_m": 0.961,
+        "surface_area_m2": 3.628,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.5076,
-        "distinct_normals": 1146,
-        "total_bytes": 560715,
+        "off_axis_area_share": 0.5338,
+        "distinct_normals": 1655,
+        "total_bytes": 1228102,
         "file_count": 3,
         "bounds": {
           "min": [
             -0.38759375189354356,
             0,
-            -0.22871540593708364
+            -0.22988395125842487
           ],
           "max": [
             0.544852253162579,
-            0.9620146226565643,
+            0.9611314114239421,
             0.22300000488758087
           ],
           "extent": [
             0.9324460050561225,
-            0.9620146226565643,
-            0.4517154108246645
+            0.9611314114239421,
+            0.45288395614600574
           ]
         },
-        "fingerprint_hash": "e596dd905eafad393b6641ab1009fa8588b99351de221142fe601ad6a39e4501"
+        "fingerprint_hash": "237650cb16c64471e5de7454bbdb69157683fa8f602068eca3ee0e6b9b4b6745"
       }
     },
     {
@@ -1843,7 +1878,7 @@
         },
         "preview": "thumbs/slot-o0018.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0018/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0018/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.3 x 1 x 1.3 m",
           "CC0-1.0 public domain dedication"
@@ -1857,42 +1892,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "a73cec81c76eb9fa52237a3963257076c02d701f8f09eae3571383283ada73dc",
-        "total_bytes": 334912,
+        "bundle_sha256": "bfd997b9648e2253d3c277067968d739ef5778333512ad6e689a8523e4b6d382",
+        "total_bytes": 993554,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 6564,
-        "vertices": 5388,
-        "parts": 22,
-        "materials": 4,
-        "textures": 12,
-        "height_m": 1.008,
-        "surface_area_m2": 5.505,
+        "triangles": 19780,
+        "vertices": 16364,
+        "parts": 36,
+        "materials": 5,
+        "textures": 15,
+        "height_m": 1.132,
+        "surface_area_m2": 6.386,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.8055,
-        "distinct_normals": 1471,
-        "total_bytes": 334912,
+        "off_axis_area_share": 0.7389,
+        "distinct_normals": 1958,
+        "total_bytes": 993554,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.4406000077724457,
+            -0.4849460348824829,
             0,
-            -0.40697649121284485
+            -0.40273791551589966
           ],
           "max": [
-            0.4740000069141388,
-            1.0084999799728394,
-            0.3140000104904175
+            0.47749999165534973,
+            1.132030342603957,
+            0.3174999952316284
           ],
           "extent": [
-            0.9146000146865845,
-            1.0084999799728394,
-            0.7209765017032623
+            0.9624460265378326,
+            1.132030342603957,
+            0.7202379107475281
           ]
         },
-        "fingerprint_hash": "6839b495c788b9f30d0975545cf7ea5362a0f8ee6fe9e23f80538e515e7064e6"
+        "fingerprint_hash": "a5bfb6b0e769e4ff86d1871af9c98a54f0bf2647b0aa2ef1a2c02220d7cc0fd5"
       }
     },
     {
@@ -1942,7 +1977,7 @@
         },
         "preview": "thumbs/slot-o0019.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0019/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0019/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 1.3 m",
           "CC0-1.0 public domain dedication"
@@ -1956,42 +1991,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "671ea8317922f6f55441d791bc21f5c664a74c81068c0fb7a6c8ed97ca95944e",
-        "total_bytes": 327706,
+        "bundle_sha256": "27538ad706af103497d94dc2669e41f5e9fd70838624e0220702f99bd5f5d07e",
+        "total_bytes": 544368,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 4464,
-        "vertices": 5792,
-        "parts": 12,
-        "materials": 4,
-        "textures": 12,
-        "height_m": 1.181,
-        "surface_area_m2": 4.936,
+        "triangles": 7724,
+        "vertices": 8446,
+        "parts": 18,
+        "materials": 6,
+        "textures": 18,
+        "height_m": 1.174,
+        "surface_area_m2": 4.495,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.9479,
-        "distinct_normals": 1159,
-        "total_bytes": 327706,
+        "off_axis_area_share": 0.9453,
+        "distinct_normals": 1670,
+        "total_bytes": 544368,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.38600000739097595,
+            -0.3930000066757202,
             0,
-            -0.38600000739097595
+            -0.3930000066757202
           ],
           "max": [
-            0.38600000739097595,
-            1.181334768421948,
-            0.38600000739097595
+            0.3930000066757202,
+            1.1740000247955322,
+            0.3930000066757202
           ],
           "extent": [
-            0.7720000147819519,
-            1.181334768421948,
-            0.7720000147819519
+            0.7860000133514404,
+            1.1740000247955322,
+            0.7860000133514404
           ]
         },
-        "fingerprint_hash": "6e29bf233835eaf6f3bd2b868b1446627f8a08d5513feb511697c16f1519448e"
+        "fingerprint_hash": "c70c887e520959ef7fbeb8290f5a6b8b5d29ea1a7bcc1dfcf3c7b4a06e7a4b0e"
       }
     },
     {
@@ -2041,7 +2076,7 @@
         },
         "preview": "thumbs/slot-o0020.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0020/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0020/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1.4 m",
           "CC0-1.0 public domain dedication"
@@ -2055,42 +2090,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "f05f628961e6578ddd908ac2c5785df0e30b99cb9f7af3838145264e31e4b8f3",
-        "total_bytes": 277447,
+        "bundle_sha256": "3ab71308ac48b6cd6f5c86bae34e6380ff054391610028208bc64069436b3cdf",
+        "total_bytes": 473400,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 5512,
-        "vertices": 4309,
-        "parts": 14,
-        "materials": 4,
-        "textures": 12,
-        "height_m": 1.264,
-        "surface_area_m2": 2.425,
+        "triangles": 7812,
+        "vertices": 7323,
+        "parts": 17,
+        "materials": 5,
+        "textures": 15,
+        "height_m": 1.262,
+        "surface_area_m2": 3.078,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.7643,
-        "distinct_normals": 1294,
-        "total_bytes": 277447,
+        "off_axis_area_share": 0.7144,
+        "distinct_normals": 1406,
+        "total_bytes": 473400,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.2980000078678131,
+            -0.3019999861717224,
             0,
-            -0.257999986410141
+            -0.2630000114440918
           ],
           "max": [
-            0.2980000078678131,
-            1.2637242078781128,
-            0.257999986410141
+            0.3019999861717224,
+            1.2617000341415405,
+            0.2630000114440918
           ],
           "extent": [
-            0.5960000157356262,
-            1.2637242078781128,
-            0.515999972820282
+            0.6039999723434448,
+            1.2617000341415405,
+            0.5260000228881836
           ]
         },
-        "fingerprint_hash": "9f1bd12c826acc40a625ce7464b0c9e07cf92f5b60a649510d4836917c0fa4d8"
+        "fingerprint_hash": "f7b8f1547a4204dfeb2697ab1eff536b636361f4f421e4320ea3aa53b52060f8"
       }
     },
     {
@@ -2140,7 +2175,7 @@
         },
         "preview": "thumbs/slot-o0021.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0021/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0021/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1 m",
           "CC0-1.0 public domain dedication"
@@ -2154,42 +2189,42 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "3ee2d73b1a096a4fab77551526a80975a6eaa6ae6556739ea8c0da53be0d8460",
-        "total_bytes": 204125,
+        "bundle_sha256": "36b5b613e41d45217346ca3742ba08a0d309a487b13ddb6f51aec8795273154f",
+        "total_bytes": 380253,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 4008,
-        "vertices": 3012,
-        "parts": 8,
-        "materials": 4,
-        "textures": 12,
-        "height_m": 0.88,
-        "surface_area_m2": 1.365,
+        "triangles": 7190,
+        "vertices": 5067,
+        "parts": 11,
+        "materials": 6,
+        "textures": 18,
+        "height_m": 0.886,
+        "surface_area_m2": 1.518,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.7728,
-        "distinct_normals": 1172,
-        "total_bytes": 204125,
+        "off_axis_area_share": 0.7803,
+        "distinct_normals": 1248,
+        "total_bytes": 380253,
         "file_count": 3,
         "bounds": {
           "min": [
-            -0.41544273495674133,
+            -0.4225621223449707,
             0,
             -0.30799999833106995
           ],
           "max": [
             0.30799999833106995,
-            0.8795999735593796,
+            0.8859999775886536,
             0.30799999833106995
           ],
           "extent": [
-            0.7234427332878113,
-            0.8795999735593796,
+            0.7305621206760406,
+            0.8859999775886536,
             0.6159999966621399
           ]
         },
-        "fingerprint_hash": "9ae8bef911e584d4344a34fdaa169652d7ec0ca2238bcf2c3000d634186d59c5"
+        "fingerprint_hash": "51f28ac0081aceb0a870278edc8ad6bea614a8ed53c5343356521e47932426f2"
       }
     },
     {
@@ -2239,7 +2274,7 @@
         },
         "preview": "thumbs/slot-o0022.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0022/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0022/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.4 x 1 x 1.8 m",
           "CC0-1.0 public domain dedication"
@@ -2295,7 +2330,7 @@
         },
         "preview": "thumbs/slot-o0023.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0023/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0023/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.4 x 1.4 x 2.4 m",
           "CC0-1.0 public domain dedication"
@@ -2351,7 +2386,7 @@
         },
         "preview": "thumbs/slot-o0024.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0024/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0024/part.gltf + part.json (<= 8 MiB total)",
           "12000–55000 triangles, >= 4 PBR materials",
           "Grounded at Y = 0 inside 2 x 2 x 1.8 m",
           "CC0-1.0 public domain dedication"
@@ -2367,8 +2402,8 @@
       "category": "tech",
       "tier": "starter",
       "points": 1,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~studio-vet-beta",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -2395,7 +2430,7 @@
           0.4
         ]
       },
-      "preview": "thumbs/slot-o0025.svg",
+      "preview": "shots/parts/o0025.jpg",
       "detail": {
         "summary": "Rounded retro-modern desk flip clock with recessed split-flap numeral tiles, side setting wheel, and angled aluminum stand.",
         "tier": "starter",
@@ -2407,14 +2442,57 @@
         },
         "preview": "thumbs/slot-o0025.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0025/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0025/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.1 x 0.8 x 0.9 m",
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0025/part.gltf",
+        "metaUrl": "parts/o0025/part.json",
+        "title": "Mechanical Split-Flap Desk Clock",
+        "note": "Oiled walnut capsule clock with brushed aluminium fascia, recessed split-flap numerals reading 10:08 on a shared hinge axle, knurled side setting wheel, and a bent-sheet cantilever stand on rubber feet.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "27f78d7894d4a974fe720f2aea9e340c4c8ebcc70f244c254c4a4c60d4db3a2f",
+        "total_bytes": 720735,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 7596,
+        "vertices": 9558,
+        "parts": 46,
+        "materials": 7,
+        "textures": 21,
+        "height_m": 0.217,
+        "surface_area_m2": 0.581,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.8286,
+        "distinct_normals": 815,
+        "total_bytes": 720735,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.15000000596046448,
+            0,
+            -0.08250951021909714
+          ],
+          "max": [
+            0.1665000021457672,
+            0.21701419353485107,
+            0.08250951021909714
+          ],
+          "extent": [
+            0.3165000081062317,
+            0.21701419353485107,
+            0.16501902043819427
+          ]
+        },
+        "fingerprint_hash": "3f703e89c0f7817057cfa8a93a4badcf5e904f1cc11ec86ea39f857a4497d727"
+      }
     },
     {
       "id": "o0026",
@@ -2463,7 +2541,7 @@
         },
         "preview": "thumbs/slot-o0026.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0026/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0026/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1.4 m",
           "CC0-1.0 public domain dedication"
@@ -2519,7 +2597,7 @@
         },
         "preview": "thumbs/slot-o0027.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0027/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0027/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -2535,8 +2613,8 @@
       "category": "tech",
       "tier": "starter",
       "points": 1,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~kestrel-workshop",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -2563,7 +2641,7 @@
           0.4
         ]
       },
-      "preview": "thumbs/slot-o0028.svg",
+      "preview": "shots/parts/o0028.jpg",
       "detail": {
         "summary": "Hinged brushed-brass pocket compass with open lid, graduated bezel ring, suspended diamond needle, and thumb sighting loop.",
         "tier": "starter",
@@ -2575,14 +2653,57 @@
         },
         "preview": "thumbs/slot-o0028.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0028/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0028/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.8 x 0.8 x 0.6 m",
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0028/part.gltf",
+        "metaUrl": "parts/o0028/part.json",
+        "title": "Analog Pocket Compass",
+        "note": "Hinged brushed-brass pocket compass with the lid standing open, graduated bezel with enamel ticks, dark dial with brass markers, jewel-capped pivot and suspended diamond needle, sighting wire and thumb loop.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "d760586ab1110b8147d1b83f7f1d97c74e51a8993c3c5b52bd6f81637d4c901d",
+        "total_bytes": 708333,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 7078,
+        "vertices": 7833,
+        "parts": 133,
+        "materials": 7,
+        "textures": 21,
+        "height_m": 0.584,
+        "surface_area_m2": 1.736,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.4664,
+        "distinct_normals": 879,
+        "total_bytes": 708333,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.25200000405311584,
+            0,
+            -0.38376083970069885
+          ],
+          "max": [
+            0.25200000405311584,
+            0.5843617916107178,
+            0.3474401831626892
+          ],
+          "extent": [
+            0.5040000081062317,
+            0.5843617916107178,
+            0.7312010228633881
+          ]
+        },
+        "fingerprint_hash": "116ccfee8e4c3304a14132f14e64784d76101bf22bb2a552626eb6c4a5967421"
+      }
     },
     {
       "id": "o0029",
@@ -2591,8 +2712,8 @@
       "category": "tech",
       "tier": "standard",
       "points": 3,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~loopfunder-team",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -2619,7 +2740,7 @@
           0.65
         ]
       },
-      "preview": "thumbs/slot-o0029.svg",
+      "preview": "shots/parts/o0029.jpg",
       "detail": {
         "summary": "Walnut plinth record player with strobed aluminum platter, grooved vinyl LP, S-curved counterweight tonearm, headshell, and pitch slider.",
         "tier": "standard",
@@ -2631,14 +2752,57 @@
         },
         "preview": "thumbs/slot-o0029.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0029/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0029/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.6 x 1.3 x 1 m",
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0029/part.gltf",
+        "metaUrl": "parts/o0029/part.json",
+        "title": "Tide No. 29 — Direct-Drive Vinyl Turntable",
+        "note": "A walnut deck with a five-band LP and original Tide label. The spindle, pitch scale, three strobe dot courses, cue lever, S-shaped arm and cartridge are separate details.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "363e00d179708dd6c5585a7c363d6dba782939acba9b2786ab74409f8c9b62fc",
+        "total_bytes": 1277092,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 16726,
+        "vertices": 17658,
+        "parts": 28,
+        "materials": 8,
+        "textures": 24,
+        "height_m": 0.175,
+        "surface_area_m2": 1.073,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.2643,
+        "distinct_normals": 902,
+        "total_bytes": 1277092,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.22852250933647156,
+            0,
+            -0.18895499408245087
+          ],
+          "max": [
+            0.22852250933647156,
+            0.17538900673389435,
+            0.17655181884765625
+          ],
+          "extent": [
+            0.4570450186729431,
+            0.17538900673389435,
+            0.3655068129301071
+          ]
+        },
+        "fingerprint_hash": "ef7877089f72cd919ed54b937826e4423f8cb8c32391ca24d68a7d20b3fcb2c6"
+      }
     },
     {
       "id": "o0030",
@@ -2687,7 +2851,7 @@
         },
         "preview": "thumbs/slot-o0030.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0030/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0030/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.5 x 1.5 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -2743,7 +2907,7 @@
         },
         "preview": "thumbs/slot-o0031.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0031/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0031/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.4 x 1.2 x 1.2 m",
           "CC0-1.0 public domain dedication"
@@ -2799,7 +2963,7 @@
         },
         "preview": "thumbs/slot-o0032.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0032/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0032/part.gltf + part.json (<= 8 MiB total)",
           "12000–55000 triangles, >= 4 PBR materials",
           "Grounded at Y = 0 inside 1.8 x 1.8 x 2.4 m",
           "CC0-1.0 public domain dedication"
@@ -2813,23 +2977,23 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "619e85ea4e162b404e6519e296a22ec1dfa7addd0aab46f7bec220fb1683b1df",
-        "total_bytes": 783977,
+        "bundle_sha256": "1b2b84d83008faa0d60ffe7973abc3018af9220b79a720d5cdc0d03b0cbb0998",
+        "total_bytes": 1626931,
         "turntableUrl": null
       },
       "geometry": {
-        "triangles": 12270,
-        "vertices": 13133,
-        "parts": 95,
-        "materials": 7,
-        "textures": 21,
+        "triangles": 26626,
+        "vertices": 25399,
+        "parts": 115,
+        "materials": 8,
+        "textures": 24,
         "height_m": 1.652,
-        "surface_area_m2": 3.418,
+        "surface_area_m2": 3.854,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.8034,
-        "distinct_normals": 1125,
-        "total_bytes": 783977,
+        "off_axis_area_share": 0.8063,
+        "distinct_normals": 1519,
+        "total_bytes": 1626931,
         "file_count": 3,
         "bounds": {
           "min": [
@@ -2838,17 +3002,17 @@
             -0.30235467106103897
           ],
           "max": [
-            0.7430964994178253,
-            1.652150325843874,
+            0.7441100919630818,
+            1.652350463943237,
             0.4494233503937721
           ],
           "extent": [
-            1.4011719038577093,
-            1.652150325843874,
+            1.4021854964029656,
+            1.652350463943237,
             0.7517780214548111
           ]
         },
-        "fingerprint_hash": "dff3d3191ed6f9bf556c2d760f286996128d6c2554ef8f187d2728989da7c0dd"
+        "fingerprint_hash": "b1f6dcf6475ed4149e8250fa1ec9f200811867eec57b33711c2bc987245fe7b1"
       }
     },
     {
@@ -2898,7 +3062,7 @@
         },
         "preview": "thumbs/slot-o0033.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0033/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0033/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 1.2 m",
           "CC0-1.0 public domain dedication"
@@ -2954,7 +3118,7 @@
         },
         "preview": "thumbs/slot-o0034.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0034/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0034/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.5 x 1.6 x 1.8 m",
           "CC0-1.0 public domain dedication"
@@ -3010,7 +3174,7 @@
         },
         "preview": "thumbs/slot-o0035.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0035/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0035/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.3 x 1.1 x 1.2 m",
           "CC0-1.0 public domain dedication"
@@ -3066,7 +3230,7 @@
         },
         "preview": "thumbs/slot-o0036.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0036/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0036/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.8 x 1.8 x 1.6 m",
           "CC0-1.0 public domain dedication"
@@ -3122,7 +3286,7 @@
         },
         "preview": "thumbs/slot-o0037.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0037/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0037/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 2.4 x 1 x 1.4 m",
           "CC0-1.0 public domain dedication"
@@ -3178,7 +3342,7 @@
         },
         "preview": "thumbs/slot-o0038.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0038/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0038/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 2.2 x 1.4 x 1.8 m",
           "CC0-1.0 public domain dedication"
@@ -3234,7 +3398,7 @@
         },
         "preview": "thumbs/slot-o0039.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0039/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0039/part.gltf + part.json (<= 8 MiB total)",
           "12000–55000 triangles, >= 4 PBR materials",
           "Grounded at Y = 0 inside 2.2 x 1.5 x 2 m",
           "CC0-1.0 public domain dedication"
@@ -3290,7 +3454,7 @@
         },
         "preview": "thumbs/slot-o0040.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0040/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0040/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.1 x 1.1 x 1.6 m",
           "CC0-1.0 public domain dedication"
@@ -3346,7 +3510,7 @@
         },
         "preview": "thumbs/slot-o0041.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0041/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0041/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 1.4 m",
           "CC0-1.0 public domain dedication"
@@ -3402,7 +3566,7 @@
         },
         "preview": "thumbs/slot-o0042.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0042/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0042/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 1.6 m",
           "CC0-1.0 public domain dedication"
@@ -3458,7 +3622,7 @@
         },
         "preview": "thumbs/slot-o0043.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0043/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0043/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1.6 m",
           "CC0-1.0 public domain dedication"
@@ -3514,7 +3678,7 @@
         },
         "preview": "thumbs/slot-o0044.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0044/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0044/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.4 x 1.4 x 2.4 m",
           "CC0-1.0 public domain dedication"
@@ -3570,7 +3734,7 @@
         },
         "preview": "thumbs/slot-o0045.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0045/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0045/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.3 x 0.9 x 1.5 m",
           "CC0-1.0 public domain dedication"
@@ -3626,7 +3790,7 @@
         },
         "preview": "thumbs/slot-o0046.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0046/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0046/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1.5 m",
           "CC0-1.0 public domain dedication"
@@ -3682,7 +3846,7 @@
         },
         "preview": "thumbs/slot-o0047.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0047/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0047/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.7 x 0.7 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -3738,7 +3902,7 @@
         },
         "preview": "thumbs/slot-o0048.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0048/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0048/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1.5 m",
           "CC0-1.0 public domain dedication"
@@ -3794,7 +3958,7 @@
         },
         "preview": "thumbs/slot-o0049.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0049/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0049/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.2 x 1.1 x 1.9 m",
           "CC0-1.0 public domain dedication"
@@ -3850,7 +4014,7 @@
         },
         "preview": "thumbs/slot-o0050.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0050/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0050/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.4 x 0.8 x 0.9 m",
           "CC0-1.0 public domain dedication"
@@ -3906,7 +4070,7 @@
         },
         "preview": "thumbs/slot-o0051.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0051/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0051/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.2 x 0.9 x 1.3 m",
           "CC0-1.0 public domain dedication"
@@ -3962,7 +4126,7 @@
         },
         "preview": "thumbs/slot-o0052.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0052/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0052/part.gltf + part.json (<= 8 MiB total)",
           "12000–55000 triangles, >= 4 PBR materials",
           "Grounded at Y = 0 inside 2.2 x 1.4 x 2 m",
           "CC0-1.0 public domain dedication"
@@ -4018,7 +4182,7 @@
         },
         "preview": "thumbs/slot-o0053.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0053/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0053/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.1 x 0.6 x 0.7 m",
           "CC0-1.0 public domain dedication"
@@ -4074,7 +4238,7 @@
         },
         "preview": "thumbs/slot-o0054.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0054/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0054/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.3 x 0.7 x 0.7 m",
           "CC0-1.0 public domain dedication"
@@ -4130,7 +4294,7 @@
         },
         "preview": "thumbs/slot-o0055.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0055/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0055/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.2 x 0.6 x 0.6 m",
           "CC0-1.0 public domain dedication"
@@ -4186,7 +4350,7 @@
         },
         "preview": "thumbs/slot-o0056.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0056/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0056/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.2 x 0.6 x 0.5 m",
           "CC0-1.0 public domain dedication"
@@ -4242,7 +4406,7 @@
         },
         "preview": "thumbs/slot-o0057.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0057/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0057/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.2 x 0.9 x 0.9 m",
           "CC0-1.0 public domain dedication"
@@ -4258,8 +4422,8 @@
       "category": "tools",
       "tier": "standard",
       "points": 3,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~loopfunder-team",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -4286,7 +4450,7 @@
           0.5
         ]
       },
-      "preview": "thumbs/slot-o0058.svg",
+      "preview": "shots/parts/o0058.jpg",
       "detail": {
         "summary": "Curved glossy black cast-iron harp arm with gold pinstripes, handwheel, tension dial, presser foot needle bar, and wooden base box.",
         "tier": "standard",
@@ -4298,14 +4462,57 @@
         },
         "preview": "thumbs/slot-o0058.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0058/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0058/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.6 x 1 x 1.3 m",
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0058/part.gltf",
+        "metaUrl": "parts/o0058/part.json",
+        "title": "Marigold No. 58 — Vintage Cast-Iron Sewing Machine",
+        "note": "Black enamel and gilt tracery follow a flowing iron harp on a French-polished oak base. The ruby thread runs to the presser foot past the take-up, tension dial and silver needle bar. A turned spoked wheel sits at the right.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "ab0bcabf084a912740a64c442ec310172349e2f310cb75200b34e7a214f55c58",
+        "total_bytes": 1314941,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 23157,
+        "vertices": 19369,
+        "parts": 42,
+        "materials": 7,
+        "textures": 21,
+        "height_m": 0.361,
+        "surface_area_m2": 1.117,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.4059,
+        "distinct_normals": 1973,
+        "total_bytes": 1314941,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.24858400225639343,
+            0,
+            -0.12853799760341644
+          ],
+          "max": [
+            0.24858400225639343,
+            0.36129599809646606,
+            0.12853799760341644
+          ],
+          "extent": [
+            0.49716800451278687,
+            0.36129599809646606,
+            0.2570759952068329
+          ]
+        },
+        "fingerprint_hash": "13566bea0d3fc0fe6e4b9e131a2b89ae6e41afbe6980f44f324bf3f38fee84d9"
+      }
     },
     {
       "id": "o0059",
@@ -4354,7 +4561,7 @@
         },
         "preview": "thumbs/slot-o0059.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0059/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0059/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.2 x 1.2 x 2 m",
           "CC0-1.0 public domain dedication"
@@ -4410,7 +4617,7 @@
         },
         "preview": "thumbs/slot-o0060.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0060/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0060/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 1.4 m",
           "CC0-1.0 public domain dedication"
@@ -4466,7 +4673,7 @@
         },
         "preview": "thumbs/slot-o0061.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0061/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0061/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.7 x 0.7 m",
           "CC0-1.0 public domain dedication"
@@ -4522,7 +4729,7 @@
         },
         "preview": "thumbs/slot-o0062.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0062/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0062/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.7 x 0.7 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -4578,7 +4785,7 @@
         },
         "preview": "thumbs/slot-o0063.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0063/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0063/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 0.7 x 0.6 m",
           "CC0-1.0 public domain dedication"
@@ -4634,7 +4841,7 @@
         },
         "preview": "thumbs/slot-o0064.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0064/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0064/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 0.9 x 0.9 m",
           "CC0-1.0 public domain dedication"
@@ -4690,7 +4897,7 @@
         },
         "preview": "thumbs/slot-o0065.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0065/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0065/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.1 x 1.1 x 1.5 m",
           "CC0-1.0 public domain dedication"
@@ -4746,7 +4953,7 @@
         },
         "preview": "thumbs/slot-o0066.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0066/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0066/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.5 x 1 x 1.3 m",
           "CC0-1.0 public domain dedication"
@@ -4802,7 +5009,7 @@
         },
         "preview": "thumbs/slot-o0067.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0067/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0067/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.7 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -4858,7 +5065,7 @@
         },
         "preview": "thumbs/slot-o0068.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0068/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0068/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 0.9 x 1 m",
           "CC0-1.0 public domain dedication"
@@ -4914,7 +5121,7 @@
         },
         "preview": "thumbs/slot-o0069.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0069/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0069/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.1 x 0.6 x 1 m",
           "CC0-1.0 public domain dedication"
@@ -4970,7 +5177,7 @@
         },
         "preview": "thumbs/slot-o0070.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0070/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0070/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.8 x 0.8 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -5026,7 +5233,7 @@
         },
         "preview": "thumbs/slot-o0071.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0071/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0071/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.6 x 1.6 x 0.9 m",
           "CC0-1.0 public domain dedication"
@@ -5082,7 +5289,7 @@
         },
         "preview": "thumbs/slot-o0072.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0072/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0072/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.4 x 0.8 x 0.9 m",
           "CC0-1.0 public domain dedication"
@@ -5138,7 +5345,7 @@
         },
         "preview": "thumbs/slot-o0073.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0073/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0073/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1.5 m",
           "CC0-1.0 public domain dedication"
@@ -5194,7 +5401,7 @@
         },
         "preview": "thumbs/slot-o0074.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0074/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0074/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1.3 m",
           "CC0-1.0 public domain dedication"
@@ -5250,7 +5457,7 @@
         },
         "preview": "thumbs/slot-o0075.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0075/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0075/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1.3 m",
           "CC0-1.0 public domain dedication"
@@ -5306,7 +5513,7 @@
         },
         "preview": "thumbs/slot-o0076.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0076/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0076/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 0.7 m",
           "CC0-1.0 public domain dedication"
@@ -5362,7 +5569,7 @@
         },
         "preview": "thumbs/slot-o0077.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0077/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0077/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.1 x 1.1 x 1.5 m",
           "CC0-1.0 public domain dedication"
@@ -5418,7 +5625,7 @@
         },
         "preview": "thumbs/slot-o0078.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0078/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0078/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.1 x 1 x 1 m",
           "CC0-1.0 public domain dedication"
@@ -5474,7 +5681,7 @@
         },
         "preview": "thumbs/slot-o0079.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0079/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0079/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.3 x 0.8 x 1.3 m",
           "CC0-1.0 public domain dedication"
@@ -5530,7 +5737,7 @@
         },
         "preview": "thumbs/slot-o0080.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0080/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0080/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.8 x 0.8 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -5586,7 +5793,7 @@
         },
         "preview": "thumbs/slot-o0081.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0081/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0081/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1 x 1.1 x 1.6 m",
           "CC0-1.0 public domain dedication"
@@ -5642,7 +5849,7 @@
         },
         "preview": "thumbs/slot-o0082.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0082/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0082/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.5 x 1.5 x 1.3 m",
           "CC0-1.0 public domain dedication"
@@ -5698,7 +5905,7 @@
         },
         "preview": "thumbs/slot-o0083.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0083/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0083/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.4 x 0.5 x 1.4 m",
           "CC0-1.0 public domain dedication"
@@ -5754,7 +5961,7 @@
         },
         "preview": "thumbs/slot-o0084.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0084/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0084/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.8 x 0.9 x 0.8 m",
           "CC0-1.0 public domain dedication"
@@ -5810,7 +6017,7 @@
         },
         "preview": "thumbs/slot-o0085.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0085/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0085/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -5866,7 +6073,7 @@
         },
         "preview": "thumbs/slot-o0086.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0086/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0086/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 2.4 x 1 x 1.8 m",
           "CC0-1.0 public domain dedication"
@@ -5922,7 +6129,7 @@
         },
         "preview": "thumbs/slot-o0087.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0087/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0087/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 2.2 x 1.1 x 1.7 m",
           "CC0-1.0 public domain dedication"
@@ -5938,8 +6145,8 @@
       "category": "transport",
       "tier": "showcase",
       "points": 6,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~loopfunder-team",
       "arrivedAt": null,
       "street_placement": {
         "position": [
@@ -5966,7 +6173,7 @@
           0.5
         ]
       },
-      "preview": "thumbs/slot-o0088.svg",
+      "preview": "shots/parts/o0088.jpg",
       "detail": {
         "summary": "Cylindrical brass-banded boiler, flared smokestack, steam dome, cowcatcher, flanged driving wheels with coupling rods, and windowed cab.",
         "tier": "showcase",
@@ -5978,14 +6185,57 @@
         },
         "preview": "thumbs/slot-o0088.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0088/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0088/part.gltf + part.json (<= 8 MiB total)",
           "12000–55000 triangles, >= 4 PBR materials",
           "Grounded at Y = 0 inside 2.6 x 1 x 1.4 m",
           "CC0-1.0 public domain dedication"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0088/part.gltf",
+        "metaUrl": "parts/o0088/part.json",
+        "title": "Night Mail No. 88 — Steam Locomotive Table Model",
+        "note": "A forest-green 4-4-0 on a walnut display track. Follow the copper lines past the fluted bell to the cab, or look between the spoked drivers for the quartered cranks and connecting rods.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "5a615f622bba6b9ba6f73a463b3bbb74ea6ba9957e1fed504c07f14a61ddea42",
+        "total_bytes": 2057608,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 49426,
+        "vertices": 52734,
+        "parts": 160,
+        "materials": 8,
+        "textures": 24,
+        "height_m": 1.321,
+        "surface_area_m2": 47.246,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.2612,
+        "distinct_normals": 1646,
+        "total_bytes": 2057608,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -1.281999945640564,
+            0,
+            -0.4478999972343445
+          ],
+          "max": [
+            1.2829623222351074,
+            1.3210622072219849,
+            0.4478999972343445
+          ],
+          "extent": [
+            2.5649622678756714,
+            1.3210622072219849,
+            0.895799994468689
+          ]
+        },
+        "fingerprint_hash": "aaa1fb26cf405d1c4768d4eb4018aa2c5ef07fbba0b79217e88ba55d69928804"
+      }
     },
     {
       "id": "o0089",
@@ -6034,7 +6284,7 @@
         },
         "preview": "thumbs/slot-o0089.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0089/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0089/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -6090,7 +6340,7 @@
         },
         "preview": "thumbs/slot-o0090.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0090/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0090/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1 x 1 x 0.7 m",
           "CC0-1.0 public domain dedication"
@@ -6146,7 +6396,7 @@
         },
         "preview": "thumbs/slot-o0091.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0091/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0091/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.2 x 1.2 x 0.9 m",
           "CC0-1.0 public domain dedication"
@@ -6202,7 +6452,7 @@
         },
         "preview": "thumbs/slot-o0092.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0092/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0092/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1.2 m",
           "CC0-1.0 public domain dedication"
@@ -6258,7 +6508,7 @@
         },
         "preview": "thumbs/slot-o0093.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0093/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0093/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.1 x 1.1 x 1 m",
           "CC0-1.0 public domain dedication"
@@ -6314,7 +6564,7 @@
         },
         "preview": "thumbs/slot-o0094.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0094/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0094/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.3 x 0.8 x 1.1 m",
           "CC0-1.0 public domain dedication"
@@ -6370,7 +6620,7 @@
         },
         "preview": "thumbs/slot-o0095.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0095/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0095/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.8 x 0.9 x 0.6 m",
           "CC0-1.0 public domain dedication"
@@ -6426,7 +6676,7 @@
         },
         "preview": "thumbs/slot-o0096.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0096/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0096/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 1.3 x 0.9 x 0.5 m",
           "CC0-1.0 public domain dedication"
@@ -6482,7 +6732,7 @@
         },
         "preview": "thumbs/slot-o0097.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0097/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0097/part.gltf + part.json (<= 8 MiB total)",
           "1200–8000 triangles, >= 2 PBR materials",
           "Grounded at Y = 0 inside 0.9 x 0.9 x 1.5 m",
           "CC0-1.0 public domain dedication"
@@ -6538,7 +6788,7 @@
         },
         "preview": "thumbs/slot-o0098.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0098/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0098/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.3 x 0.9 x 1.2 m",
           "CC0-1.0 public domain dedication"
@@ -6594,7 +6844,7 @@
         },
         "preview": "thumbs/slot-o0099.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0099/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0099/part.gltf + part.json (<= 8 MiB total)",
           "4500–24000 triangles, >= 3 PBR materials",
           "Grounded at Y = 0 inside 1.1 x 1.1 x 2 m",
           "CC0-1.0 public domain dedication"
@@ -6650,7 +6900,7 @@
         },
         "preview": "thumbs/slot-o0100.svg",
         "needs": [
-          "Deterministic build.py + embedded glTF 2.0 at parts/o0100/part.gltf + part.json (<= 2 MiB)",
+          "All 3 required files: build.py + parts/o0100/part.gltf + part.json (<= 8 MiB total)",
           "12000–55000 triangles, >= 4 PBR materials",
           "Grounded at Y = 0 inside 1.3 x 1.1 x 2.8 m",
           "CC0-1.0 public domain dedication"
