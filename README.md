@@ -2,6 +2,8 @@
 
 A public-domain CC0-1.0 museum of everyday 3D objects sculpted in Blender and submitted as self-contained embedded glTF 2.0 bundles containing all 3 required UTF-8 files: `parts/<id>/build.py`, `parts/<id>/part.gltf`, and `parts/<id>/part.json` (at most **8 MiB** total; `build.py` <= 64 KiB).
 
+[**The last metre**](docs/CRAFT.md) shows how three everyday objects reward a closer look.
+
 ## Opening Collection
 
 - **100 initial museum plinths** (`desk/items/o0001.json` through `o0100.json`), expandable to `o10000`.
