@@ -9,6 +9,14 @@ from mathutils import Vector, noise
 def _pbr_textures(name, base_rgb, roughness, metallic, grain_scale=12.0,
                   grain_amp=0.06, streak_x=1.0, streak_y=1.0,
                   normal_strength=0.5, coat=0.0, coat_rough=0.14, tex_sz=128, dial=False):
+    # Match bump amplitude to the physical finish. The original seed and
+    # colour recipe stay fixed when the texture sampling density changes.
+    tex_sz = max(160, tex_sz)
+    label = name.lower()
+    organic = any(k in label for k in ('bark','cork','leather','moss','foliage','felt','paper','cane','stone'))
+    polished = any(k in label for k in ('glass','chrome','mirror','polished','enamel','glaze','steel','brass','aluminum'))
+    normal_strength *= .46 if organic else .056 if polished else .163
+    grain_amp *= .82 if organic else .39 if polished else .73
     mat = bpy.data.materials.new(name=name)
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
@@ -256,9 +264,301 @@ def _ground_scene():
     bpy.context.view_layer.update()
 
 
+from math import pi, sin, cos, sqrt, floor, atan2, hypot
+from mathutils import Vector as V, Matrix
+
+TAU = 2*pi
+X, Y, Z = V((1,0,0)), V((0,1,0)), V((0,0,1))
+GEO = {}
+GROUP = ''
+SCALE = 1.0
+
+
+def sat(a):
+    return min(1.0, max(0.0, a))
+
+
+def seed(i, j=0):
+    n = (i*198491317 ^ j*6542989 ^ 0x85157af5) & 0xffffffff
+    n = ((n ^ (n >> 16))*0x7feb352d) & 0xffffffff
+    n = ((n ^ (n >> 15))*0x846ca68b) & 0xffffffff
+    return ((n ^ (n >> 16)) & 65535)/65535
+
+
+def cloud(u, v, nx, ny):
+    # Seamless value noise, including the central differences on the map border.
+    x, y = u*nx, v*ny
+    ix, iy = floor(x), floor(y)
+    a, b = x-ix, y-iy
+    a, b = a*a*(3-2*a), b*b*(3-2*b)
+    i, j, k, l = ix%nx, (ix+1)%nx, iy%ny, (iy+1)%ny
+    return ((1-b)*((1-a)*seed(i,k)+a*seed(j,k)) +
+            b*((1-a)*seed(i,l)+a*seed(j,l)))-.5
+
+
+def finish(name, rgb, r, metal=0, kind='cast', sz=128, coat=0, strength=.32, paint=None):
+    """Bake periodic diffuse, packed roughness/metal and tangent-space relief maps."""
+    mat = bpy.data.materials.new(name)
+    nt = mat.node_tree
+    shader = nt.nodes.get('Principled BSDF')
+    if coat:
+        shader.inputs['Coat Weight'].default_value = coat
+        shader.inputs['Coat Roughness'].default_value = .18
+    alb, orm, normals, levels = [], [], [], []
+    for j in range(sz):
+        v = (j+.5)/sz
+        for i in range(sz):
+            u = (i+.5)/sz
+            n = seed(i,j)-.5
+            a = cloud(u,v,5,5)
+            b = cloud(u,v,21,21)
+            c = cloud(u,v,63,63)
+            if paint:
+                color, rough, h = paint(u,v,a,b,c,n)
+            else:
+                if kind == 'wood':
+                    # Quarter sawn grain with wandering medullary streaks and open pores.
+                    w = v + .052*a + .01*sin(2*TAU*u) + .004*b
+                    rings = sin(23*TAU*w + 2.1*sin(6*TAU*w))
+                    pore = max(0, cloud(u,w,15,102)*3-.61)
+                    t = .33*a+.12*b+.13*rings+.19*cloud(u,w,5,96)-.56*pore+.10*n
+                    h = .05*rings+.035*n-.19*pore
+                elif kind == 'turned':
+                    t = .12*a+.06*b+.058*n+.046*sin(TAU*(v*58+.03*b))
+                    h = .06*sin(TAU*(v*58+.03*b))+.042*n
+                elif kind == 'ore':
+                    # Interlocking mineral grain and pitted seams.
+                    pit = max(0,-.44-c-.25*b-.17*n)
+                    t = .4*a+.34*b+.28*c+.18*n-1.8*pit
+                    h = .22*a+.24*b+.15*c+.14*n-.8*pit
+                else:
+                    t = .14*a+.11*b+.072*c+.06*n
+                    h = .06*a+.03*b+.07*c+.047*n
+                rough = r - t*.19 + .072*b + .037*n
+                color = [channel*(1+t) for channel in rgb]
+            alb.extend((sat(color[0]),sat(color[1]),sat(color[2]),1.))
+            orm.extend((1.,sat(rough),metal,1.))
+            levels.append(h)
+    for j in range(sz):
+        for i in range(sz):
+            a = levels[j*sz+(i-1)%sz]-levels[j*sz+(i+1)%sz]
+            b = levels[((j-1)%sz)*sz+i]-levels[((j+1)%sz)*sz+i]
+            d = .5/sqrt(1+a*a+b*b)
+            normals.extend((.5+a*d,.5+b*d,.5+d,1.))
+    def sampler(tag, data, y):
+        im = bpy.data.images.new(name.replace(' ','-')+'-'+tag,width=sz,height=sz,alpha=False)
+        if tag != 'Color':
+            im.colorspace_settings.name = 'Non-Color'
+        im.pixels.foreach_set(data)
+        node = nt.nodes.new('ShaderNodeTexImage')
+        node.location = (-860,y)
+        node.image = im
+        return node.outputs['Color']
+    link = nt.links.new
+    link(sampler('Color',alb,420),shader.inputs['Base Color'])
+    sep = nt.nodes.new('ShaderNodeSeparateColor')
+    sep.location = (-515,0)
+    link(sampler('Surface',orm,20),sep.inputs['Color'])
+    link(sep.outputs['Green'],shader.inputs['Roughness'])
+    link(sep.outputs['Blue'],shader.inputs['Metallic'])
+    nm = nt.nodes.new('ShaderNodeNormalMap')
+    nm.location = (-515,-340)
+    nm.inputs['Strength'].default_value = strength
+    link(sampler('Normal',normals,-400),nm.inputs['Color'])
+    link(nm.outputs['Normal'],shader.inputs['Normal'])
+    return mat
+
+
+def group(label):
+    global GROUP
+    GROUP = label
+
+
+def emit(m, vertices, faces, tex=None, smooth=False):
+    # Keep cohesive components together while preserving UV corners and creases.
+    pts, polys, charts, mats, soft = GEO.setdefault(GROUP, ([],[],[],[],[]))
+    start = len(pts)
+    p = [V(u) for u in vertices]
+    pts.extend(tuple(v*SCALE) for v in p)
+    for k,f in enumerate(faces):
+        polys.append(tuple(start+i for i in f))
+        mats.append(m)
+        soft.append(smooth[k] if isinstance(smooth,list) else smooth)
+        if tex is not None and tex[k] is not None:
+            charts.extend(tex[k])
+        else:
+            n = (p[f[1]]-p[f[0]]).cross(p[f[2]]-p[f[0]])
+            ax = max(range(3),key=lambda i:abs(n[i]))
+            u,v = [(1,2),(0,2),(0,1)][ax]
+            charts.extend((p[i][u]*2.5,p[i][v]*2.5) for i in f)
+
+
+def assemble():
+    for label,(pts,polys,charts,keys,soft) in GEO.items():
+        mesh = bpy.data.meshes.new(label)
+        mesh.from_pydata(pts,[],polys)
+        ids = {}
+        for k in keys:
+            if k not in ids:
+                ids[k] = len(ids)
+                mesh.materials.append(k)
+        layer = mesh.uv_layers.new(name='Grain')
+        layer.data.foreach_set('uv',[a for pair in charts for a in pair])
+        mesh.polygons.foreach_set('material_index',[ids[k] for k in keys])
+        mesh.polygons.foreach_set('use_smooth',soft)
+        mesh.update()
+        obj = bpy.data.objects.new(label,mesh)
+        bpy.context.scene.collection.objects.link(obj)
+
+
+def basis(normal):
+    w = V(normal).normalized()
+    u = (Y if abs(w.y)<.9 else Z).cross(w).normalized()
+    return u, w.cross(u), w
+
+
+def loft(m, rows, end=True, smooth=True, repeats=None, vscale=2.5, closed=False, planar=None):
+    """Skin rows of circular sections. Caps are planar and side UVs follow the surface."""
+    n = len(rows[0])
+    pts = [V(c) for ring in rows for c in ring]
+    perimeter = [0]
+    for j in range(n):
+        perimeter.append(perimeter[-1]+(pts[j]-pts[(j+1)%n]).length)
+    rep = max(1,round(perimeter[-1]*vscale)) if repeats is None else repeats
+    u = [x*rep/perimeter[-1] for x in perimeter]
+    faces, uv, shading = [],[],[]
+    v = 0
+    for k in range(len(rows)-1+int(closed)):
+        a, b = k*n, ((k+1)%len(rows))*n
+        h = v+(pts[b]-pts[a]).length*vscale
+        for j in range(n):
+            l = (j+1)%n
+            f = (a+j,a+l,b+l,b+j)
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else
+                      [(u[j],v),(u[j+1],v),(u[j+1],h),(u[j],h)])
+            shading.append(smooth[k] if isinstance(smooth,list) else smooth)
+        v = h
+    if end and not closed:
+        for f in (tuple(reversed(range(n))),tuple(range(len(pts)-n,len(pts)))):
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else None)
+            shading.append(False)
+    emit(m,pts,faces,uv,shading)
+
+
+def turn(m, center, profile, n=32, axis=Z, closed=False, smooth=True, planar=None, phase=0):
+    u,v,w = basis(axis)
+    c = V(center)
+    dirs = [u*cos(TAU*j/n+phase)+v*sin(TAU*j/n+phase) for j in range(n)]
+    rows = [[c+h*w+r*d for d in dirs] for r,h in profile]
+    loft(m,rows,closed=closed,smooth=smooth,planar=planar)
+
+
+def axle(m, a, b, r, n=16, bevel=0):
+    a, b = V(a), V(b)
+    L = (b-a).length
+    q = min(bevel,L*.33,r*.42)
+    profile = [(r-q,0),(r,q),(r,L-q),(r-q,L)] if q else [(r,0),(r,L)]
+    turn(m,a,profile,n,b-a,smooth=(n>8))
+
+
+def drum(m, c, radius, length, n=32, axis=Z, bevel=0):
+    off = V(axis).normalized()*(length*.5)
+    axle(m,V(c)-off,V(c)+off,radius,n,bevel)
+
+
+def halo(m,c,r,t,n=32,axis=Z,seg=6):
+    turn(m,c,[(r+t*cos(TAU*i/seg),t*sin(TAU*i/seg)) for i in range(seg)],n,axis,True)
+
+
+def box(m,c,size,ch=0,rot=None):
+    a,b,h = (x*.5 for x in size)
+    c = V(c)
+    rows = []
+    cut = min(ch,a*.48,b*.48,h*.48)
+    for z,q in ([(-h,cut),(-h+cut,0),(h-cut,0),(h,cut)] if cut else [(-h,0),(h,0)]):
+        xx,yy = a-q,b-q
+        row=[]
+        for sx,sy in ((1,1),(-1,1),(-1,-1),(1,-1)):
+            if cut:
+                r = cut - q*.7
+                ends = ((xx,yy-r),(xx-r,yy))
+                if sx*sy<0: ends = ends[::-1]
+            else:
+                ends = ((xx,yy),)
+            for x,y in ends:
+                pt = V((sx*x,sy*y,z))
+                row.append(c+(rot@pt if rot else pt))
+        rows.append(row)
+    loft(m,rows,smooth=False)
+
+
+def beam(m,a,b,width,depth=None,ch=0):
+    p,q = V(a),V(b)
+    u,v,w = basis(q-p)
+    box(m,(p+q)*.5,(width,depth or width,(q-p).length),ch,Matrix((u,v,w)).transposed())
+
+
+def radial(a):
+    return X*cos(a)+Y*sin(a)
+
+
+def lettering(x,y,word,size,spacing=1):
+    # Five-column engraved lettering. Origin at centre, +Y upward.
+    alphabet = {'0':(14,17,19,21,25,17,14),'1':(4,12,4,4,4,4,14),
+                '2':(14,17,1,2,4,8,31),'3':(30,1,1,14,1,1,30),
+                '4':(2,6,10,18,31,2,2),'5':(31,16,16,30,1,1,30),
+                '6':(14,16,16,30,17,17,14),'7':(31,1,2,4,4,8,8),
+                '8':(14,17,17,14,17,17,14),'9':(14,17,17,15,1,1,14),
+                'A':(14,17,17,31,17,17,17),'B':(30,17,17,30,17,17,30),
+                'C':(15,16,16,16,16,16,15),'D':(30,17,17,17,17,17,30),
+                'E':(31,16,16,30,16,16,31),'F':(31,16,16,30,16,16,16),
+                'G':(15,16,16,23,17,17,15),'H':(17,17,17,31,17,17,17),
+                'I':(31,4,4,4,4,4,31),'J':(7,2,2,2,2,18,12),
+                'K':(17,18,20,24,20,18,17),'L':(16,16,16,16,16,16,31),
+                'M':(17,27,21,21,17,17,17),'N':(17,17,25,21,19,17,17),
+                'O':(14,17,17,17,17,17,14),'P':(30,17,17,30,16,16,16),
+                'Q':(14,17,17,17,21,18,13),'R':(30,17,17,30,20,18,17),
+                'S':(15,16,16,14,1,1,30),'T':(31,4,4,4,4,4,4),
+                'U':(17,17,17,17,17,17,14),'V':(17,17,17,17,17,10,4),
+                'W':(17,17,17,21,21,21,10),'X':(17,17,10,4,10,17,17),
+                'Y':(17,17,10,4,4,4,4),'Z':(31,1,2,4,8,16,31),
+                '.':(0,0,0,0,0,0,4),' ':(0,0,0,0,0,0,0)}
+    i=floor(x/size+((5+spacing)*len(word)-spacing)*.5)
+    j=floor(3.5-y/size)
+    if not (0<=i<(5+spacing)*len(word) and 0<=j<7):
+        return False
+    k=i%(5+spacing)
+    return k<5 and (alphabet[word[i//(5+spacing)]][j] & (16>>k))
+
+
+def bars(u,v,a,b,c,n):
+    x,y=u-.5,v-.5
+    r=hypot(x,y)
+    angle=atan2(x,y)
+    fraction=.5+angle/4.79965
+    c=(.966,.912,.801)
+    ink=(.136,.077,.031)
+    if .441<r<.448:c=ink
+    if .36<r<.421 and 0<=fraction<=1:
+        if fraction>.77:c=(.782,.148,.073)
+        elif .403<fraction<.648:c=(.027,.367,.264)
+    if .288<r<.403 and 0<=fraction<=1:
+        i=round(fraction*40)
+        if abs(fraction*40-i)<.13 and (i%5==0 or r>.336):c=ink
+    for i,label in enumerate(('0','.5','1','1.5','2')):
+        q=(i-2)*1.19991
+        if lettering(x-.232*sin(q),y-.232*cos(q),label,.013):c=ink
+    if lettering(x,y+.106,'BAR',.015):c=ink
+    if abs(x)<.134 and .182<-y<.196:c=ink
+    return c,.331+.031*n,.017*n
+
+
+
 def build():
     chrome = _pbr_textures(
-        "PolishedChrome", (0.86, 0.88, 0.90), roughness=0.08, metallic=0.98,
+        "PolishedChrome", (0.86, 0.88, 0.90), roughness=.169, metallic=.975,
         grain_scale=18.0, grain_amp=0.04, normal_strength=0.25, coat=0.45, coat_rough=0.06, tex_sz=128,
     )
     brass = _pbr_textures(
@@ -271,18 +571,11 @@ def build():
         grain_scale=16.0, grain_amp=0.08, normal_strength=0.45, coat=0.25, coat_rough=0.18, tex_sz=96,
     )
     cast_iron = _pbr_textures(
-        "CastIronBase", (0.06, 0.062, 0.066), roughness=0.58, metallic=0.38,
+        "CastIronBase", (.046,.057,.073), roughness=0.58, metallic=0.38,
         grain_scale=22.0, grain_amp=0.14, normal_strength=0.82, tex_sz=128,
     )
-    walnut = _pbr_textures(
-        "OiledWalnut", (0.28, 0.14, 0.065), roughness=0.34, metallic=0.0,
-        grain_scale=9.0, grain_amp=0.18, streak_x=4.5, streak_y=0.7,
-        normal_strength=0.55, coat=0.34, coat_rough=0.16, tex_sz=128,
-    )
-    dial_mat = _pbr_textures(
-        "PressureGaugeDial", (0.94, 0.91, 0.84), roughness=0.30, metallic=0.05,
-        normal_strength=0.15, coat=0.55, coat_rough=0.06, tex_sz=128, dial=True,
-    )
+    walnut=finish('Oiled walnut',(.426,.221,.098),.328,sz=224,coat=.27,kind='wood')
+    dial_mat=finish('Vitreous enamel manometer',(.96,.92,.83),.316,sz=290,coat=.42,paint=bars)
     sight_glass = _pbr_textures(
         "SightGlass", (0.16, 0.34, 0.36), roughness=0.10, metallic=0.12,
         grain_scale=8.0, grain_amp=0.05, normal_strength=0.20, coat=0.75, coat_rough=0.05, tex_sz=64,
@@ -315,9 +608,9 @@ def build():
         ], 6, brass, loc=(bx + 0.165 * math.cos(ang), 0.165 * math.sin(ang), 0.158))
 
     _add_lathe("ChromeBoilerBody", [
-        (0.0, 0.168), (0.158, 0.168), (0.159, 0.540), (0.152, 0.610),
-        (0.128, 0.668), (0.086, 0.712), (0.055, 0.728), (0.0, 0.728),
-    ], 44, chrome, loc=(bx, 0.0, 0.0))
+        (0.0, 0.168), (0.158, 0.168), (.159,.54),(.158,.576),(.152,.61),
+        (.143,.638),(.128,.668),(.11,.691),(.086,.712), (0.055, 0.728), (0.0, 0.728),
+    ], 72, chrome, loc=(bx, 0.0, 0.0))
 
     _add_lathe("BoilerFillerCapBrass", [
         (0.0, 0.720), (0.072, 0.720), (0.072, 0.750), (0.056, 0.775), (0.042, 0.790), (0.0, 0.790),
@@ -346,7 +639,7 @@ def build():
     _add_lathe("ChromeGroupheadBell", [
         (0.0, 0.390), (0.078, 0.390), (0.098, 0.420), (0.088, 0.460),
         (0.084, 0.585), (0.092, 0.625), (0.078, 0.648), (0.0, 0.648),
-    ], 36, chrome, loc=(gx, 0.0, 0.0))
+    ], 52, chrome, loc=(gx, 0.0, 0.0))
     _add_lathe("GroupBrassCollarTop", [
         (0.0, 0.604), (0.084, 0.604), (0.084, 0.630), (0.0, 0.630),
     ], 36, brass, loc=(gx, 0.0, 0.0))
@@ -375,7 +668,7 @@ def build():
         (0.0, -0.014), (0.023, -0.014), (0.023, 0.014), (0.0, 0.014),
     ], 20, brass, loc=(gx - 0.245, 0.0, 0.902), rot=(0.0, h_ang, 0.0))
     _add_lathe("LeverWalnutHandle", [
-        (0.0, 0.0), (0.022, 0.0), (0.036, 0.080), (0.035, 0.175), (0.024, 0.222), (0.0, 0.222),
+        (0.,0.),(.022,0),(.024,.015),(.035,.065),(.037,.094),(.036,.155),(.032,.19),(.024,.216),(0.,.222),
     ], 24, walnut, loc=(gx - 0.250, 0.0, 0.903), rot=(0.0, h_ang, 0.0))
     p_x = (gx - 0.250) + 0.220 * math.sin(h_ang)
     p_z = 0.903 + 0.220 * math.cos(h_ang)
@@ -386,7 +679,7 @@ def build():
     # 4. Portafilter basket, spouts & walnut handle
     _add_lathe("PortafilterBasket", [
         (0.0, 0.312), (0.076, 0.312), (0.090, 0.355), (0.088, 0.398), (0.0, 0.398),
-    ], 36, chrome, loc=(gx, 0.0, 0.0))
+    ], 52, chrome, loc=(gx, 0.0, 0.0))
     _add_lathe("PortafilterSpoutHub", [
         (0.0, -0.017), (0.026, -0.017), (0.026, 0.017), (0.0, 0.017),
     ], 20, chrome, loc=(gx, 0.0, 0.300))
@@ -404,22 +697,11 @@ def build():
         (0.0, -0.014), (0.025, -0.014), (0.025, 0.014), (0.0, 0.014),
     ], 20, brass, loc=(gx + 0.145, 0.0, 0.358), rot=(0.0, math.pi * 0.5, 0.0))
     _add_lathe("PortafilterWalnutHandle", [
-        (0.0, 0.0), (0.022, 0.0), (0.034, 0.095), (0.033, 0.200), (0.024, 0.244), (0.0, 0.244),
+        (0.,0.),(.022,0),(.022,.018),(.03,.073),(.034,.112),(.034,.182),(.029,.218),(.024,.244),(0.,.244),
     ], 24, walnut, loc=(gx + 0.155, 0.0, 0.358), rot=(0.0, math.pi * 0.55, 0.0))
     _add_lathe("PortafilterBrassEndcap", [
         (0.0, -0.008), (0.024, -0.008), (0.018, 0.008), (0.0, 0.012),
     ], 20, brass, loc=(gx + 0.398, 0.0, 0.320), rot=(0.0, math.pi * 0.55, 0.0))
-
-    # 5. Pressure gauge (front-left of boiler facing +X/+Y)
-    _add_tube("GaugeStemPipe", [(bx + 0.095, 0.080, 0.648), (bx + 0.125, 0.120, 0.665)], 0.012, 16, brass)
-    g_loc = (bx + 0.135, 0.135, 0.675)
-    g_rot = (math.pi * 0.5, 0.0, math.radians(-50.0))
-    _add_lathe("PressureGaugeBezel", [
-        (0.0, -0.028), (0.060, -0.028), (0.060, 0.018), (0.052, 0.030), (0.0, 0.030),
-    ], 32, brass, loc=g_loc, rot=g_rot)
-    _add_lathe("PressureGaugeFace", [
-        (0.0, -0.024), (0.052, -0.024), (0.052, 0.008), (0.0, 0.008),
-    ], 32, dial_mat, loc=(g_loc[0] + 0.014, g_loc[1] + 0.012, g_loc[2]), rot=g_rot, planar_dial=True)
 
     # 6. Steam valve, knob, wand & nozzle on +Y side
     _add_lathe("SteamValveTurret", [
@@ -442,7 +724,7 @@ def build():
     _add_tube("ChromeSteamWand", wand_pts, 0.009, 18, chrome)
     _add_lathe("SteamWandGripSleeve", [
         (0.0, -0.058), (0.015, -0.058), (0.015, 0.058), (0.0, 0.058),
-    ], 20, gunmetal, loc=(bx + 0.068, 0.208, 0.515), rot=(0.10, 0.32, 0.0))
+    ], 20, gunmetal, loc=(bx + 0.068, 0.209, 0.515), rot=(.103,-.27,0.))
     _add_lathe("SteamTipNozzle", [
         (0.0, -0.018), (0.015, -0.018), (0.012, 0.008), (0.007, 0.016), (0.0, 0.016),
     ], 18, brass, loc=(bx + 0.182, 0.188, 0.258), rot=(0.2, -0.4, 0.0))
@@ -468,4 +750,61 @@ def build():
     _add_lathe("BrassToggleGuard", [(0.0, -0.008), (0.014, -0.008), (0.014, 0.008), (0.0, 0.008)], 18, brass, loc=(-0.362, -0.055, 0.105), rot=(0.0, math.pi * 0.5, 0.0))
     _add_lathe("ToggleLever", [(0.0, -0.014), (0.007, -0.014), (0.005, 0.014), (0.0, 0.014)], 14, chrome, loc=(-0.372, -0.055, 0.105), rot=(0.0, math.pi * 0.38, 0.0))
 
+
+    GEO.clear()
+    group('Manometer - enamel face, rolled bezel and needle')
+    v=V((.528,.849,0)).normalized()
+    u=Z.cross(v)
+    centre=V((bx+.123,.158,.718))
+    axle(brass,centre-.106*v-.078*Z,centre-.02*v-.018*Z,.014,18,.003)
+    turn(brass,centre,[(.06,-.037),(.078,-.023),(.083,-.016),(.083,.018),(.079,.027),(.07,.029),(.066,.021),(.066,-.008)],48,v)
+    halo(chrome,centre+.026*v,.073,.0041,48,v)
+    drum(gunmetal,centre+.009*v,.068,.017,48,v)
+    turn(dial_mat,centre,[(.065,.016),(.065,.019)],48,v,planar=lambda p:(.5+(p-centre).dot(u)/.136,.5+(p-centre).z/.136))
+    q=centre+.022*v
+    w=.42*u+.908*Z
+    beam(cast_iron,q-.016*w,q+.046*w,.004,.005)
+    drum(brass,q,.008,.012,18,v,.002)
+    # Centre pin fixes a real lever and enamel is recessed under the bezel.
+    group('Boiler - rolled shoulder, cap seals and level scale')
+    for r,h,t in ((.159,.201,.005),(.158,.559,.004),(.158,.568,.004),(.078,.72,.007)):
+        halo(brass if h!=.559 else gunmetal,(bx,0,h),r,t,60,Z)
+    for i in range(13):
+        h=.295+i*.0166
+        box(brass,(bx,sg_y-.013,h),(.041 if i%3==0 else .017,.0034,.0022))
+    for z in (.278,.509):
+        drum(chrome,(bx,sg_y,z),.022,.012,24,Z,.003)
+    group('Grouphead - bayonet lugs and sprung collar')
+    for i,(z,r,t) in enumerate(((.332,.085,.005),(.351,.09,.004),(.383,.089,.004),(.397,.085,.004),(.427,.096,.004),(.471,.087,.003),(.482,.087,.003),(.61,.091,.005),(.626,.093,.005),(.648,.043,.006))):
+        halo((gunmetal,brass,chrome)[i%3],(gx,0,z),r,t,40,Z,6)
+    for i in range(3):
+        a=i*TAU/3
+        box(gunmetal,V((gx,0,.402))+.082*radial(a),(.028,.031,.023),.004,Matrix.Rotation(a-.11,3,'Z'))
+    for side in (-1,1):
+        for x in (gx,gx+.048):
+            drum(chrome,(x,.035*side,.775),.016,.01,20,Y,.002)
+            drum(cast_iron,(x,.041*side,.775),.008,.006,6,Y)
+        drum(gunmetal,(gx+.008,side*.051,.256),.005,.009,14,(0,.47*side,-.883))
+    for z,r in ((.65,.041),(.657,.036),(.667,.026),(.704,.018)):
+        drum(brass,(gx,0,z),r,.012,24,Z,.003)
+    group('Grip - brass compression bands')
+    for p,axis in ((V((gx-.25,0,.903)),V((sin(h_ang),0,cos(h_ang)))),(V((gx+.155,0,.358)),V((sin(.55*pi),0,cos(.55*pi))))):
+        for j in range(2):
+            halo(brass,p+axis*(.024+.008*j),.024+.001*j,.0028,24,axis,5)
+    group('Steam tap - hobbed rim and seal')
+    axis=V((0,.891,.454))
+    p=V((bx+.03,.195,.665))
+    for j in range(10):
+        a=TAU*j/10
+        q=p+(.033*cos(a))*X+.033*sin(a)*axis.cross(X)
+        drum(walnut,q,.005,.022,8,axis)
+    for i in range(5):
+        c=V((bx+.068,.209,.515))+.018*(i-2)*V((-.266,-.102,.958))
+        halo(chrome,c,.015,.0022,18,(-.266,-.102,.958),5)
+    group('Tray - slotted brass retainers')
+    for x in (.074,.259):
+        for y in (-.131,.131):
+            drum(brass,(x,y,.157),.008,.007,12,Z,.0015)
+            box(gunmetal,(x,y,.161),(.01,.002,.0016))
+    assemble()
     _ground_scene()

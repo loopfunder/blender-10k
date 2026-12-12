@@ -147,11 +147,11 @@ def _walnut_sampler(u, v):
     t = _clamp(0.5 + 0.45 * grain + 0.25 * band)
     p = _clamp((pore - 0.35) * 4.0)
     shade = 1.0 - 0.22 * p
-    r = (0.235 + 0.215 * t) * shade
+    r = (0.251 + 0.265 * t) * shade
     g = (0.128 + 0.130 * t) * shade
     b = (0.072 + 0.078 * t) * shade
     rough = 0.48 - 0.06 * t + 0.12 * p
-    return r, g, b, rough, 0.0, 0.10 * grain - 0.35 * p
+    return r, g, b, rough, 0.0, 0.07 * grain - 0.16 * p
 
 
 def _alu_sampler(u, v):
@@ -159,7 +159,7 @@ def _alu_sampler(u, v):
     blotch = _tnoise(u, v, 1.5, 1.5, 21.0)
     s = 0.86 + 0.035 * streak + 0.02 * blotch
     rough = 0.30 + 0.035 * streak + 0.02 * blotch
-    return s * 0.985, s, s * 1.015, rough, 1.0, 0.35 * streak
+    return s * 0.985, s, s * 1.015, rough, 1.0, 0.14 * streak
 
 
 def _graphite_sampler(u, v):
@@ -200,9 +200,9 @@ def _superellipse(cx, cy, a, b, p, n):
 
 def _glyph_strokes(g):
     if g == 0:  # "1"
-        return [[(8.0, -66.0), (8.0, 66.0), (-18.0, 46.0)]]
+        return [[(7.,-66.),(7.,66.),(-18.,46.)],[(-18.,-66.),(28.,-66.)]]
     if g == 1:  # "0"
-        return [_superellipse(0.0, 0.0, 30.0, 66.0, 2.4, 56)]
+        return [_superellipse(0.0, 0.0, 32., 67., 2.86, 56)]
     if g == 2:  # "8"
         return [_superellipse(0.0, 35.0, 24.0, 31.0, 2.3, 44),
                 _superellipse(0.0, -32.0, 29.0, 34.0, 2.3, 48)]
@@ -224,7 +224,7 @@ def _flap_material():
     w = ATLAS_W
     h = ATLAS_H
     ink = [0.0] * (w * h)
-    stroke_r = 8.0
+    stroke_r = 9.6
     for cell in range(4):
         cx = cell * CELL_W + CELL_W * 0.5
         cy = h * 0.5
@@ -254,7 +254,7 @@ def _flap_material():
         y = min(h - 1, int(v * h))
         k = ink[y * w + x]
         grain = _tnoise(u, v, 40.0, 20.0, 66.0)
-        base = 0.030 + 0.006 * grain
+        base = 0.042 + 0.007 * grain
         r = base + (0.89 - base) * k
         g = base + (0.85 - base) * k
         b = base * 1.08 + (0.73 - base * 1.08) * k
@@ -497,7 +497,7 @@ def _build_rear(graphite, alu, M):
     objs.append(_finish(bm, "BatteryHatch", [graphite], M))
     # grip ridges on the hatch
     for i in range(4):
-        bm = _bevel_box((0.003, 0.003, 0.022), (-0.012 + i * 0.008, yb + 0.0058, -0.008), 0.0009, 1)
+        bm = _bevel_box((0.003, 0.003, 0.022), (-0.012 + i * 0.008, yb + 0.00345, -0.008), 0.0009, 1)
         _box_uv(bm, bm.loops.layers.uv.verify(), 3.0)
         objs.append(_finish(bm, "HatchGrip" + str(i), [graphite], M))
     # four corner screws
@@ -534,7 +534,7 @@ def _build_flaps(flapmat, graphite, ivory, alu, M):
             objs.append(_finish(bm, "Flap" + str(i) + ("Upper" if half > 0 else "Lower"), [flapmat], M))
         # the next flap waiting in the stack, peeking behind the upper flap
         bm = _bevel_box((TILE_W - 0.002, FLAP_T * 0.8, 0.0388),
-                        (xc, FLAP_Y + 0.00375, 0.0030 + 0.0388 * 0.5), 0.0006, 1)
+                        (xc, FLAP_Y + 0.00204, 0.00225 + 0.0388 * 0.5), 0.0006, 1)
         _flap_uv(bm, bm.loops.layers.uv.verify(), xc, 3)
         objs.append(_finish(bm, "FlapStack" + str(i), [flapmat], M))
     depth = RECESS_Y + 0.0015 - (FLAP_Y - 0.0035)
@@ -550,8 +550,8 @@ def _build_flaps(flapmat, graphite, ivory, alu, M):
         bm = _cylinder("Y", 0.0030, front + 0.0015, front - 0.0012, (0.0, 0.0, sz * 0.014), 14, cap_r=0.55)
         objs.append(_finish(bm, "ColonDot", [ivory], M))
     # shared hinge axle, seated in both recess walls
-    bm = _cylinder("X", 0.0016, -WIN_W * 0.5 - 0.0015, WIN_W * 0.5 + 0.0015, (0.0, FLAP_Y, 0.0), 10)
-    objs.append(_finish(bm, "HingeAxle", [alu], M))
+    bm = _cylinder("X", 0.00112, -WIN_W * 0.5 - 0.0015, WIN_W * 0.5 + 0.0015, (0.0, FLAP_Y+.0007, 0.0), 10)
+    objs.append(_finish(bm, "HingeAxle", [graphite], M))
     return objs
 
 
@@ -670,6 +670,232 @@ def _ground_and_centre():
     bpy.context.view_layer.update()
 
 
+from math import pi, sin, cos, sqrt, floor, atan2, hypot
+from mathutils import Vector as V, Matrix
+
+X, Y, Z = V((1,0,0)), V((0,1,0)), V((0,0,1))
+GEO = {}
+GROUP = ''
+SCALE = 1.0
+
+
+def sat(a):
+    return min(1.0, max(0.0, a))
+
+
+def seed(i, j=0):
+    n = (i*198491317 ^ j*6542989 ^ 0x85157af5) & 0xffffffff
+    n = ((n ^ (n >> 16))*0x7feb352d) & 0xffffffff
+    n = ((n ^ (n >> 15))*0x846ca68b) & 0xffffffff
+    return ((n ^ (n >> 16)) & 65535)/65535
+
+
+def cloud(u, v, nx, ny):
+    # Seamless value noise, including the central differences on the map border.
+    x, y = u*nx, v*ny
+    ix, iy = floor(x), floor(y)
+    a, b = x-ix, y-iy
+    a, b = a*a*(3-2*a), b*b*(3-2*b)
+    i, j, k, l = ix%nx, (ix+1)%nx, iy%ny, (iy+1)%ny
+    return ((1-b)*((1-a)*seed(i,k)+a*seed(j,k)) +
+            b*((1-a)*seed(i,l)+a*seed(j,l)))-.5
+
+
+def finish(name, rgb, r, metal=0, kind='cast', sz=128, coat=0, strength=.32, paint=None):
+    """Bake periodic diffuse, packed roughness/metal and tangent-space relief maps."""
+    mat = bpy.data.materials.new(name)
+    nt = mat.node_tree
+    shader = nt.nodes.get('Principled BSDF')
+    if coat:
+        shader.inputs['Coat Weight'].default_value = coat
+        shader.inputs['Coat Roughness'].default_value = .18
+    alb, orm, normals, levels = [], [], [], []
+    for j in range(sz):
+        v = (j+.5)/sz
+        for i in range(sz):
+            u = (i+.5)/sz
+            n = seed(i,j)-.5
+            a = cloud(u,v,5,5)
+            b = cloud(u,v,21,21)
+            c = cloud(u,v,63,63)
+            if paint:
+                color, rough, h = paint(u,v,a,b,c,n)
+            else:
+                if kind == 'wood':
+                    # Quarter sawn grain with wandering medullary streaks and open pores.
+                    w = v + .052*a + .01*sin(2*TAU*u) + .004*b
+                    rings = sin(23*TAU*w + 2.1*sin(6*TAU*w))
+                    pore = max(0, cloud(u,w,15,102)*3-.61)
+                    t = .33*a+.12*b+.13*rings+.19*cloud(u,w,5,96)-.56*pore+.10*n
+                    h = .05*rings+.035*n-.19*pore
+                elif kind == 'turned':
+                    t = .12*a+.06*b+.058*n+.046*sin(TAU*(v*58+.03*b))
+                    h = .06*sin(TAU*(v*58+.03*b))+.042*n
+                elif kind == 'ore':
+                    # Interlocking mineral grain and pitted seams.
+                    pit = max(0,-.44-c-.25*b-.17*n)
+                    t = .4*a+.34*b+.28*c+.18*n-1.8*pit
+                    h = .22*a+.24*b+.15*c+.14*n-.8*pit
+                else:
+                    t = .14*a+.11*b+.072*c+.06*n
+                    h = .06*a+.03*b+.07*c+.047*n
+                rough = r - t*.19 + .072*b + .037*n
+                color = [channel*(1+t) for channel in rgb]
+            alb.extend((sat(color[0]),sat(color[1]),sat(color[2]),1.))
+            orm.extend((1.,sat(rough),metal,1.))
+            levels.append(h)
+    for j in range(sz):
+        for i in range(sz):
+            a = levels[j*sz+(i-1)%sz]-levels[j*sz+(i+1)%sz]
+            b = levels[((j-1)%sz)*sz+i]-levels[((j+1)%sz)*sz+i]
+            d = .5/sqrt(1+a*a+b*b)
+            normals.extend((.5+a*d,.5+b*d,.5+d,1.))
+    def sampler(tag, data, y):
+        im = bpy.data.images.new(name.replace(' ','-')+'-'+tag,width=sz,height=sz,alpha=False)
+        if tag != 'Color':
+            im.colorspace_settings.name = 'Non-Color'
+        im.pixels.foreach_set(data)
+        node = nt.nodes.new('ShaderNodeTexImage')
+        node.location = (-860,y)
+        node.image = im
+        return node.outputs['Color']
+    link = nt.links.new
+    link(sampler('Color',alb,420),shader.inputs['Base Color'])
+    sep = nt.nodes.new('ShaderNodeSeparateColor')
+    sep.location = (-515,0)
+    link(sampler('Surface',orm,20),sep.inputs['Color'])
+    link(sep.outputs['Green'],shader.inputs['Roughness'])
+    link(sep.outputs['Blue'],shader.inputs['Metallic'])
+    nm = nt.nodes.new('ShaderNodeNormalMap')
+    nm.location = (-515,-340)
+    nm.inputs['Strength'].default_value = strength
+    link(sampler('Normal',normals,-400),nm.inputs['Color'])
+    link(nm.outputs['Normal'],shader.inputs['Normal'])
+    return mat
+
+
+def group(label):
+    global GROUP
+    GROUP = label
+
+
+def emit(m, vertices, faces, tex=None, smooth=False):
+    # Keep cohesive components together while preserving UV corners and creases.
+    pts, polys, charts, mats, soft = GEO.setdefault(GROUP, ([],[],[],[],[]))
+    start = len(pts)
+    p = [V(u) for u in vertices]
+    pts.extend(tuple(v*SCALE) for v in p)
+    for k,f in enumerate(faces):
+        polys.append(tuple(start+i for i in f))
+        mats.append(m)
+        soft.append(smooth[k] if isinstance(smooth,list) else smooth)
+        if tex is not None and tex[k] is not None:
+            charts.extend(tex[k])
+        else:
+            n = (p[f[1]]-p[f[0]]).cross(p[f[2]]-p[f[0]])
+            ax = max(range(3),key=lambda i:abs(n[i]))
+            u,v = [(1,2),(0,2),(0,1)][ax]
+            charts.extend((p[i][u]*2.5,p[i][v]*2.5) for i in f)
+
+
+def assemble():
+    for label,(pts,polys,charts,keys,soft) in GEO.items():
+        mesh = bpy.data.meshes.new(label)
+        mesh.from_pydata(pts,[],polys)
+        ids = {}
+        for k in keys:
+            if k not in ids:
+                ids[k] = len(ids)
+                mesh.materials.append(k)
+        layer = mesh.uv_layers.new(name='Grain')
+        layer.data.foreach_set('uv',[a for pair in charts for a in pair])
+        mesh.polygons.foreach_set('material_index',[ids[k] for k in keys])
+        mesh.polygons.foreach_set('use_smooth',soft)
+        mesh.update()
+        obj = bpy.data.objects.new(label,mesh)
+        bpy.context.scene.collection.objects.link(obj)
+
+
+def basis(normal):
+    w = V(normal).normalized()
+    u = (Y if abs(w.y)<.9 else Z).cross(w).normalized()
+    return u, w.cross(u), w
+
+
+def loft(m, rows, end=True, smooth=True, repeats=None, vscale=2.5, closed=False, planar=None):
+    """Skin rows of circular sections. Caps are planar and side UVs follow the surface."""
+    n = len(rows[0])
+    pts = [V(c) for ring in rows for c in ring]
+    perimeter = [0]
+    for j in range(n):
+        perimeter.append(perimeter[-1]+(pts[j]-pts[(j+1)%n]).length)
+    rep = max(1,round(perimeter[-1]*vscale)) if repeats is None else repeats
+    u = [x*rep/perimeter[-1] for x in perimeter]
+    faces, uv, shading = [],[],[]
+    v = 0
+    for k in range(len(rows)-1+int(closed)):
+        a, b = k*n, ((k+1)%len(rows))*n
+        h = v+(pts[b]-pts[a]).length*vscale
+        for j in range(n):
+            l = (j+1)%n
+            f = (a+j,a+l,b+l,b+j)
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else
+                      [(u[j],v),(u[j+1],v),(u[j+1],h),(u[j],h)])
+            shading.append(smooth[k] if isinstance(smooth,list) else smooth)
+        v = h
+    if end and not closed:
+        for f in (tuple(reversed(range(n))),tuple(range(len(pts)-n,len(pts)))):
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else None)
+            shading.append(False)
+    emit(m,pts,faces,uv,shading)
+
+
+def turn(m, center, profile, n=32, axis=Z, closed=False, smooth=True, planar=None, phase=0):
+    u,v,w = basis(axis)
+    c = V(center)
+    dirs = [u*cos(TAU*j/n+phase)+v*sin(TAU*j/n+phase) for j in range(n)]
+    rows = [[c+h*w+r*d for d in dirs] for r,h in profile]
+    loft(m,rows,closed=closed,smooth=smooth,planar=planar)
+
+
+def axle(m, a, b, r, n=16, bevel=0):
+    a, b = V(a), V(b)
+    L = (b-a).length
+    q = min(bevel,L*.33,r*.42)
+    profile = [(r-q,0),(r,q),(r,L-q),(r-q,L)] if q else [(r,0),(r,L)]
+    turn(m,a,profile,n,b-a,smooth=(n>8))
+
+
+def drum(m, c, radius, length, n=32, axis=Z, bevel=0):
+    off = V(axis).normalized()*(length*.5)
+    axle(m,V(c)-off,V(c)+off,radius,n,bevel)
+
+
+def box(m,c,size,ch=0,rot=None):
+    a,b,h = (x*.5 for x in size)
+    c = V(c)
+    rows = []
+    cut = min(ch,a*.48,b*.48,h*.48)
+    for z,q in ([(-h,cut),(-h+cut,0),(h-cut,0),(h,cut)] if cut else [(-h,0),(h,0)]):
+        xx,yy = a-q,b-q
+        row=[]
+        for sx,sy in ((1,1),(-1,1),(-1,-1),(1,-1)):
+            if cut:
+                r = cut - q*.7
+                ends = ((xx,yy-r),(xx-r,yy))
+                if sx*sy<0: ends = ends[::-1]
+            else:
+                ends = ((xx,yy),)
+            for x,y in ends:
+                pt = V((sx*x,sy*y,z))
+                row.append(c+(rot@pt if rot else pt))
+        rows.append(row)
+    loft(m,rows,smooth=False)
+
+
+
 def build():
     walnut = _make_material("OiledWalnut", 512, 512, _walnut_sampler, 0.30, 1.0,
                             coat=0.25, coat_rough=0.30)
@@ -690,4 +916,36 @@ def build():
     _build_flaps(flaps, graphite, ivory, alu, M)
     _build_wheel(alu, M)
     _build_stand(alu, rubber, M)
+
+    GEO.clear()
+    group('Detail - brass bearings and flap retainers')
+    copper=finish('Anodised amber',(.91,.46,.086),.281,metal=.773,kind='turned')
+    for xc in DIGIT_X:
+        for sign in (-1,1):
+            p=V((xc+sign*.021,FLAP_Y,.0))
+            drum(alu,p,.0031,.005,12,X)
+            box(graphite,p-Y*.0032,(.003,.0028,.0088),.0007)
+            box(alu,(p.x,FLAP_Y+.001,.041),(.0028,.013,.0022))
+            box(alu,(p.x,FLAP_Y+.001,-.041),(.0028,.013,.0022))
+        # A small orange index marks the active minute cassette.
+        if xc==DIGIT_X[3]:
+            box(copper,(xc,-.035,.047),(.018,.008,.004),.001)
+    group('Detail - wheel witness marks')
+    for i in range(12):
+        a=TAU*i/12
+        box(graphite if i else copper,(.163,.014+.0183*cos(a),.0183*sin(a)),(.0027,.004,.0019),0,Matrix.Rotation(a,3,'X'))
+    drum(copper,(.1655,.014,0),.006,.002,16,X,.0006)
+    group('Detail - rear grille, alarm slider and screws')
+    for sign in (-1,1):
+        for i in range(6):
+            box(rubber,(sign*.083,.053,.003+.0075*i),(.044,.0031,.0035),.0007)
+        for z in (-.043,.043):
+            box(graphite,(sign*.112,.0542,z),(.004,.0015,.0009),0,Matrix.Rotation(.431,3,'Y'))
+    box(rubber,(.01,.053,.033),(.044,.004,.012),.001)
+    box(copper,(.023,.058,.033),(.015,.008,.01),.001)
+    assemble()
+
+    for obj in bpy.context.scene.objects:
+        if obj.name.startswith('Detail -'):
+            obj.data.transform(M)
     _ground_and_centre()

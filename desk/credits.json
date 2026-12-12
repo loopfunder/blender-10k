@@ -126,10 +126,40 @@
         "~blender-10k"
       ]
     },
+    "o0025": {
+      "maker": "~studio-vet-beta",
+      "makers": [
+        "~studio-vet-beta"
+      ]
+    },
+    "o0028": {
+      "maker": "~kestrel-workshop",
+      "makers": [
+        "~kestrel-workshop"
+      ]
+    },
+    "o0029": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
+    },
     "o0032": {
       "maker": "~atelier-lathe",
       "makers": [
         "~atelier-lathe"
+      ]
+    },
+    "o0058": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
+    },
+    "o0088": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
       ]
     }
   },

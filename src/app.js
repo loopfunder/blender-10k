@@ -23,6 +23,7 @@ const replayPlayBtn = document.getElementById('replay-play');
 const replayCaptionEl = document.getElementById('replay-caption');
 
 let indexData = null;
+let selectedId = null;
 let liveMap = new Map();
 let replayData = null;
 let replayPlaying = false;
@@ -57,13 +58,36 @@ function el(tag, className, text) {
 const viewer = createStreetViewer({
   container: stageEl,
   plateLayer,
-  onSelect: (id) => renderInspector(id),
+  onSelect: (id) => selectProp(id, { push: true, frame: walkControlsEl.hidden }),
 });
+
+function syncMode(walk) {
+  modeOrbitBtn.classList.toggle('is-active', !walk);
+  modeWalkBtn.classList.toggle('is-active', walk);
+  walkControlsEl.hidden = !walk;
+}
+
+function selectProp(id, { frame = false, push = false, reveal = false } = {}) {
+  const item = indexData?.items.find((it) => it.id === id);
+  if (!item) return false;
+  if (push && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  showPublished(item);
+  selectedId = id;
+  viewer.selectItem(id);
+  if (frame) {
+    viewer.focusProp(item);
+    syncMode(false);
+  }
+  renderInspector(id);
+  if (reveal) revealStage();
+  return true;
+}
 
 function renderInspector(id) {
   if (!indexData) return;
   const item = indexData.items.find((it) => it.id === id);
   if (!item) return;
+  stageEl.setAttribute('aria-label', `${item.id.toUpperCase()} · ${item.part?.title ?? item.title}`);
   inspectorEl.replaceChildren();
 
   const head = el('div', 'insp-head');
@@ -112,7 +136,7 @@ function renderInspector(id) {
   const actions = el('div', 'insp-actions');
   const focusBtn = el('button', 'btn', 'Frame plinth');
   focusBtn.type = 'button';
-  focusBtn.addEventListener('click', () => viewer.focusProp(item));
+  focusBtn.addEventListener('click', () => selectProp(id, { frame: true, push: true, reveal: true }));
   actions.appendChild(focusBtn);
   if (!item.built) {
     const claim = document.createElement('a');
@@ -128,6 +152,25 @@ function renderInspector(id) {
   const ul = el('ul', 'insp-needs');
   for (const n of item.detail.needs) ul.appendChild(el('li', '', n));
   inspectorEl.append(el('h4', 'insp-sub', 'Ticket requirements'), ul);
+}
+
+// A ticket can be many screens below the canvas. Return keyboard focus with the view.
+function revealStage() {
+  if (document.activeElement !== document.body) {
+    stageEl.tabIndex = -1;
+    stageEl.focus({ preventScroll: true });
+  }
+  stageEl.scrollIntoView({ block: 'center', inline: 'nearest' });
+}
+
+function showPublished(item) {
+  if (!item.built || !replayData || replayRangeEl.value === replayRangeEl.max) return;
+  if (replayFrame(replayData, Number(replayRangeEl.value)).ids.has(item.id)) return;
+  replayPlaying = false;
+  clearInterval(replayTimer);
+  replayPlayBtn.textContent = 'Play build';
+  replayRangeEl.value = replayRangeEl.max;
+  applyReplayStep(replayData.events.length);
 }
 
 function renderList() {
@@ -147,9 +190,7 @@ function renderList() {
       ? `${item.builder} · ${item.geometry.triangles.toLocaleString()} tris`
       : `${item.detail.effort.label} · ${item.footprint_m[0]}×${item.footprint_m[1]}m`));
     card.addEventListener('click', () => {
-      viewer.selectItem(item.id);
-      viewer.focusProp(item);
-      renderInspector(item.id);
+      selectProp(item.id, { frame: true, push: true, reveal: true });
     });
     listEl.appendChild(card);
   }
@@ -167,12 +208,7 @@ function renderCredits() {
       const a = makeLink(`#${encodeURIComponent(p.id)}`, `${p.id.toUpperCase()} ${p.title}`, 'credit-piece-link', false);
       a.addEventListener('click', (e) => {
         e.preventDefault();
-        const found = indexData.items.find((it) => it.id === p.id);
-        if (found) {
-          viewer.selectItem(found.id);
-          viewer.focusProp(found);
-          renderInspector(found.id);
-        }
+        selectProp(p.id, { frame: true, push: true, reveal: true });
       });
       li.appendChild(a);
     });
@@ -184,6 +220,10 @@ function applyReplayStep(step) {
   if (!replayData) return;
   const frame = replayFrame(replayData, step);
   viewer.setVisibleIds(frame.ids);
+  if (frame.end) {
+    replayCaptionEl.textContent = `All ${frame.ids.size} exhibits on view`;
+    return;
+  }
   replayCaptionEl.textContent = frame.event
     ? `${step} / ${replayData.events.length} · ${frame.event.id.toUpperCase()} ${frame.event.title}`
     : `0 / ${replayData.events.length} · Empty gallery plinth`;
@@ -212,9 +252,18 @@ function setupReplay() {
   });
 }
 
-for (const btn of document.querySelectorAll('[data-preset]')) btn.addEventListener('click', () => viewer.focusPreset(btn.dataset.preset));
-modeOrbitBtn.addEventListener('click', () => { viewer.setMode('orbit'); modeOrbitBtn.classList.add('is-active'); modeWalkBtn.classList.remove('is-active'); walkControlsEl.hidden = true; });
-modeWalkBtn.addEventListener('click', () => { viewer.setMode('walk'); modeWalkBtn.classList.add('is-active'); modeOrbitBtn.classList.remove('is-active'); walkControlsEl.hidden = false; });
+for (const btn of document.querySelectorAll('[data-preset]')) {
+  btn.addEventListener('click', () => {
+    syncMode(false);
+    const id = viewer.focusPreset(btn.dataset.preset);
+    if (id) selectProp(id, { push: true });
+  });
+}
+modeOrbitBtn.addEventListener('click', () => {
+  if (!selectProp(selectedId, { frame: true })) viewer.setMode('orbit');
+  syncMode(false);
+});
+modeWalkBtn.addEventListener('click', () => { viewer.setMode('walk'); syncMode(true); });
 for (const btn of document.querySelectorAll('[data-step]')) btn.addEventListener('click', () => { const [f, s] = btn.dataset.step.split(',').map(Number); viewer.stepWalk(f, s); });
 filterEl.addEventListener('change', renderList);
 
@@ -239,9 +288,15 @@ async function init() {
   renderList();
   renderCredits();
   setupReplay();
-  await viewer.loadIndex(indexData);
   const firstBuilt = indexData.items.find((i) => i.built) ?? indexData.items[0];
-  if (firstBuilt) { viewer.selectItem(firstBuilt.id); renderInspector(firstBuilt.id); }
+  const linkedId = () => location.hash.slice(1).toLowerCase();
+  const loading = viewer.loadIndex(indexData, linkedId());
+  if (!selectProp(linkedId(), { reveal: true }) && firstBuilt) selectProp(firstBuilt.id);
+  window.addEventListener('hashchange', () => {
+    if (!location.hash && firstBuilt) selectProp(firstBuilt.id, { frame: true });
+    else selectProp(linkedId(), { frame: true, reveal: true });
+  });
+  await loading;
 }
 
 init().catch((err) => { statsEl.textContent = `Could not load object index: ${err.message}`; });
