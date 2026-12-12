@@ -46,3 +46,42 @@ export function portrait({ x, z, height }, aspect) {
     target: [x, h * .385, z],
   };
 }
+
+// Front three-quarter angles in each piece's local coordinates, in degrees.
+// Clock faces and lenses need a different view from open bowls and record players.
+const views = {
+  o0002: [59, 18], o0003: [62, 20], o0004: [48, 25], o0005: [-20, 19],
+  o0006: [114, 16], o0007: [24, 32], o0010: [31, 13], o0011: [-26, 22],
+  o0013: [20, 42], o0014: [-17, 36], o0015: [18, 41], o0017: [144, 15],
+  o0025: [28, 18], o0028: [14, 43], o0029: [20, 41], o0032: [42, 17],
+  o0058: [-19, 20], o0088: [30, 17],
+};
+
+export function frameExhibit(item, aspect, fovDeg = 42) {
+  const { position: [px, py, pz], rotation_y_deg = 0 } = item.street_placement;
+  const bounds = item.geometry?.bounds;
+  const [fw, fd] = item.footprint_m;
+  const [w, h, d] = bounds?.extent ?? [fw, item.max_height_m, fd];
+  const [cx, cy, cz] = bounds ? bounds.min.map((v, i) => (v + bounds.max[i]) / 2) : [0, h / 2, 0];
+  const rad = Math.PI / 180;
+  const rot = rotation_y_deg * rad;
+  const target = [px + cx * Math.cos(rot) + cz * Math.sin(rot), py + cy, pz + cz * Math.cos(rot) - cx * Math.sin(rot)];
+  const [yaw, elevation] = views[item.id] ?? [24, h < Math.max(w, d) * 0.55 ? 38 : 21];
+  const theta = yaw * rad, pitch = elevation * rad;
+  const sin = Math.sin(theta), cos = Math.cos(theta);
+  const up = Math.sin(pitch), level = Math.cos(pitch);
+
+  // Fit the nearest and farthest corners in perspective on both axes, even on phones.
+  const tanY = Math.tan(fovDeg * rad / 2) * 0.88;
+  const tanX = tanY * aspect;
+  let distance = 0.32;
+  for (const x of [-w / 2, w / 2]) for (const y of [-h / 2, h / 2]) for (const z of [-d / 2, d / 2]) {
+    const forward = x * sin + z * cos;
+    const depth = forward * level + y * up;
+    const halfWidth = Math.abs(x * cos - z * sin);
+    const halfHeight = Math.abs(y * level - forward * up);
+    distance = Math.max(distance, depth + Math.max(halfWidth / tanX, halfHeight / tanY));
+  }
+  const direction = [level * Math.sin(theta + rot), up, level * Math.cos(theta + rot)];
+  return { target, pos: target.map((v, i) => v + direction[i] * distance) };
+}

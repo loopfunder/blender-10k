@@ -4,7 +4,7 @@ import * as THREE from '../vendor/three.mjs';
 import { detectBrowserDevice, renderCaps } from './gpu-budget.js';
 import { createPieceStreamer, viewFromCamera } from './piece-streamer.js';
 import { declutterPlates } from './plate-layout.js';
-import { frameBuilt, portrait } from './gallery-frame.js';
+import { frameBuilt, frameExhibit } from './gallery-frame.js';
 import { createSiteMarkers } from './site-markers.js';
 
 const TIER_COLORS = {
@@ -297,7 +297,8 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   const plateSizes = new Map();
   const pickTargets = [];
   const keys = new Set();
-  let presets = PRESETS;
+  let builtItems = [];
+  let framing = null;
   let selectedId = null;
 
   // Objects stream in and out of GPU memory by distance; far ones show a plain block on their plinth.
@@ -314,11 +315,14 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   }
 
   function syncCamera() {
+    // Keep the hall clear when pulling back above its ceiling.
+    scene.fog.near = mode === 'orbit' ? Math.max(7, sphRadius - 14) : 7;
+    scene.fog.far = scene.fog.near + 49;
     if (mode === 'orbit') {
       const sinP = Math.sin(sphPhi);
       camera.position.set(
         target.x + sphRadius * sinP * Math.sin(sphTheta),
-        Math.max(0.5, target.y + sphRadius * Math.cos(sphPhi)),
+        Math.max(0.12, target.y + sphRadius * Math.cos(sphPhi)),
         target.z + sphRadius * sinP * Math.cos(sphTheta),
       );
       camera.lookAt(target);
@@ -334,11 +338,12 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   }
 
   function resize() {
-    const w = Math.max(320, container.clientWidth);
+    const w = container.clientWidth || 320;
     const h = Math.max(320, container.clientHeight);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
+    if (mode === 'orbit' && framing) frame(framing);
   }
 
   function makePlate(item) {
@@ -367,7 +372,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
     for (const [k, wf] of openWireframes.entries()) wf.material.opacity = k === id ? 0.95 : 0.09;
   }
 
-  async function loadIndex(index) {
+  async function loadIndex(index, initialId) {
     for (const item of index.items) {
       const [px, py, pz] = item.street_placement.position;
       const rotY = ((item.street_placement.rotation_y_deg ?? 0) * Math.PI) / 180;
@@ -408,18 +413,27 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
         pickTargets.push(hit);
       }
     }
-    // "Front hall" opens on the objects that exist instead of an empty stretch of plinths.
-    const built = [...builtGroups.values()].map((e) => ({ x: e.pos[0], z: e.pos[2], height: e.height }));
-    const hero = built.length ? portrait(built[0], camera.aspect) : null;
-    presets = hero ? { ...PRESETS, market: hero, north: frameBuilt(built, camera.aspect, camera.fov) } : PRESETS;
-    focusPreset('market');
+    builtItems = index.items.filter((item) => builtGroups.has(item.id));
+    const linked = index.items.find((item) => item.id === initialId);
+    if (linked) focusProp(linked);
+    else focusPreset('market');
     streamer.update(viewFromCamera(camera, target), { force: true });
     await streamer.settle();
   }
 
-  function focusPreset(name) {
-    const p = presets[name] ?? presets.market;
+  function frame(view) {
+    framing = view;
     mode = 'orbit';
+    let pose;
+    if (view.item) {
+      pose = frameExhibit(view.item, camera.aspect, camera.fov);
+    } else if (view.group) {
+      pose = frameBuilt(view.group, camera.aspect, camera.fov, 5.2);
+    } else if (view.name === 'overview') {
+      const scale = Math.max(1, 1.07 / camera.aspect);
+      pose = { pos: [0, 54 * scale, 18 * scale], target: [0, 0, 0] };
+    }
+    const p = pose ?? PRESETS[view.name] ?? PRESETS.market;
     target.set(...p.target);
     const off = new THREE.Vector3(...p.pos).sub(target);
     sphRadius = off.length();
@@ -428,20 +442,40 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
     syncCamera();
   }
 
+  function focusPreset(name) {
+    if (name === 'market' && builtItems.length) return focusProp(builtItems[0]);
+    if (name === 'south' || name === 'north') {
+      const side = builtItems.filter((item) => (item.street_placement.position[2] > 0) === (name === 'south'));
+      // An isolated southern row reads better as a portrait than a view of empty sites.
+      if (side.length > 0 && side.length <= 2) {
+        const furthest = side.reduce((a, b) =>
+          Math.abs(a.street_placement.position[2]) >= Math.abs(b.street_placement.position[2]) ? a : b);
+        return focusProp(furthest);
+      }
+      if (side.length) {
+        streamer.setPinned([]);
+        const group = side.map((item) => {
+          const { pos, height } = builtGroups.get(item.id);
+          return { x: pos[0], z: pos[2], height };
+        });
+        frame({ group });
+        return;
+      }
+    }
+    streamer.setPinned([]);
+    frame({ name });
+  }
+
   function focusProp(item) {
-    const [px, , pz] = item.street_placement.position;
-    const h = item.geometry?.height_m ?? item.max_height_m;
     streamer.setPinned(builtGroups.has(item.id) ? [item.id] : []);
-    mode = 'orbit';
-    target.set(px, h * 0.48, pz);
-    sphRadius = Math.max(1.86, h * 2.18, 1.6 / camera.aspect);
-    sphPhi = 1.18;
-    syncCamera();
+    frame({ item });
+    return item.id;
   }
 
   function setMode(nextMode) {
     mode = nextMode === 'walk' ? 'walk' : 'orbit';
     if (mode === 'walk') {
+      streamer.setPinned([]);
       walkPos.set(-16.8, 1.48, -13.6);
       walkYaw = Math.PI * 0.5;
       walkPitch = 0.02;
@@ -482,6 +516,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
     if (Math.hypot(dx, dy) > 3) moved = true;
     lastX = e.clientX; lastY = e.clientY;
     if (mode === 'orbit') {
+      framing = null;
       sphTheta -= dx * 0.006;
       sphPhi = THREE.MathUtils.clamp(sphPhi - dy * 0.005, 0.18, Math.PI * 0.48);
     } else {
@@ -490,6 +525,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
     }
     syncCamera();
   });
+  renderer.domElement.addEventListener('pointercancel', () => { dragging = false; });
   renderer.domElement.addEventListener('pointerup', (e) => {
     dragging = false;
     if (!moved) {
@@ -508,7 +544,8 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
   renderer.domElement.addEventListener('wheel', (e) => {
     e.preventDefault();
     if (mode === 'orbit') {
-      sphRadius = THREE.MathUtils.clamp(sphRadius * (1 + e.deltaY * 0.0012), 1.1, 65);
+      framing = null;
+      sphRadius = THREE.MathUtils.clamp(sphRadius * (1 + e.deltaY * 0.0012), 0.28, 120);
       syncCamera();
     } else {
       stepWalk(-Math.sign(e.deltaY) * 1.2, 0);
@@ -531,7 +568,10 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
       const el = plateEls.get(id);
       if (!el || !entry.group.visible) continue;
       proj.set(entry.pos[0], entry.height + 0.45, entry.pos[2]).project(camera);
-      if (proj.z > 1 || proj.z < -1) { el.style.opacity = '0'; continue; }
+      if (proj.z > 1 || proj.z < -1 || (mode === 'orbit' && framing?.item)) {
+        el.style.visibility = 'hidden';
+        continue;
+      }
       if (!plateSizes.has(id)) plateSizes.set(id, [el.offsetWidth || 180, el.offsetHeight || 42]);
       const [pw, ph] = plateSizes.get(id);
       shown.push({ id, el, x: (proj.x * 0.5 + 0.5) * w, y: (-proj.y * 0.5 + 0.5) * h, w: pw, h: ph, depth: proj.z, pinned: id === selectedId });
@@ -539,7 +579,7 @@ export function createStreetViewer({ container, plateLayer, onSelect }) {
     const keep = declutterPlates(shown);
     for (const s of shown) {
       const on = keep.has(s.id) && s.x > s.w/2 && s.x < w-s.w/2 && s.y > s.h && s.y < h && (s.pinned || mode === 'walk' || sphRadius > 6);
-      s.el.style.opacity = on ? '1' : '0';
+      s.el.style.visibility = on ? 'visible' : 'hidden';
       s.el.style.pointerEvents = on ? '' : 'none';
       if (on) s.el.style.transform = `translate(-50%, -100%) translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`;
     }
