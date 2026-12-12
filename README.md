@@ -4,6 +4,8 @@ A public-domain CC0-1.0 museum of everyday 3D objects sculpted in Blender and su
 
 [**The last metre**](docs/CRAFT.md) shows how three everyday objects reward a closer look.
 
+[**The collector’s desk**](docs/SCENE.md) · 5 models in one scene, with maker credits and original files.
+
 ## Opening Collection
 
 - **100 initial museum plinths** (`desk/items/o0001.json` through `o0100.json`), expandable to `o10000`.
