@@ -9,6 +9,14 @@ from mathutils import Vector, noise
 def _pbr_textures(name, base_rgb, roughness, metallic, grain_scale=12.0,
                   grain_amp=0.06, streak_x=1.0, streak_y=1.0,
                   normal_strength=0.6, coat=0.0, coat_rough=0.15, tex_sz=128):
+    # Match bump amplitude to the physical finish. The original seed and
+    # colour recipe stay fixed when the texture sampling density changes.
+    tex_sz = max(160, tex_sz)
+    label = name.lower()
+    organic = any(k in label for k in ('bark','cork','leather','moss','foliage','felt','paper','cane','stone'))
+    polished = any(k in label for k in ('glass','chrome','mirror','polished','enamel','glaze','steel','brass','aluminum'))
+    normal_strength *= .46 if organic else .056 if polished else .163
+    grain_amp *= .82 if organic else .39 if polished else .73
     mat = bpy.data.materials.new(name=name)
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
@@ -204,11 +212,140 @@ def _ground_scene():
     bpy.context.view_layer.update()
 
 
+from math import pi, sin, cos, sqrt, floor, atan2, hypot
+from mathutils import Vector as V, Matrix
+
+TAU = 2*pi
+X, Y, Z = V((1,0,0)), V((0,1,0)), V((0,0,1))
+GEO = {}
+GROUP = ''
+SCALE = 1.0
+
+
+def group(label):
+    global GROUP
+    GROUP = label
+
+
+def emit(m, vertices, faces, tex=None, smooth=False):
+    # Keep cohesive components together while preserving UV corners and creases.
+    pts, polys, charts, mats, soft = GEO.setdefault(GROUP, ([],[],[],[],[]))
+    start = len(pts)
+    p = [V(u) for u in vertices]
+    pts.extend(tuple(v*SCALE) for v in p)
+    for k,f in enumerate(faces):
+        polys.append(tuple(start+i for i in f))
+        mats.append(m)
+        soft.append(smooth[k] if isinstance(smooth,list) else smooth)
+        if tex is not None and tex[k] is not None:
+            charts.extend(tex[k])
+        else:
+            n = (p[f[1]]-p[f[0]]).cross(p[f[2]]-p[f[0]])
+            ax = max(range(3),key=lambda i:abs(n[i]))
+            u,v = [(1,2),(0,2),(0,1)][ax]
+            charts.extend((p[i][u]*2.5,p[i][v]*2.5) for i in f)
+
+
+def assemble():
+    for label,(pts,polys,charts,keys,soft) in GEO.items():
+        mesh = bpy.data.meshes.new(label)
+        mesh.from_pydata(pts,[],polys)
+        ids = {}
+        for k in keys:
+            if k not in ids:
+                ids[k] = len(ids)
+                mesh.materials.append(k)
+        layer = mesh.uv_layers.new(name='Grain')
+        layer.data.foreach_set('uv',[a for pair in charts for a in pair])
+        mesh.polygons.foreach_set('material_index',[ids[k] for k in keys])
+        mesh.polygons.foreach_set('use_smooth',soft)
+        mesh.update()
+        obj = bpy.data.objects.new(label,mesh)
+        bpy.context.scene.collection.objects.link(obj)
+
+
+def basis(normal):
+    w = V(normal).normalized()
+    u = (Y if abs(w.y)<.9 else Z).cross(w).normalized()
+    return u, w.cross(u), w
+
+
+def loft(m, rows, end=True, smooth=True, repeats=None, vscale=2.5, closed=False, planar=None):
+    """Skin rows of circular sections. Caps are planar and side UVs follow the surface."""
+    n = len(rows[0])
+    pts = [V(c) for ring in rows for c in ring]
+    perimeter = [0]
+    for j in range(n):
+        perimeter.append(perimeter[-1]+(pts[j]-pts[(j+1)%n]).length)
+    rep = max(1,round(perimeter[-1]*vscale)) if repeats is None else repeats
+    u = [x*rep/perimeter[-1] for x in perimeter]
+    faces, uv, shading = [],[],[]
+    v = 0
+    for k in range(len(rows)-1+int(closed)):
+        a, b = k*n, ((k+1)%len(rows))*n
+        h = v+(pts[b]-pts[a]).length*vscale
+        for j in range(n):
+            l = (j+1)%n
+            f = (a+j,a+l,b+l,b+j)
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else
+                      [(u[j],v),(u[j+1],v),(u[j+1],h),(u[j],h)])
+            shading.append(smooth[k] if isinstance(smooth,list) else smooth)
+        v = h
+    if end and not closed:
+        for f in (tuple(reversed(range(n))),tuple(range(len(pts)-n,len(pts)))):
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else None)
+            shading.append(False)
+    emit(m,pts,faces,uv,shading)
+
+
+def turn(m, center, profile, n=32, axis=Z, closed=False, smooth=True, planar=None, phase=0):
+    u,v,w = basis(axis)
+    c = V(center)
+    dirs = [u*cos(TAU*j/n+phase)+v*sin(TAU*j/n+phase) for j in range(n)]
+    rows = [[c+h*w+r*d for d in dirs] for r,h in profile]
+    loft(m,rows,closed=closed,smooth=smooth,planar=planar)
+
+
+def halo(m,c,r,t,n=32,axis=Z,seg=6):
+    turn(m,c,[(r+t*cos(TAU*i/seg),t*sin(TAU*i/seg)) for i in range(seg)],n,axis,True)
+
+
+def cable(m, line, radius, n=8):
+    p = [V(c) for c in line]
+    radii = radius if isinstance(radius,list) else [radius]*len(p)
+    rows = []
+    for i, (a,r) in enumerate(zip(p,radii)):
+        d = (p[min(i+1,len(p)-1)]-p[max(i-1,0)]).normalized()
+        u = (u-d*u.dot(d)).normalized() if i else basis(d)[0]
+        v = d.cross(u)
+        rows.append([a+r*(cos(TAU*j/n)*u+sin(TAU*j/n)*v) for j in range(n)])
+    loft(m,rows)
+
+
+def oval(m, c, radii, n=12, k=6, rot=None):
+    x,y,z = radii
+    c = V(c)
+    u,v,w = (rot@X,rot@Y,rot@Z) if rot else (X,Y,Z)
+    dirs = [u*(x*cos(TAU*j/n))+v*(y*sin(TAU*j/n)) for j in range(n)]
+    rows = []
+    for i in range(k):
+        a = pi*((i+.5)/k-.5)
+        rows.append([c+w*(z*sin(a))+d*cos(a) for d in dirs])
+    loft(m,rows)
+
+
+def radial(a):
+    return X*cos(a)+Y*sin(a)
+
+
+
 def build():
     enamel = _pbr_textures(
-        "BurgundyEnamelCastIron", (0.50, 0.042, 0.052), roughness=0.20, metallic=0.04,
+        "BurgundyEnamelCastIron", (.557,.052,.076), roughness=0.20, metallic=0.04,
         grain_scale=18.0, grain_amp=0.06, streak_x=1.4, streak_y=1.0,
-        normal_strength=0.32, coat=0.62, coat_rough=0.12, tex_sz=128,
+        normal_strength=0.32, coat=.519, coat_rough=.174, tex_sz=128,
     )
     iron = _pbr_textures(
         "SeasonedCastIron", (0.045, 0.045, 0.048), roughness=0.62, metallic=0.35,
@@ -239,7 +376,7 @@ def build():
         (0.0, 0.012), (0.282, 0.012), (0.306, 0.042), (0.318, 0.100),
         (0.326, 0.180), (0.334, 0.260), (0.340, 0.318), (0.336, 0.334),
         (0.305, 0.334), (0.298, 0.280), (0.282, 0.060), (0.0, 0.045),
-    ], 48, enamel)
+    ], 52, enamel)
 
     # 3. Seasoned cast-iron rim collar
     _add_lathe("CastIronRimCollar", [
@@ -251,28 +388,15 @@ def build():
     for side, sgn in (("L", -1.0), ("R", 1.0)):
         _add_bevel_box(
             f"HandleBolster_{side}", (0.063, 0.274, 0.068),
-            loc=(sgn * 0.304, 0.0, 0.262), bevel=0.014, segs=3, mat=trim,
+            loc=(sgn * 0.304, 0.0, 0.262), bevel=0.014, segs=3, mat=enamel,
         )
-        pts = []
-        rads = []
-        steps = 19
-        for i in range(steps):
-            t = i / (steps - 1)
-            ang = -0.45 * math.pi + 0.90 * math.pi * t
-            x = sgn * (0.308 + 0.125 * math.cos(ang))
-            y = 0.124 * math.sin(ang)
-            z = 0.266 + 0.012 * math.cos(ang)
-            pts.append((x, y, z))
-            rads.append(0.019 + 0.004 * (1.0 - abs(2.0 * t - 1.0)))
-        _add_tube(f"HandleLoop_{side}", pts, rads, 18, enamel)
-
     # 5. Concentric stepped dome lid
     _add_lathe("LidConcentricDome", [
         (0.300, 0.346), (0.348, 0.346), (0.354, 0.358), (0.346, 0.370),
-        (0.312, 0.380), (0.292, 0.386), (0.284, 0.396), (0.252, 0.404),
-        (0.232, 0.409), (0.224, 0.418), (0.184, 0.425), (0.158, 0.428),
+        (.321,.381),(.294,.386),(.287,.397),(.28,.399),(.252,.404),
+        (.232,.409),(.226,.42),(.218,.422),(.184,.425),(.158,.428),
         (0.148, 0.433), (0.066, 0.434), (0.0, 0.434),
-    ], 48, enamel)
+    ], 52, enamel)
 
     # 6. Four lid alignment lugs around rim
     for k in range(4):
@@ -302,4 +426,32 @@ def build():
         (0.0, 0.544), (0.025, 0.544), (0.023, 0.551), (0.012, 0.554), (0.0, 0.554),
     ], 28, bronze)
 
+
+    GEO.clear()
+    group('Ears - broad enamel handles')
+    for side in (-1,1):
+        rows=[]
+        for j in range(18):
+            a=pi*(j/17-.5)
+            x=side*(.309+.128*max(0,cos(a))**.612)
+            y=.127*sin(a)
+            z=.264+.028*cos(a)
+            n=V((side*cos(a),sin(a),0))
+            row=[]
+            for k in range(12):
+                b=TAU*k/12
+                w=.024+.011*abs(sin(a))
+                row.append(V((x,y,z))+n*(w*cos(b))+Z*(.016*sin(b)))
+            rows.append(row if side>0 else row[::-1])
+        loft(enamel,rows)
+        for sy in (-1,1):
+            oval(enamel,(side*.322,.12*sy,.271),(.042,.044,.025),10,5)
+    group('Finial - fluted brass crown and rolled lip')
+    for j in range(18):
+        a=TAU*j/18
+        q=radial(a)
+        cable(bronze,[q*.074+Z*.514,q*.075+Z*.526,q*.068+Z*.537],.0028,5)
+    halo(bronze,(0,0,.497),.038,.003,24)
+    halo(trim,(0,0,.349),.352,.004,48,Z,5)
+    assemble()
     _ground_scene()

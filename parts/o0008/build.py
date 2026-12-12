@@ -9,6 +9,14 @@ from mathutils import Vector, noise
 def _pbr_textures(name, base_rgb, roughness, metallic, grain_scale=12.0,
                   grain_amp=0.06, streak_x=1.0, streak_y=1.0,
                   normal_strength=0.6, coat=0.0, coat_rough=0.15, tex_sz=128):
+    # Match bump amplitude to the physical finish. The original seed and
+    # colour recipe stay fixed when the texture sampling density changes.
+    tex_sz = max(160, tex_sz)
+    label = name.lower()
+    organic = any(k in label for k in ('bark','cork','leather','moss','foliage','felt','paper','cane','stone'))
+    polished = any(k in label for k in ('glass','chrome','mirror','polished','enamel','glaze','steel','brass','aluminum'))
+    normal_strength *= .46 if organic else .056 if polished else .163
+    grain_amp *= .82 if organic else .39 if polished else .73
     mat = bpy.data.materials.new(name=name)
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
@@ -222,6 +230,173 @@ def _ground_scene():
     bpy.context.view_layer.update()
 
 
+from math import pi, sin, cos, sqrt, floor, atan2, hypot
+from mathutils import Vector as V, Matrix
+
+TAU = 2*pi
+X, Y, Z = V((1,0,0)), V((0,1,0)), V((0,0,1))
+GEO = {}
+GROUP = ''
+SCALE = 1.0
+
+
+def group(label):
+    global GROUP
+    GROUP = label
+
+
+def emit(m, vertices, faces, tex=None, smooth=False):
+    # Keep cohesive components together while preserving UV corners and creases.
+    pts, polys, charts, mats, soft = GEO.setdefault(GROUP, ([],[],[],[],[]))
+    start = len(pts)
+    p = [V(u) for u in vertices]
+    pts.extend(tuple(v*SCALE) for v in p)
+    for k,f in enumerate(faces):
+        polys.append(tuple(start+i for i in f))
+        mats.append(m)
+        soft.append(smooth[k] if isinstance(smooth,list) else smooth)
+        if tex is not None and tex[k] is not None:
+            charts.extend(tex[k])
+        else:
+            n = (p[f[1]]-p[f[0]]).cross(p[f[2]]-p[f[0]])
+            ax = max(range(3),key=lambda i:abs(n[i]))
+            u,v = [(1,2),(0,2),(0,1)][ax]
+            charts.extend((p[i][u]*2.5,p[i][v]*2.5) for i in f)
+
+
+def assemble():
+    for label,(pts,polys,charts,keys,soft) in GEO.items():
+        mesh = bpy.data.meshes.new(label)
+        mesh.from_pydata(pts,[],polys)
+        ids = {}
+        for k in keys:
+            if k not in ids:
+                ids[k] = len(ids)
+                mesh.materials.append(k)
+        layer = mesh.uv_layers.new(name='Grain')
+        layer.data.foreach_set('uv',[a for pair in charts for a in pair])
+        mesh.polygons.foreach_set('material_index',[ids[k] for k in keys])
+        mesh.polygons.foreach_set('use_smooth',soft)
+        mesh.update()
+        obj = bpy.data.objects.new(label,mesh)
+        bpy.context.scene.collection.objects.link(obj)
+
+
+def basis(normal):
+    w = V(normal).normalized()
+    u = (Y if abs(w.y)<.9 else Z).cross(w).normalized()
+    return u, w.cross(u), w
+
+
+def loft(m, rows, end=True, smooth=True, repeats=None, vscale=2.5, closed=False, planar=None):
+    """Skin rows of circular sections. Caps are planar and side UVs follow the surface."""
+    n = len(rows[0])
+    pts = [V(c) for ring in rows for c in ring]
+    perimeter = [0]
+    for j in range(n):
+        perimeter.append(perimeter[-1]+(pts[j]-pts[(j+1)%n]).length)
+    rep = max(1,round(perimeter[-1]*vscale)) if repeats is None else repeats
+    u = [x*rep/perimeter[-1] for x in perimeter]
+    faces, uv, shading = [],[],[]
+    v = 0
+    for k in range(len(rows)-1+int(closed)):
+        a, b = k*n, ((k+1)%len(rows))*n
+        h = v+(pts[b]-pts[a]).length*vscale
+        for j in range(n):
+            l = (j+1)%n
+            f = (a+j,a+l,b+l,b+j)
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else
+                      [(u[j],v),(u[j+1],v),(u[j+1],h),(u[j],h)])
+            shading.append(smooth[k] if isinstance(smooth,list) else smooth)
+        v = h
+    if end and not closed:
+        for f in (tuple(reversed(range(n))),tuple(range(len(pts)-n,len(pts)))):
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else None)
+            shading.append(False)
+    emit(m,pts,faces,uv,shading)
+
+
+def turn(m, center, profile, n=32, axis=Z, closed=False, smooth=True, planar=None, phase=0):
+    u,v,w = basis(axis)
+    c = V(center)
+    dirs = [u*cos(TAU*j/n+phase)+v*sin(TAU*j/n+phase) for j in range(n)]
+    rows = [[c+h*w+r*d for d in dirs] for r,h in profile]
+    loft(m,rows,closed=closed,smooth=smooth,planar=planar)
+
+
+def axle(m, a, b, r, n=16, bevel=0):
+    a, b = V(a), V(b)
+    L = (b-a).length
+    q = min(bevel,L*.33,r*.42)
+    profile = [(r-q,0),(r,q),(r,L-q),(r-q,L)] if q else [(r,0),(r,L)]
+    turn(m,a,profile,n,b-a,smooth=(n>8))
+
+
+def drum(m, c, radius, length, n=32, axis=Z, bevel=0):
+    off = V(axis).normalized()*(length*.5)
+    axle(m,V(c)-off,V(c)+off,radius,n,bevel)
+
+
+def halo(m,c,r,t,n=32,axis=Z,seg=6):
+    turn(m,c,[(r+t*cos(TAU*i/seg),t*sin(TAU*i/seg)) for i in range(seg)],n,axis,True)
+
+
+def box(m,c,size,ch=0,rot=None):
+    a,b,h = (x*.5 for x in size)
+    c = V(c)
+    rows = []
+    cut = min(ch,a*.48,b*.48,h*.48)
+    for z,q in ([(-h,cut),(-h+cut,0),(h-cut,0),(h,cut)] if cut else [(-h,0),(h,0)]):
+        xx,yy = a-q,b-q
+        row=[]
+        for sx,sy in ((1,1),(-1,1),(-1,-1),(1,-1)):
+            if cut:
+                r = cut - q*.7
+                ends = ((xx,yy-r),(xx-r,yy))
+                if sx*sy<0: ends = ends[::-1]
+            else:
+                ends = ((xx,yy),)
+            for x,y in ends:
+                pt = V((sx*x,sy*y,z))
+                row.append(c+(rot@pt if rot else pt))
+        rows.append(row)
+    loft(m,rows,smooth=False)
+
+
+def radial(a):
+    return X*cos(a)+Y*sin(a)
+
+
+def sweep(m,pts,radii,segments,hollow):
+    # Interpolate the original section anchors. The local Y axis is
+    # constant along each curve and the throat turns back inside the lip.
+    path=[V(p) for p in pts]
+    centres=[]
+    widths=[]
+    for i in range(len(path)-1):
+        p,q=path[i],path[i+1]
+        u=.5*(q-path[max(0,i-1)])
+        v=.5*(path[min(len(path)-1,i+2)]-p)
+        for k in range(4):
+            t=k/4
+            centres.append(p+(q-p)*t*t*(3-2*t)+t*(1-t)*((1-t)*u-t*v))
+            widths.append(radii[i]*(1-t)+radii[i+1]*t)
+    centres.append(path[-1])
+    widths.append(radii[-1])
+    rows=[]
+    bore=[]
+    for j,(p,r) in enumerate(zip(centres,widths)):
+        side=(centres[min(len(centres)-1,j+1)]-centres[max(j-1,0)]).normalized().cross(Y)
+        dirs=[Y*cos(TAU*k/segments)+side*sin(TAU*k/segments)*(1 if hollow else 1.109) for k in range(segments)]
+        rows.append([p+d*r for d in dirs])
+        if hollow and j>=len(centres)-7:
+            bore.append([p+d*(r-.003) for d in dirs])
+    loft(m,rows+list(reversed(bore)))
+
+
+
 def build():
     steel_black = _pbr_textures(
         "MatteBlackSteel", (0.06, 0.062, 0.068), roughness=0.42, metallic=0.55,
@@ -239,7 +414,7 @@ def build():
         normal_strength=0.45, coat=0.35, coat_rough=0.14, tex_sz=96,
     )
     walnut = _pbr_textures(
-        "OiledWalnut", (0.28, 0.14, 0.065), roughness=0.34, metallic=0.0,
+        "OiledWalnut", (.47,.249,.097), roughness=0.34, metallic=0.0,
         grain_scale=9.0, grain_amp=0.18, streak_x=4.5, streak_y=0.7,
         normal_strength=0.55, coat=0.32, coat_rough=0.18, tex_sz=128,
     )
@@ -251,7 +426,7 @@ def build():
     # 1. Grounded rubber pad + satin steel induction base
     _add_lathe("RubberBasePad", [
         (0.0, 0.0), (0.195, 0.0), (0.198, 0.014), (0.192, 0.026), (0.0, 0.026),
-    ], 44, rubber)
+    ], 36, rubber)
     _add_lathe("SteelInductionBase", [
         (0.0, 0.020), (0.214, 0.020), (0.222, 0.038), (0.220, 0.064), (0.212, 0.070), (0.0, 0.070),
     ], 44, steel_satin)
@@ -266,7 +441,7 @@ def build():
     # 3. Brushed brass upper rim ring
     _add_lathe("BrassRimRing", [
         (0.168, 0.514), (0.186, 0.514), (0.189, 0.522), (0.185, 0.529), (0.168, 0.528), (0.168, 0.514),
-    ], 48, brass)
+    ], 40, brass)
 
     # 4. Vented domed lid + 3 brass vent grommets + walnut/brass finial
     _add_lathe("VentedLidDome", [
@@ -297,7 +472,7 @@ def build():
         (0.418, 0.0, 0.535), (0.445, 0.0, 0.562), (0.456, 0.0, 0.565),
     ]
     spout_rads = [0.031, 0.027, 0.023, 0.020, 0.018, 0.016, 0.015, 0.014, 0.013]
-    _add_tube("GooseneckSpout", spout_pts, spout_rads, 24, steel_black, hollow_end=True)
+
     _add_lathe("SpoutBaseCollar", [
         (0.0, -0.025), (0.044, -0.025), (0.042, 0.012), (0.032, 0.038), (0.0, 0.044),
     ], 28, brass, loc=(0.220, 0.0, 0.142), rot=(0.0, math.pi * 0.5, 0.0))
@@ -316,14 +491,32 @@ def build():
         ], 16, brass, loc=(-0.265, sgn * 0.024, 0.420), rot=(sgn * math.pi * 0.5, 0.0, 0.0))
 
     handle_pts = [
-        (-0.262, 0.0, 0.425), (-0.315, 0.0, 0.436), (-0.365, 0.0, 0.422),
+        (-.267,0,.42),(-.322,0,.446),(-.378,0,.426),
         (-0.388, 0.0, 0.370), (-0.388, 0.0, 0.290), (-0.376, 0.0, 0.210),
         (-0.352, 0.0, 0.145), (-0.335, 0.0, 0.125),
     ]
-    handle_rads = [0.020, 0.024, 0.028, 0.030, 0.029, 0.028, 0.027, 0.025]
-    _add_tube("WalnutCounterbalanceHandle", handle_pts, handle_rads, 24, walnut)
+    handle_rads = [0.021,.03,.037,.035,.032,.03,.028,.025]
+
     _add_lathe("HandleBrassCounterweight", [
         (0.0, -0.014), (0.032, -0.014), (0.032, 0.010), (0.024, 0.020), (0.0, 0.020),
-    ], 24, brass, loc=(-0.335, 0.0, 0.122), rot=(0.0, -0.25, 0.0))
+    ], 24, brass, loc=(-.332, 0., .121), rot=(0.,-.683,0.))
 
+
+    GEO.clear()
+    group('Neck - drawn tube with rolled and lined end')
+    sweep(steel_black,spout_pts,spout_rads,18,True)
+    group('Grip - swept walnut')
+    sweep(walnut,handle_pts,handle_rads,15,False)
+    for j in range(3):
+        a=j*TAU/3+.35
+        drum(rubber,.088*radial(a)+.568*Z,.006,.005,12)
+    group('Mounts - collar ferrules and steel pin')
+    for x in (-.286,-.251):
+        drum(steel_black,(x,0,.42),.026,.004,18,X)
+    for side in (-1,1):
+        drum(brass,(-.374,side*.033,.42),.012,.012,16,Y,.002)
+        box(steel_black,(-.374,side*.04,.42),(.014,.003,.003))
+    drum(steel_satin,(-.327,0,.113),.025,.012,16,(.651,0,-.771))
+    halo(steel_black,(0,0,.047),.221,.004,40,Z,5)
+    assemble()
     _ground_scene()

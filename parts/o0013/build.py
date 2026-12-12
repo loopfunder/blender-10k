@@ -9,6 +9,14 @@ from mathutils import Vector, noise
 def _pbr_textures(name, base_rgb, roughness, metallic, grain_scale=14.0,
                   grain_amp=0.08, streak_x=1.0, streak_y=1.0,
                   normal_strength=0.40, coat=0.0, coat_rough=0.14, tex_sz=64, vein=False):
+    # Match bump amplitude to the physical finish. The original seed and
+    # colour recipe stay fixed when the texture sampling density changes.
+    tex_sz = max(160, tex_sz)
+    label = name.lower()
+    organic = any(k in label for k in ('bark','cork','leather','moss','foliage','felt','paper','cane','stone'))
+    polished = any(k in label for k in ('glass','chrome','mirror','polished','enamel','glaze','steel','brass','aluminum'))
+    normal_strength *= .46 if organic else .056 if polished else .163
+    grain_amp *= .82 if organic else .39 if polished else .73
     mat = bpy.data.materials.new(name=name)
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
@@ -89,7 +97,12 @@ def _finish_mesh(bm, name, mat, loc=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0), uv_sca
         ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
         for loop in face.loops:
             co = loop.vert.co
-            if az >= ax and az >= ay:
+            if name in ('MortarOuterBowl','MortarFootBase'):
+                angle=math.atan2(co.y,co.x)/TAU
+                if angle<-.4 and face.calc_center_median().y>=0:angle+=1
+                if angle>.4 and face.calc_center_median().y<0:angle-=1
+                loop[uv_layer].uv=(2*angle,.94*co.z-.31*hypot(co.x,co.y))
+            elif az >= ax and az >= ay:
                 loop[uv_layer].uv = (co.x * uv_scale, co.y * uv_scale)
             elif ax >= ay and ax >= az:
                 loop[uv_layer].uv = (co.y * uv_scale, co.z * uv_scale)
@@ -163,11 +176,229 @@ def _ground_scene():
     bpy.context.view_layer.update()
 
 
+from math import pi, sin, cos, sqrt, floor, atan2, hypot
+from mathutils import Vector as V, Matrix
+
+TAU = 2*pi
+X, Y, Z = V((1,0,0)), V((0,1,0)), V((0,0,1))
+GEO = {}
+GROUP = ''
+SCALE = 1.0
+
+
+def sat(a):
+    return min(1.0, max(0.0, a))
+
+
+def seed(i, j=0):
+    n = (i*198491317 ^ j*6542989 ^ 0x85157af5) & 0xffffffff
+    n = ((n ^ (n >> 16))*0x7feb352d) & 0xffffffff
+    n = ((n ^ (n >> 15))*0x846ca68b) & 0xffffffff
+    return ((n ^ (n >> 16)) & 65535)/65535
+
+
+def cloud(u, v, nx, ny):
+    # Seamless value noise, including the central differences on the map border.
+    x, y = u*nx, v*ny
+    ix, iy = floor(x), floor(y)
+    a, b = x-ix, y-iy
+    a, b = a*a*(3-2*a), b*b*(3-2*b)
+    i, j, k, l = ix%nx, (ix+1)%nx, iy%ny, (iy+1)%ny
+    return ((1-b)*((1-a)*seed(i,k)+a*seed(j,k)) +
+            b*((1-a)*seed(i,l)+a*seed(j,l)))-.5
+
+
+def finish(name, rgb, r, metal=0, kind='cast', sz=128, coat=0, strength=.32, paint=None):
+    """Bake periodic diffuse, packed roughness/metal and tangent-space relief maps."""
+    mat = bpy.data.materials.new(name)
+    nt = mat.node_tree
+    shader = nt.nodes.get('Principled BSDF')
+    if coat:
+        shader.inputs['Coat Weight'].default_value = coat
+        shader.inputs['Coat Roughness'].default_value = .18
+    alb, orm, normals, levels = [], [], [], []
+    for j in range(sz):
+        v = (j+.5)/sz
+        for i in range(sz):
+            u = (i+.5)/sz
+            n = seed(i,j)-.5
+            a = cloud(u,v,5,5)
+            b = cloud(u,v,21,21)
+            c = cloud(u,v,63,63)
+            if paint:
+                color, rough, h = paint(u,v,a,b,c,n)
+            else:
+                if kind == 'wood':
+                    # Quarter sawn grain with wandering medullary streaks and open pores.
+                    w = v + .052*a + .01*sin(2*TAU*u) + .004*b
+                    rings = sin(23*TAU*w + 2.1*sin(6*TAU*w))
+                    pore = max(0, cloud(u,w,15,102)*3-.61)
+                    t = .33*a+.12*b+.13*rings+.19*cloud(u,w,5,96)-.56*pore+.10*n
+                    h = .05*rings+.035*n-.19*pore
+                elif kind == 'turned':
+                    t = .12*a+.06*b+.058*n+.046*sin(TAU*(v*58+.03*b))
+                    h = .06*sin(TAU*(v*58+.03*b))+.042*n
+                elif kind == 'ore':
+                    # Interlocking mineral grain and pitted seams.
+                    pit = max(0,-.44-c-.25*b-.17*n)
+                    t = .4*a+.34*b+.28*c+.18*n-1.8*pit
+                    h = .22*a+.24*b+.15*c+.14*n-.8*pit
+                else:
+                    t = .14*a+.11*b+.072*c+.06*n
+                    h = .06*a+.03*b+.07*c+.047*n
+                rough = r - t*.19 + .072*b + .037*n
+                color = [channel*(1+t) for channel in rgb]
+            alb.extend((sat(color[0]),sat(color[1]),sat(color[2]),1.))
+            orm.extend((1.,sat(rough),metal,1.))
+            levels.append(h)
+    for j in range(sz):
+        for i in range(sz):
+            a = levels[j*sz+(i-1)%sz]-levels[j*sz+(i+1)%sz]
+            b = levels[((j-1)%sz)*sz+i]-levels[((j+1)%sz)*sz+i]
+            d = .5/sqrt(1+a*a+b*b)
+            normals.extend((.5+a*d,.5+b*d,.5+d,1.))
+    def sampler(tag, data, y):
+        im = bpy.data.images.new(name.replace(' ','-')+'-'+tag,width=sz,height=sz,alpha=False)
+        if tag != 'Color':
+            im.colorspace_settings.name = 'Non-Color'
+        im.pixels.foreach_set(data)
+        node = nt.nodes.new('ShaderNodeTexImage')
+        node.location = (-860,y)
+        node.image = im
+        return node.outputs['Color']
+    link = nt.links.new
+    link(sampler('Color',alb,420),shader.inputs['Base Color'])
+    sep = nt.nodes.new('ShaderNodeSeparateColor')
+    sep.location = (-515,0)
+    link(sampler('Surface',orm,20),sep.inputs['Color'])
+    link(sep.outputs['Green'],shader.inputs['Roughness'])
+    link(sep.outputs['Blue'],shader.inputs['Metallic'])
+    nm = nt.nodes.new('ShaderNodeNormalMap')
+    nm.location = (-515,-340)
+    nm.inputs['Strength'].default_value = strength
+    link(sampler('Normal',normals,-400),nm.inputs['Color'])
+    link(nm.outputs['Normal'],shader.inputs['Normal'])
+    return mat
+
+
+def group(label):
+    global GROUP
+    GROUP = label
+
+
+def emit(m, vertices, faces, tex=None, smooth=False):
+    # Keep cohesive components together while preserving UV corners and creases.
+    pts, polys, charts, mats, soft = GEO.setdefault(GROUP, ([],[],[],[],[]))
+    start = len(pts)
+    p = [V(u) for u in vertices]
+    pts.extend(tuple(v*SCALE) for v in p)
+    for k,f in enumerate(faces):
+        polys.append(tuple(start+i for i in f))
+        mats.append(m)
+        soft.append(smooth[k] if isinstance(smooth,list) else smooth)
+        if tex is not None and tex[k] is not None:
+            charts.extend(tex[k])
+        else:
+            n = (p[f[1]]-p[f[0]]).cross(p[f[2]]-p[f[0]])
+            ax = max(range(3),key=lambda i:abs(n[i]))
+            u,v = [(1,2),(0,2),(0,1)][ax]
+            charts.extend((p[i][u]*2.5,p[i][v]*2.5) for i in f)
+
+
+def assemble():
+    for label,(pts,polys,charts,keys,soft) in GEO.items():
+        mesh = bpy.data.meshes.new(label)
+        mesh.from_pydata(pts,[],polys)
+        ids = {}
+        for k in keys:
+            if k not in ids:
+                ids[k] = len(ids)
+                mesh.materials.append(k)
+        layer = mesh.uv_layers.new(name='Grain')
+        layer.data.foreach_set('uv',[a for pair in charts for a in pair])
+        mesh.polygons.foreach_set('material_index',[ids[k] for k in keys])
+        mesh.polygons.foreach_set('use_smooth',soft)
+        mesh.update()
+        obj = bpy.data.objects.new(label,mesh)
+        bpy.context.scene.collection.objects.link(obj)
+
+
+def basis(normal):
+    w = V(normal).normalized()
+    u = (Y if abs(w.y)<.9 else Z).cross(w).normalized()
+    return u, w.cross(u), w
+
+
+def loft(m, rows, end=True, smooth=True, repeats=None, vscale=2.5, closed=False, planar=None):
+    """Skin rows of circular sections. Caps are planar and side UVs follow the surface."""
+    n = len(rows[0])
+    pts = [V(c) for ring in rows for c in ring]
+    perimeter = [0]
+    for j in range(n):
+        perimeter.append(perimeter[-1]+(pts[j]-pts[(j+1)%n]).length)
+    rep = max(1,round(perimeter[-1]*vscale)) if repeats is None else repeats
+    u = [x*rep/perimeter[-1] for x in perimeter]
+    faces, uv, shading = [],[],[]
+    v = 0
+    for k in range(len(rows)-1+int(closed)):
+        a, b = k*n, ((k+1)%len(rows))*n
+        h = v+(pts[b]-pts[a]).length*vscale
+        for j in range(n):
+            l = (j+1)%n
+            f = (a+j,a+l,b+l,b+j)
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else
+                      [(u[j],v),(u[j+1],v),(u[j+1],h),(u[j],h)])
+            shading.append(smooth[k] if isinstance(smooth,list) else smooth)
+        v = h
+    if end and not closed:
+        for f in (tuple(reversed(range(n))),tuple(range(len(pts)-n,len(pts)))):
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else None)
+            shading.append(False)
+    emit(m,pts,faces,uv,shading)
+
+
+def turn(m, center, profile, n=32, axis=Z, closed=False, smooth=True, planar=None, phase=0):
+    u,v,w = basis(axis)
+    c = V(center)
+    dirs = [u*cos(TAU*j/n+phase)+v*sin(TAU*j/n+phase) for j in range(n)]
+    rows = [[c+h*w+r*d for d in dirs] for r,h in profile]
+    loft(m,rows,closed=closed,smooth=smooth,planar=planar)
+
+
+def halo(m,c,r,t,n=32,axis=Z,seg=6):
+    turn(m,c,[(r+t*cos(TAU*i/seg),t*sin(TAU*i/seg)) for i in range(seg)],n,axis,True)
+
+
+def oval(m, c, radii, n=12, k=6, rot=None):
+    x,y,z = radii
+    c = V(c)
+    u,v,w = (rot@X,rot@Y,rot@Z) if rot else (X,Y,Z)
+    dirs = [u*(x*cos(TAU*j/n))+v*(y*sin(TAU*j/n)) for j in range(n)]
+    rows = []
+    for i in range(k):
+        a = pi*((i+.5)/k-.5)
+        rows.append([c+w*(z*sin(a))+d*cos(a) for d in dirs])
+    loft(m,rows)
+
+
+def radial(a):
+    return X*cos(a)+Y*sin(a)
+
+
+def carrara(u,v,a,b,c,n):
+    warp=.129*a+.024*b+.014*c+.0041*n
+    w=abs(sin(TAU*(1.04*sin(TAU*u)*.31+2*v+u+warp)))
+    vein=max(0,1-w*6.1)**2
+    capillary=max(0,1-abs(sin(TAU*(u-v+2*warp)))*25)
+    r=.877+.119*a+.037*b+.024*c+.016*n-.223*vein-.143*capillary-.074*max(0,1-w*1.83)
+    return (r+.031,r+.019,r),.25+.038*b-.013*vein,.037*c+.02*n-.019*vein
+
+
+
 def build():
-    marble = _pbr_textures(
-        "CarraraMarble", (0.90, 0.89, 0.86), roughness=0.22, metallic=0.0,
-        grain_scale=6.0, grain_amp=0.20, normal_strength=0.28, coat=0.55, coat_rough=0.10, tex_sz=64, vein=True,
-    )
+    marble=finish('Carrara polished stone',(.9,.89,.86),.22,sz=396,coat=.38,strength=.33,paint=carrara)
     honed = _pbr_textures(
         "HonedMarbleCavity", (0.76, 0.74, 0.70), roughness=0.65, metallic=0.0,
         grain_scale=12.0, grain_amp=0.14, normal_strength=0.45, tex_sz=64, vein=True,
@@ -180,33 +411,51 @@ def build():
     _add_lathe("MortarFootBase", [
         (0.0, 0.0), (0.205, 0.0), (0.215, 0.025), (0.208, 0.065),
         (0.195, 0.095), (0.0, 0.095),
-    ], 56, marble)
+    ], 44, marble)
 
     _add_lathe("BrassBaseCollar", [
         (0.0, 0.055), (0.214, 0.055), (0.214, 0.075), (0.0, 0.075),
-    ], 56, brass)
+    ], 44, brass)
 
     _add_lathe("MortarOuterBowl", [
         (0.0, 0.085), (0.198, 0.085), (0.260, 0.145), (0.315, 0.245),
-        (0.350, 0.365), (0.365, 0.470), (0.355, 0.505), (0.312, 0.505),
-        (0.296, 0.470), (0.260, 0.315), (0.195, 0.225), (0.105, 0.175), (0.0, 0.163),
+        (.35,.365),(.364,.447),(.365,.47),(.363,.493),(.355,.505),(.345,.510),(.319,.510),(.31,.503),
+        (.296,.47),(.285,.414),(.26,.323),(.195,.234),(.105,.18),(0.,.168),
     ], 64, marble)
 
-    _add_lathe("MortarGrindCavity", [
-        (0.0, 0.166), (0.105, 0.178), (0.195, 0.228), (0.260, 0.318),
-        (0.295, 0.422), (0.306, 0.484), (0.314, 0.484), (0.265, 0.250), (0.0, 0.155),
-    ], 56, honed)
+    # Assign the honed finish directly to inward-facing rings so that the
+    # boundary is a clean, turned circle with no intersecting liner.
+    bowl = bpy.data.objects.get('MortarOuterBowl').data
+    bowl.materials.append(honed)
+    for face in bowl.polygons:
+        p=face.center
+        n=face.normal
+        if .15<p.z<.469 and p.x*n.x+p.y*n.y<0:
+            face.material_index=1
 
-    pestle_pts = [
-        (-0.085, -0.020, 0.195),
-        (-0.045, -0.010, 0.255),
-        (0.015, 0.005, 0.340),
-        (0.085, 0.022, 0.440),
-        (0.160, 0.042, 0.555),
-        (0.225, 0.060, 0.655),
-        (0.268, 0.072, 0.722),
-    ]
-    pestle_rads = [0.052, 0.070, 0.056, 0.042, 0.039, 0.050, 0.034]
-    _add_tube("CurvedPestle", pestle_pts, pestle_rads, 36, marble)
 
+    GEO.clear()
+    group('Pestle - polished shaft with twin grinding heads')
+    rows=[]
+    for d,r in ((-.075,.009),(-.07,.038),(-.056,.061),(-.039,.073),(-.012,.079),(.015,.077),(.048,.069),(.09,.051),(.156,.045),(.279,.039),(.39,.036),(.507,.039),(.545,.046),(.602,.057),(.625,.054),(.645,.043),(.656,.023),(.659,.008)):
+        p=V((-.066,-.045,.246))+V((.695,.452,.619))*d+Z*(.031*d*(.6-d))
+        e=V((.695,.452,.619+.031*(.6-2*d))).normalized()
+        side=Z.cross(e).normalized()
+        rows.append([p+r*(side*cos(j*TAU/34)+e.cross(side)*sin(j*TAU/34)) for j in range(34)])
+    loft(marble,rows,vscale=1.67)
+    group('Bowl - flush brass inlay')
+    halo(brass,(0,0,.427),.3605,.0031,56,Z,5)
+    halo(brass,(0,0,.418),.359,.0028,56,Z,5)
+    for d in (.524,.539):
+        p=V((-.066,-.045,.246))+V((.695,.452,.619))*d+Z*(.031*d*(.6-d))
+        halo(brass,p,.041+(d-.524)*.32,.0031,24,(.695,.452,.604),5)
+    group('Bowl - cracked black pepper')
+    pepper=finish('Tellicherry',(.154,.079,.046),.687,kind='ore',strength=.82)
+    for j in range(21):
+        a=-pi*.28+2.33*j
+        t=.076+.055*seed(j)
+        z=.168+min(.105,t)*.114+max(0,t-.105)*.602
+        r=.009+.006*seed(j,4)
+        oval(pepper,t*radial(a)+Z*(z+.64*r),(r,r,.87*r),7,4)
+    assemble()
     _ground_scene()

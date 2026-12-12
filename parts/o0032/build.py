@@ -9,6 +9,14 @@ from mathutils import Euler, Matrix, Vector, noise
 def _pbr_textures(name, base_rgb, roughness, metallic, grain_scale=12.0,
                   grain_amp=0.06, streak_x=1.0, streak_y=1.0,
                   normal_strength=0.45, coat=0.0, coat_rough=0.14, tex_sz=96):
+    # Match bump amplitude to the physical finish. The original seed and
+    # colour recipe stay fixed when the texture sampling density changes.
+    tex_sz = max(160, tex_sz)
+    label = name.lower()
+    organic = any(k in label for k in ('bark','cork','leather','moss','foliage','felt','paper','cane','stone'))
+    polished = any(k in label for k in ('glass','chrome','mirror','polished','enamel','glaze','steel','brass','aluminum'))
+    normal_strength *= .46 if organic else .056 if polished else .163
+    grain_amp *= .82 if organic else .39 if polished else .73
     mat = bpy.data.materials.new(name=name)
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
@@ -172,6 +180,290 @@ def _ground_scene():
     bpy.context.view_layer.update()
 
 
+from math import pi, sin, cos, sqrt, floor, atan2, hypot
+from mathutils import Vector as V, Matrix
+
+TAU = 2*pi
+X, Y, Z = V((1,0,0)), V((0,1,0)), V((0,0,1))
+GEO = {}
+GROUP = ''
+SCALE = 1.0
+
+
+def sat(a):
+    return min(1.0, max(0.0, a))
+
+
+def seed(i, j=0):
+    n = (i*198491317 ^ j*6542989 ^ 0x85157af5) & 0xffffffff
+    n = ((n ^ (n >> 16))*0x7feb352d) & 0xffffffff
+    n = ((n ^ (n >> 15))*0x846ca68b) & 0xffffffff
+    return ((n ^ (n >> 16)) & 65535)/65535
+
+
+def cloud(u, v, nx, ny):
+    # Seamless value noise, including the central differences on the map border.
+    x, y = u*nx, v*ny
+    ix, iy = floor(x), floor(y)
+    a, b = x-ix, y-iy
+    a, b = a*a*(3-2*a), b*b*(3-2*b)
+    i, j, k, l = ix%nx, (ix+1)%nx, iy%ny, (iy+1)%ny
+    return ((1-b)*((1-a)*seed(i,k)+a*seed(j,k)) +
+            b*((1-a)*seed(i,l)+a*seed(j,l)))-.5
+
+
+def finish(name, rgb, r, metal=0, kind='cast', sz=128, coat=0, strength=.32, paint=None):
+    """Bake periodic diffuse, packed roughness/metal and tangent-space relief maps."""
+    mat = bpy.data.materials.new(name)
+    nt = mat.node_tree
+    shader = nt.nodes.get('Principled BSDF')
+    if coat:
+        shader.inputs['Coat Weight'].default_value = coat
+        shader.inputs['Coat Roughness'].default_value = .18
+    alb, orm, normals, levels = [], [], [], []
+    for j in range(sz):
+        v = (j+.5)/sz
+        for i in range(sz):
+            u = (i+.5)/sz
+            n = seed(i,j)-.5
+            a = cloud(u,v,5,5)
+            b = cloud(u,v,21,21)
+            c = cloud(u,v,63,63)
+            if paint:
+                color, rough, h = paint(u,v,a,b,c,n)
+            else:
+                if kind == 'wood':
+                    # Quarter sawn grain with wandering medullary streaks and open pores.
+                    w = v + .052*a + .01*sin(2*TAU*u) + .004*b
+                    rings = sin(23*TAU*w + 2.1*sin(6*TAU*w))
+                    pore = max(0, cloud(u,w,15,102)*3-.61)
+                    t = .33*a+.12*b+.13*rings+.19*cloud(u,w,5,96)-.56*pore+.10*n
+                    h = .05*rings+.035*n-.19*pore
+                elif kind == 'turned':
+                    t = .12*a+.06*b+.058*n+.046*sin(TAU*(v*58+.03*b))
+                    h = .06*sin(TAU*(v*58+.03*b))+.042*n
+                elif kind == 'ore':
+                    # Interlocking mineral grain and pitted seams.
+                    pit = max(0,-.44-c-.25*b-.17*n)
+                    t = .4*a+.34*b+.28*c+.18*n-1.8*pit
+                    h = .22*a+.24*b+.15*c+.14*n-.8*pit
+                else:
+                    t = .14*a+.11*b+.072*c+.06*n
+                    h = .06*a+.03*b+.07*c+.047*n
+                rough = r - t*.19 + .072*b + .037*n
+                color = [channel*(1+t) for channel in rgb]
+            alb.extend((sat(color[0]),sat(color[1]),sat(color[2]),1.))
+            orm.extend((1.,sat(rough),metal,1.))
+            levels.append(h)
+    for j in range(sz):
+        for i in range(sz):
+            a = levels[j*sz+(i-1)%sz]-levels[j*sz+(i+1)%sz]
+            b = levels[((j-1)%sz)*sz+i]-levels[((j+1)%sz)*sz+i]
+            d = .5/sqrt(1+a*a+b*b)
+            normals.extend((.5+a*d,.5+b*d,.5+d,1.))
+    def sampler(tag, data, y):
+        im = bpy.data.images.new(name.replace(' ','-')+'-'+tag,width=sz,height=sz,alpha=False)
+        if tag != 'Color':
+            im.colorspace_settings.name = 'Non-Color'
+        im.pixels.foreach_set(data)
+        node = nt.nodes.new('ShaderNodeTexImage')
+        node.location = (-860,y)
+        node.image = im
+        return node.outputs['Color']
+    link = nt.links.new
+    link(sampler('Color',alb,420),shader.inputs['Base Color'])
+    sep = nt.nodes.new('ShaderNodeSeparateColor')
+    sep.location = (-515,0)
+    link(sampler('Surface',orm,20),sep.inputs['Color'])
+    link(sep.outputs['Green'],shader.inputs['Roughness'])
+    link(sep.outputs['Blue'],shader.inputs['Metallic'])
+    nm = nt.nodes.new('ShaderNodeNormalMap')
+    nm.location = (-515,-340)
+    nm.inputs['Strength'].default_value = strength
+    link(sampler('Normal',normals,-400),nm.inputs['Color'])
+    link(nm.outputs['Normal'],shader.inputs['Normal'])
+    return mat
+
+
+def group(label):
+    global GROUP
+    GROUP = label
+
+
+def emit(m, vertices, faces, tex=None, smooth=False):
+    # Keep cohesive components together while preserving UV corners and creases.
+    pts, polys, charts, mats, soft = GEO.setdefault(GROUP, ([],[],[],[],[]))
+    start = len(pts)
+    p = [V(u) for u in vertices]
+    pts.extend(tuple(v*SCALE) for v in p)
+    for k,f in enumerate(faces):
+        polys.append(tuple(start+i for i in f))
+        mats.append(m)
+        soft.append(smooth[k] if isinstance(smooth,list) else smooth)
+        if tex is not None and tex[k] is not None:
+            charts.extend(tex[k])
+        else:
+            n = (p[f[1]]-p[f[0]]).cross(p[f[2]]-p[f[0]])
+            ax = max(range(3),key=lambda i:abs(n[i]))
+            u,v = [(1,2),(0,2),(0,1)][ax]
+            charts.extend((p[i][u]*2.5,p[i][v]*2.5) for i in f)
+
+
+def assemble():
+    for label,(pts,polys,charts,keys,soft) in GEO.items():
+        mesh = bpy.data.meshes.new(label)
+        mesh.from_pydata(pts,[],polys)
+        ids = {}
+        for k in keys:
+            if k not in ids:
+                ids[k] = len(ids)
+                mesh.materials.append(k)
+        layer = mesh.uv_layers.new(name='Grain')
+        layer.data.foreach_set('uv',[a for pair in charts for a in pair])
+        mesh.polygons.foreach_set('material_index',[ids[k] for k in keys])
+        mesh.polygons.foreach_set('use_smooth',soft)
+        mesh.update()
+        obj = bpy.data.objects.new(label,mesh)
+        bpy.context.scene.collection.objects.link(obj)
+
+
+def basis(normal):
+    w = V(normal).normalized()
+    u = (Y if abs(w.y)<.9 else Z).cross(w).normalized()
+    return u, w.cross(u), w
+
+
+def loft(m, rows, end=True, smooth=True, repeats=None, vscale=2.5, closed=False, planar=None):
+    """Skin rows of circular sections. Caps are planar and side UVs follow the surface."""
+    n = len(rows[0])
+    pts = [V(c) for ring in rows for c in ring]
+    perimeter = [0]
+    for j in range(n):
+        perimeter.append(perimeter[-1]+(pts[j]-pts[(j+1)%n]).length)
+    rep = max(1,round(perimeter[-1]*vscale)) if repeats is None else repeats
+    u = [x*rep/perimeter[-1] for x in perimeter]
+    faces, uv, shading = [],[],[]
+    v = 0
+    for k in range(len(rows)-1+int(closed)):
+        a, b = k*n, ((k+1)%len(rows))*n
+        h = v+(pts[b]-pts[a]).length*vscale
+        for j in range(n):
+            l = (j+1)%n
+            f = (a+j,a+l,b+l,b+j)
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else
+                      [(u[j],v),(u[j+1],v),(u[j+1],h),(u[j],h)])
+            shading.append(smooth[k] if isinstance(smooth,list) else smooth)
+        v = h
+    if end and not closed:
+        for f in (tuple(reversed(range(n))),tuple(range(len(pts)-n,len(pts)))):
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else None)
+            shading.append(False)
+    emit(m,pts,faces,uv,shading)
+
+
+def turn(m, center, profile, n=32, axis=Z, closed=False, smooth=True, planar=None, phase=0):
+    u,v,w = basis(axis)
+    c = V(center)
+    dirs = [u*cos(TAU*j/n+phase)+v*sin(TAU*j/n+phase) for j in range(n)]
+    rows = [[c+h*w+r*d for d in dirs] for r,h in profile]
+    loft(m,rows,closed=closed,smooth=smooth,planar=planar)
+
+
+def axle(m, a, b, r, n=16, bevel=0):
+    a, b = V(a), V(b)
+    L = (b-a).length
+    q = min(bevel,L*.33,r*.42)
+    profile = [(r-q,0),(r,q),(r,L-q),(r-q,L)] if q else [(r,0),(r,L)]
+    turn(m,a,profile,n,b-a,smooth=(n>8))
+
+
+def drum(m, c, radius, length, n=32, axis=Z, bevel=0):
+    off = V(axis).normalized()*(length*.5)
+    axle(m,V(c)-off,V(c)+off,radius,n,bevel)
+
+
+def halo(m,c,r,t,n=32,axis=Z,seg=6):
+    turn(m,c,[(r+t*cos(TAU*i/seg),t*sin(TAU*i/seg)) for i in range(seg)],n,axis,True)
+
+
+def box(m,c,size,ch=0,rot=None):
+    a,b,h = (x*.5 for x in size)
+    c = V(c)
+    rows = []
+    cut = min(ch,a*.48,b*.48,h*.48)
+    for z,q in ([(-h,cut),(-h+cut,0),(h-cut,0),(h,cut)] if cut else [(-h,0),(h,0)]):
+        xx,yy = a-q,b-q
+        row=[]
+        for sx,sy in ((1,1),(-1,1),(-1,-1),(1,-1)):
+            if cut:
+                r = cut - q*.7
+                ends = ((xx,yy-r),(xx-r,yy))
+                if sx*sy<0: ends = ends[::-1]
+            else:
+                ends = ((xx,yy),)
+            for x,y in ends:
+                pt = V((sx*x,sy*y,z))
+                row.append(c+(rot@pt if rot else pt))
+        rows.append(row)
+    loft(m,rows,smooth=False)
+
+
+def radial(a):
+    return X*cos(a)+Y*sin(a)
+
+
+def lettering(x,y,word,size,spacing=1):
+    # Five-column engraved lettering. Origin at centre, +Y upward.
+    alphabet = {'0':(14,17,19,21,25,17,14),'1':(4,12,4,4,4,4,14),
+                '2':(14,17,1,2,4,8,31),'3':(30,1,1,14,1,1,30),
+                '4':(2,6,10,18,31,2,2),'5':(31,16,16,30,1,1,30),
+                '6':(14,16,16,30,17,17,14),'7':(31,1,2,4,4,8,8),
+                '8':(14,17,17,14,17,17,14),'9':(14,17,17,15,1,1,14),
+                'A':(14,17,17,31,17,17,17),'B':(30,17,17,30,17,17,30),
+                'C':(15,16,16,16,16,16,15),'D':(30,17,17,17,17,17,30),
+                'E':(31,16,16,30,16,16,31),'F':(31,16,16,30,16,16,16),
+                'G':(15,16,16,23,17,17,15),'H':(17,17,17,31,17,17,17),
+                'I':(31,4,4,4,4,4,31),'J':(7,2,2,2,2,18,12),
+                'K':(17,18,20,24,20,18,17),'L':(16,16,16,16,16,16,31),
+                'M':(17,27,21,21,17,17,17),'N':(17,17,25,21,19,17,17),
+                'O':(14,17,17,17,17,17,14),'P':(30,17,17,30,16,16,16),
+                'Q':(14,17,17,17,21,18,13),'R':(30,17,17,30,20,18,17),
+                'S':(15,16,16,14,1,1,30),'T':(31,4,4,4,4,4,4),
+                'U':(17,17,17,17,17,17,14),'V':(17,17,17,17,17,10,4),
+                'W':(17,17,17,21,21,21,10),'X':(17,17,10,4,10,17,17),
+                'Y':(17,17,10,4,4,4,4),'Z':(31,1,2,4,8,16,31),
+                '.':(0,0,0,0,0,0,4),' ':(0,0,0,0,0,0,0)}
+    i=floor(x/size+((5+spacing)*len(word)-spacing)*.5)
+    j=floor(3.5-y/size)
+    if not (0<=i<(5+spacing)*len(word) and 0<=j<7):
+        return False
+    k=i%(5+spacing)
+    return k<5 and (alphabet[word[i//(5+spacing)]][j] & (16>>k))
+
+
+def coating(u,v,a,b,c,n):
+    r=2*hypot(u-.5,v-.5)
+    ring=sin(26*r+.13*b)
+    f=1-.737*sat((r-.747)*4.1)
+    return (.066+.047*r,(.259+.242*v+.029*ring)*f,(.311+.213*u)*f),.112+.02*a,.001*n
+
+
+def engraved_circle(u,v,a,b,c,n):
+    x=u*24+.5
+    i=floor(x)
+    dash=(x%1)*6
+    t=round(dash)
+    number=str(15*((-i)%24))
+    cut=lettering(x%1-.5,(v-.425)*.823,number,.046)
+    if abs(dash-t)<.065 and .72<v<.888:cut=True
+    if abs(v-.113)<.024 or abs(v-.918)<.024:cut=True
+    if cut:return (.074,.047,.023),.412,-.137
+    return (.846+.054*a,.615+.047*b,.321+.038*n),.274+.023*a,.014*n
+
+
+
 def build():
     brass = _pbr_textures(
         "PolishedBrass", (0.86, 0.68, 0.24), roughness=0.18, metallic=0.94,
@@ -179,11 +471,11 @@ def build():
         normal_strength=0.38, coat=0.40, coat_rough=0.10, tex_sz=96,
     )
     aged_brass = _pbr_textures(
-        "AgedBrassTrim", (0.68, 0.52, 0.20), roughness=0.28, metallic=0.88,
+        "AgedBrassTrim", (.586,.39,.18), roughness=0.28, metallic=0.88,
         grain_scale=18.0, grain_amp=0.08, normal_strength=0.48, coat=0.25, coat_rough=0.18, tex_sz=96,
     )
     mahogany = _pbr_textures(
-        "OiledMahogany", (0.34, 0.11, 0.055), roughness=0.30, metallic=0.0,
+        "OiledMahogany", (.381,.146,.063), roughness=0.30, metallic=0.0,
         grain_scale=9.0, grain_amp=0.18, streak_x=5.0, streak_y=0.8,
         normal_strength=0.52, coat=0.45, coat_rough=0.14, tex_sz=128,
     )
@@ -199,10 +491,7 @@ def build():
         "OpticalBaffleBlack", (0.03, 0.032, 0.036), roughness=0.84, metallic=0.0,
         grain_scale=24.0, grain_amp=0.08, normal_strength=0.45, tex_sz=64,
     )
-    glass = _pbr_textures(
-        "OpticalLensGlass", (0.14, 0.28, 0.38), roughness=0.06, metallic=0.12,
-        grain_scale=8.0, grain_amp=0.04, normal_strength=0.15, coat=0.85, coat_rough=0.04, tex_sz=64,
-    )
+    glass=finish('Coated achromat',(.089,.266,.33),.07,metal=.25,coat=.794,sz=224,paint=coating)
 
     # 1. Splayed 3-leg mahogany tripod with upper twin rails, lower leg, clamps, spreaders, accessory tray & rubber feet
     crown_z = 0.945
@@ -212,7 +501,7 @@ def build():
 
     _add_lathe("TripodCrownHead", [
         (0.0, 0.895), (0.125, 0.895), (0.132, 0.945), (0.118, 0.995), (0.085, 1.012), (0.0, 1.012),
-    ], 36, aged_brass)
+    ], 48, aged_brass)
 
     for k in range(3):
         ang = k * (2.0 * math.pi / 3.0) + math.radians(20.0)
@@ -271,7 +560,7 @@ def build():
     ], 36, mahogany)
     _add_lathe("AccessoryTrayBrassRim", [
         (0.145, 0.426), (0.158, 0.426), (0.160, 0.444), (0.152, 0.456), (0.142, 0.454), (0.145, 0.426),
-    ], 36, aged_brass)
+    ], 48, aged_brass)
     _add_lathe("AccessoryTrayCenterFinial", [
         (0.0, 0.385), (0.026, 0.385), (0.024, 0.445), (0.018, 0.460), (0.0, 0.464),
     ], 24, brass)
@@ -323,19 +612,15 @@ def build():
     # Main brass optical tube
     _add_lathe("MainBrassOpticalTube", [
         (0.0, -0.340), (0.072, -0.340), (0.088, -0.100), (0.096, 0.250), (0.096, 0.525), (0.0, 0.525),
-    ], 40, brass, loc=l_c, rot=r_c)
+    ], 64, brass, loc=l_c, rot=r_c)
 
     # Dew shield + interior baffle + objective glass
     _add_lathe("BrassDewShield", [
-        (0.0, 0.505), (0.104, 0.505), (0.111, 0.530), (0.111, 0.764), (0.096, 0.764), (0.095, 0.535), (0.0, 0.535),
-    ], 40, brass, loc=l_c, rot=r_c)
+        (0.0, 0.505), (.104,.505),(.111,.53),(.111,.754),(.113,.76),(.109,.766),(.098,.766),(.096,.763), (0.095, 0.535), (0.0, 0.535),
+    ], 64, brass, loc=l_c, rot=r_c)
     _add_lathe("DewShieldInteriorBaffle", [
         (0.0, 0.538), (0.095, 0.538), (0.096, 0.745), (0.088, 0.745), (0.085, 0.550), (0.0, 0.550),
-    ], 32, baffle, loc=l_c, rot=r_c)
-    _add_lathe("ObjectiveLensGlass", [
-        (0.0, 0.525), (0.088, 0.525), (0.091, 0.548), (0.078, 0.566), (0.0, 0.571),
-    ], 32, glass, loc=l_c, rot=r_c)
-
+    ], 56, baffle, loc=l_c, rot=r_c)
     # Focuser tailpiece, drawtube, rack & pinion + dual handwheels
     _add_lathe("FocuserTailpiece", [
         (0.0, -0.490), (0.036, -0.490), (0.056, -0.420), (0.064, -0.328), (0.0, -0.328),
@@ -382,4 +667,64 @@ def build():
     ], 28, brass, loc=l_ft, rot=r_ft)
     _add_lathe("FinderObjectiveGlass", [(0.0, -0.004), (0.026, -0.004), (0.026, 0.004), (0.0, 0.004)], 18, glass, loc=ota_xform((f_x, 0.0, 0.252))[0], rot=r_c)
 
+
+    GEO.clear()
+    def station(z,x=0,y=0):
+        return ota_origin+tilt@V((x,y,z))
+    axis=tilt@Z
+    group('Optics - coated doublet and retaining cell')
+    turn(glass,ota_origin,[(.048,.656),(.091,.676),(.088,.703),(.077,.712),(.047,.716),(.014,.719)],52,axis,planar=lambda p:(.5+(p-ota_origin).dot(tilt@X)/.18,.5+(p-ota_origin).y/.18))
+    halo(gunmetal,station(.711),.084,.0047,44,axis,5)
+    group('Optics - spun shoulders and shadow lines')
+    for i,(z,r,t) in enumerate(((.748,.112,.003),(.725,.111,.003),(.547,.111,.004),(.504,.101,.004),(.487,.096,.006),(.073,.092,.005),(-.066,.09,.005),(-.334,.073,.005),(-.418,.057,.004),(-.488,.038,.004),(-.586,.031,.003))):
+        halo((gunmetal,aged_brass,brass)[i%3],station(z),r,t,42,axis,5)
+    group('Finder - collars, eye cup and dew shade')
+    for z,r in ((-.326,.022),(-.256,.021),(.191,.03),(.238,.033)):
+        halo(gunmetal,station(z,f_x),r,.0032,22,axis,5)
+    turn(baffle,station(-.332,f_x),[(.014,-.028),(.024,-.028),(.026,-.024),(.021,.012),(.012,.012)],22,axis,closed=True)
+    drum(glass,station(-.344,f_x),.013,.012,18,axis)
+    group('Focus - rack, graduated drawtube and knurled wheels')
+    for j in range(15):
+        z=-.583+j*.006
+        box(chrome,station(z,-.036),(.005,.014,.0032),0,tilt)
+    for j in range(19):
+        z=-.582+j*.0048
+        box(gunmetal,station(z,0,-.031),(.021 if j%5==0 else .011,.0022,.0018),0,tilt)
+    for sign in (-1,1):
+        for wheel,r in ((station(-.455,0,sign*.088),.04),(V((0,sign*.145,pivot_z)),.036)):
+            drum(gunmetal,wheel,.77*r,.024,24,Y,.003)
+            drum(brass,wheel,.45*r,.028,18,Y,.002)
+            drum(chrome,wheel,r*.267,.035,6,Y)
+            for j in range(16):
+                a=j*TAU/16
+                q=wheel+r*(X*sin(a)+Z*cos(a))
+                box(aged_brass,q,(.005,.017,.0048),0,Matrix.Rotation(a,3,'Y'))
+    group('Mount - engraved azimuth circle')
+    scale=finish('Incised azimuth scale',(.837,.602,.242),.328,metal=.889,kind='turned',sz=592,paint=engraved_circle)
+    loft(scale,[[.093*radial(j*TAU/72+pi*.5)+Z*h for j in range(72)] for h in (1.057,1.086)],repeats=1,vscale=1/.029)
+    for h in (1.054,1.089):
+        halo(brass,(0,0,h),.091,.0045,48,Z,5)
+    box(gunmetal,(0,-.086,1.102),(.012,.018,.034),.002)
+    box(chrome,(0,-.095,1.1),(.003,.003,.021))
+    group('Mount - clamp shoes and hinge caps')
+    for i in range(3):
+        a=i*TAU/3+math.radians(20)
+        w=radial(a)
+        t=Z.cross(w)
+        top=w*.118+.938*Z
+        foot=w*foot_r+.015*Z
+        mid=top.lerp(foot,.48)
+        for sign in (-1,1):
+            drum(brass,top+t*sign*.061,.017,.013,12,t,.003)
+            drum(gunmetal,top+t*sign*.068,.009,.01,6,t)
+            drum(gunmetal,mid+t*sign*.039,.011,.009,8,t)
+        drum(gunmetal,mid+.053*w,.014,.007,14,w)
+        for j in range(10):
+            b=j*TAU/10
+            box(aged_brass,mid+.045*w+.022*(t*cos(b)+Z*sin(b)),(.012,.005,.0038),0,Matrix.Rotation(a,3,'Z')@Matrix.Rotation(b,3,'X'))
+    group('Tray - spare ocular caps')
+    for x,h in ((-.07,.492),(.07,.508)):
+        halo(baffle,(x,0,h),.017,.0035,18,Z,5)
+        halo(gunmetal,(x,0,h-.019),.022,.003,18,Z,5)
+    assemble()
     _ground_scene()
